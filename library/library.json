@@ -4463,6 +4463,23 @@
       ] }
     },
     {
+      "id": "guitar-hero-ii",
+      "title": "Guitar Hero II",
+      "system": "ps2",
+      "players": "2",
+      "description": "Guitar Hero II, the follow-up to the PS2-only game Guitar Hero, expands upon the gameplay and features of the original game. As a wannabe rockstar, you need to play songs by pressing combinations of five fret buttons on a guitar-shaped controller, while working the strum bar,...",
+      "added": "2026-12-02",
+      "art": "library/art/guitar-hero-ii.png",
+      "video": "library/video/guitar-hero-ii.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Guitar Hero II (USA).iso", "size": 4646305792, "sha256": "917b41e8e24dadec9a613100c48f46613e30412418c1bb7d15f9deb9fa1fcff9", "pieces": [
+        { "name": "Guitar Hero II (USA).iso.part01", "url": "private:guitar-hero-ii__Guitar.Hero.II.USA.iso.part01", "size": 1992294400, "sha256": "0ba1b5b34cd53f67968331e3c1fa630eb523f93435df7606f8f71ea26eefad0f" },
+        { "name": "Guitar Hero II (USA).iso.part02", "url": "private:guitar-hero-ii__Guitar.Hero.II.USA.iso.part02", "size": 1992294400, "sha256": "b6081a4d947e24a606b9980fe9d9a14f5360239d5875e556f708d54ed261d08d" },
+        { "name": "Guitar Hero II (USA).iso.part03", "url": "private:guitar-hero-ii__Guitar.Hero.II.USA.iso.part03", "size": 661716992, "sha256": "dbc32192b832d1f7b4440ba425534580bf2934caaeadbac627404fe1e9daf5a9" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
