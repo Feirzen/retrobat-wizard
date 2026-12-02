@@ -4393,6 +4393,23 @@
       ] }
     },
     {
+      "id": "fight-night-round-3",
+      "title": "Fight Night Round 3",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Fight Night: Round 3 is a boxing game that pits you against the world's greatest boxing stars. Take your fighter to career mode where you'll fight your way up from the local gym all the way up to five-star venues or play in historical fights like Taylor vs. Hopkins, Gatti vs....",
+      "added": "2026-12-02",
+      "art": "library/art/fight-night-round-3.png",
+      "video": "library/video/fight-night-round-3.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Fight Night Round 3 (USA).iso", "size": 4536631296, "sha256": "61d2758264d7ff49eb5b462ff604185b84190158a55cc6392a28e99a82c52553", "pieces": [
+        { "name": "Fight Night Round 3 (USA).iso.part01", "url": "private:fight-night-round-3__Fight.Night.Round.3.USA.iso.part01", "size": 1992294400, "sha256": "ea7f84c9d0cb80252858009d93e523d3b67fea955841929f99dc01e2ff380e32" },
+        { "name": "Fight Night Round 3 (USA).iso.part02", "url": "private:fight-night-round-3__Fight.Night.Round.3.USA.iso.part02", "size": 1992294400, "sha256": "20b049ddd213e41b6be063e4ed173f09b21c5d053bbb2f7614dc7949a5daf16d" },
+        { "name": "Fight Night Round 3 (USA).iso.part03", "url": "private:fight-night-round-3__Fight.Night.Round.3.USA.iso.part03", "size": 552042496, "sha256": "333b1a8ac7fbe041042d3b2b060214f214da46b6a38f236925dd76904290ffa2" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
