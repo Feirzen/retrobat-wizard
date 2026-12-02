@@ -4510,6 +4510,23 @@
       ]
     },
     {
+      "id": "jak-ii",
+      "title": "Jak II",
+      "system": "ps2",
+      "players": "1",
+      "description": "The sequel to 2001's best-selling Jak and Daxter once again follows the exploits of the elfin hero Jak and his churlish sidekick, a weasel-like creature named Daxter. Using the same 60 frames per second graphic engine as its predecessor, albeit with a number of refinements for...",
+      "added": "2026-12-02",
+      "art": "library/art/jak-ii.png",
+      "video": "library/video/jak-ii.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Jak II (USA) (En,Ja,Fr,De,Es,It,Ko) (v2.01).iso", "size": 4410671104, "sha256": "71923b0c4acf0a786009668d33838995294ee45cff01e154d1bfd1b9dc6a567c", "pieces": [
+        { "name": "Jak II (USA) (En,Ja,Fr,De,Es,It,Ko) (v2.01).iso.part01", "url": "private:jak-ii__Jak.II.USA.En.Ja.Fr.De.Es.It.Ko.v2.01.iso.part01", "size": 1992294400, "sha256": "bc7bb2697cd8335ea37e6798572f3d505dcb867a7a3f521afd0e67820e7f808e" },
+        { "name": "Jak II (USA) (En,Ja,Fr,De,Es,It,Ko) (v2.01).iso.part02", "url": "private:jak-ii__Jak.II.USA.En.Ja.Fr.De.Es.It.Ko.v2.01.iso.part02", "size": 1992294400, "sha256": "f61af924ae28e25036179368de0f7f3772e4f1ae24b49188f09796c6657341c1" },
+        { "name": "Jak II (USA) (En,Ja,Fr,De,Es,It,Ko) (v2.01).iso.part03", "url": "private:jak-ii__Jak.II.USA.En.Ja.Fr.De.Es.It.Ko.v2.01.iso.part03", "size": 426082304, "sha256": "dbb7f45ec2d537a1e236dacdcf1cd5c57c0e5a8dfeea5f5dc6485b756e51455d" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
