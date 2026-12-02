@@ -4323,6 +4323,25 @@
       ] }
     },
     {
+      "id": "champions-of-norrath",
+      "title": "Champions of Norrath",
+      "system": "ps2",
+      "players": "1-4",
+      "description": "Champions of Norrath is a third-person dungeon crawler based on the EverQuest universe. There are five character classes to choose from (Barbarian Warrior, Wood Elf Ranger, High Elf Cleric, Dark Elf Shadow Knight, Erudite Wizard), each may be male or female. The game spans five...",
+      "added": "2026-12-02",
+      "art": "library/art/champions-of-norrath.png",
+      "video": "library/video/champions-of-norrath.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Champions of Norrath (USA).iso", "size": 8319303680, "sha256": "76c661a42d912cecfdf513ff809cd77621a4aaa5f8c63f336ef50ddfc5e6dd0b", "pieces": [
+        { "name": "Champions of Norrath (USA).iso.part01", "url": "private:champions-of-norrath__Champions.of.Norrath.USA.iso.part01", "size": 1992294400, "sha256": "c249f7bd94b126c2b61a985eb82c4d213a0678484e26bd5bbf66d2e316e0810e" },
+        { "name": "Champions of Norrath (USA).iso.part02", "url": "private:champions-of-norrath__Champions.of.Norrath.USA.iso.part02", "size": 1992294400, "sha256": "9f712b6fe833652cc710cdc5f51bb4a4ce49e41ceecdd758aaff6391569bc2cb" },
+        { "name": "Champions of Norrath (USA).iso.part03", "url": "private:champions-of-norrath__Champions.of.Norrath.USA.iso.part03", "size": 1992294400, "sha256": "131721873a977c73229feac6dbaf52bead00fe53c01fad1b3bdcfcd9fda2daf2" },
+        { "name": "Champions of Norrath (USA).iso.part04", "url": "private:champions-of-norrath__Champions.of.Norrath.USA.iso.part04", "size": 1992294400, "sha256": "dbbf0d7e677f36d0152c487a7d1d889d9cada8e12676a8c28e897986400c435f" },
+        { "name": "Champions of Norrath (USA).iso.part05", "url": "private:champions-of-norrath__Champions.of.Norrath.USA.iso.part05", "size": 350126080, "sha256": "8ecb6134b2056a2f8e9791c5b0e5bb1aa345d4c25a4b05e7f73fef38fa158dfe" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
