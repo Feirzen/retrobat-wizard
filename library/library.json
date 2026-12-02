@@ -4446,6 +4446,23 @@
       ] }
     },
     {
+      "id": "grand-theft-auto-san-andreas",
+      "title": "Grand Theft Auto : San Andreas",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Grand Theft Auto: San Andreas takes place within the state San Andreas, which is based on sections of California and Nevada. It comprises three major fictional cities: Los Santos corresponds to real-life Los Angeles; San Fierro corresponds to real-life San Francisco; and Las...",
+      "added": "2026-12-02",
+      "art": "library/art/grand-theft-auto-san-andreas.png",
+      "video": "library/video/grand-theft-auto-san-andreas.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Grand Theft Auto - San Andreas (USA) (v3.00) (Rev 1).iso", "size": 4501209088, "sha256": "7ec511c6ae2e0ec8989cdbbdb912c596d0c5fe191e16a2320c2966957371c18a", "pieces": [
+        { "name": "Grand Theft Auto - San Andreas (USA) (v3.00) (Rev 1).iso.part01", "url": "private:grand-theft-auto-san-andreas__Grand.Theft.Auto.-.San.Andreas.USA.v3.00.Rev.1.iso.part01", "size": 1992294400, "sha256": "d2369647ad943eb396a3fe9e4a3329517b9747e05239aae43d6c01402d4e572a" },
+        { "name": "Grand Theft Auto - San Andreas (USA) (v3.00) (Rev 1).iso.part02", "url": "private:grand-theft-auto-san-andreas__Grand.Theft.Auto.-.San.Andreas.USA.v3.00.Rev.1.iso.part02", "size": 1992294400, "sha256": "1fbbdbfaa6c7d76feadc0d8e6f63672082c274c91518e07263f27765ed1af94f" },
+        { "name": "Grand Theft Auto - San Andreas (USA) (v3.00) (Rev 1).iso.part03", "url": "private:grand-theft-auto-san-andreas__Grand.Theft.Auto.-.San.Andreas.USA.v3.00.Rev.1.iso.part03", "size": 516620288, "sha256": "3da4d99c307bb9f8b14450ffaef1d12e639c5dabf9b99f7ae1946c16878a2ce3" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
