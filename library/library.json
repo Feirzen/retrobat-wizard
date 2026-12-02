@@ -4575,6 +4575,22 @@
       ] }
     },
     {
+      "id": "marvel-ultimate-alliance",
+      "title": "Marvel : Ultimate Alliance",
+      "system": "ps2",
+      "players": "1-4",
+      "description": "Air out the tights, slip on the mask, don the cape, and prepare to flex some muscles in Marvel: Ultimate Alliance, an action role-playing game featuring the largest cast of costumed crusaders and mutant messiahs in a video game to date. Twenty Marvel superheroes have joined...",
+      "added": "2026-12-02",
+      "art": "library/art/marvel-ultimate-alliance.png",
+      "video": "library/video/marvel-ultimate-alliance.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Marvel - Ultimate Alliance (USA).iso", "size": 2948825088, "sha256": "57d3ce1140224393c7ac2dfb63e8c3a62afadd4980134e03142e768d6b723f85", "pieces": [
+        { "name": "Marvel - Ultimate Alliance (USA).iso.part01", "url": "private:marvel-ultimate-alliance__Marvel.-.Ultimate.Alliance.USA.iso.part01", "size": 1992294400, "sha256": "63d618efa07f47ffc7dfd5da3611c8cceb8e2b4e0fac94707f0bdd510e836033" },
+        { "name": "Marvel - Ultimate Alliance (USA).iso.part02", "url": "private:marvel-ultimate-alliance__Marvel.-.Ultimate.Alliance.USA.iso.part02", "size": 956530688, "sha256": "ae7c881630eaddf5802d54400d8f1475d18d3e1951d8023e3547586b06233ace" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
