@@ -4543,6 +4543,22 @@
       ] }
     },
     {
+      "id": "kingdom-hearts",
+      "title": "Kingdom Hearts",
+      "system": "ps2",
+      "players": "1",
+      "description": "Created with the support of two multimedia entertainment powerhouses, Kingdom Hearts provides a new adventure with some familiar faces. This 3D action-oriented role-playing title from developers at Square features popular Disney characters like Donald Duck and Goofy adventuring...",
+      "added": "2026-12-02",
+      "art": "library/art/kingdom-hearts.png",
+      "video": "library/video/kingdom-hearts.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Kingdom Hearts (USA).iso", "size": 3041132544, "sha256": "0c9d9e391e33d01eae1a6b56c7e278af6e24ceeae03487d55b107c0391b85673", "pieces": [
+        { "name": "Kingdom Hearts (USA).iso.part01", "url": "private:kingdom-hearts__Kingdom.Hearts.USA.iso.part01", "size": 1992294400, "sha256": "282269cf27aea363d78d77a43c009ae8562dfbb54782e0e52e29921de6a076f4" },
+        { "name": "Kingdom Hearts (USA).iso.part02", "url": "private:kingdom-hearts__Kingdom.Hearts.USA.iso.part02", "size": 1048838144, "sha256": "86eff86edd67fb9334a3cdfa253eed3a4b485ad409bff37b6844d76034f15014" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
