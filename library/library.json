@@ -4497,6 +4497,19 @@
       ] }
     },
     {
+      "id": "jak-and-daxter-the-precursor-legacy",
+      "title": "Jak and Daxter: The Precursor Legacy",
+      "system": "ps2",
+      "players": "1",
+      "description": "While Jak is a handsome young hero with big blue eyes and bushy blond hair, his companion Daxter has been transformed into a small weasel-like creature by a strange dark curse. The two heroes set out to seek the forgotten secrets of the Precursors, an ancient race that inhabited...",
+      "added": "2026-12-02",
+      "art": "library/art/jak-and-daxter-the-precursor-legacy.jpg",
+      "video": "library/video/jak-and-daxter-the-precursor-legacy.mp4",
+      "files": [
+        { "name": "Jak and Daxter - The Precursor Legacy (USA) (En,Fr,De,Es,It) (Rev 1).iso", "url": "private:jak-and-daxter-the-precursor-legacy__Jak.and.Daxter.-.The.Precursor.Legacy.USA.En.Fr.De.Es.It.Rev.1.iso", "size": 1460305920, "sha256": "f687f4d144ef2401d02ff253dd1c0a9c1dca88e7964a7449e686127717d359ba" }
+      ]
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
