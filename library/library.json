@@ -4427,6 +4427,25 @@
       ] }
     },
     {
+      "id": "god-of-war",
+      "title": "God of War",
+      "system": "ps2",
+      "players": "1",
+      "description": "God of War is an action-oriented adventure game with a strong focus on fast-paced combat. Players take control of Kratos, a mystically powerful hero in the ancient Greece of classic mythology. He can perform super-human leaps, agile dodges, and magically enhanced combo attacks,...",
+      "added": "2026-12-02",
+      "art": "library/art/god-of-war.png",
+      "video": "library/video/god-of-war.mp4",
+      "files": [
+      ],
+      "parts": { "name": "God of War (USA).iso", "size": 8522792960, "sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338", "pieces": [
+        { "name": "God of War (USA).iso.part01", "url": "private:god-of-war__God.of.War.USA.iso.part01", "size": 1992294400, "sha256": "b1981fbeffeaf7b293b363362c930df51ff213afe3fd321cf4bec9e2e51a855e" },
+        { "name": "God of War (USA).iso.part02", "url": "private:god-of-war__God.of.War.USA.iso.part02", "size": 1992294400, "sha256": "d0976b360edee0aab7d3127968c18409c655210025ea4ab1b2b25aa809d6068c" },
+        { "name": "God of War (USA).iso.part03", "url": "private:god-of-war__God.of.War.USA.iso.part03", "size": 1992294400, "sha256": "ef5364f84b677ed178f3383525f603273b1515a24a99ec7a59420025df7588b9" },
+        { "name": "God of War (USA).iso.part04", "url": "private:god-of-war__God.of.War.USA.iso.part04", "size": 1992294400, "sha256": "63bef6c04cfeecd9b2b42bf205a293dd53bd2dd7e9259d342bd4bee2d3d2de1d" },
+        { "name": "God of War (USA).iso.part05", "url": "private:god-of-war__God.of.War.USA.iso.part05", "size": 553615360, "sha256": "a52e4e8577c1d200b6827e524e9f00285a0d53a09daad85aa10840b869db5d0e" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
