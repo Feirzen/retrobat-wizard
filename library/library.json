@@ -4527,6 +4527,22 @@
       ] }
     },
     {
+      "id": "katamari-damacy",
+      "title": "Katamari Damacy",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "The King of All Cosmos accidentally destroyed the stars and (having recovered) wants the prince to rebuild them. Unfortunately the prince stands a little less than half a foot tall, so recreating the stars will require some effort. Enter the Katamari, a sphere the prince can...",
+      "added": "2026-12-02",
+      "art": "library/art/katamari-damacy.png",
+      "video": "library/video/katamari-damacy.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Katamari Damacy (USA).iso", "size": 3158212608, "sha256": "6177877f877b4ffba6e02709ebe20d9d77002a3eaf70742c5d91c53aa39018cb", "pieces": [
+        { "name": "Katamari Damacy (USA).iso.part01", "url": "private:katamari-damacy__Katamari.Damacy.USA.iso.part01", "size": 1992294400, "sha256": "69e38df10565fbc6a0479f7d0f1d43002fe1831346626b3ed322ddc98d6ac07a" },
+        { "name": "Katamari Damacy (USA).iso.part02", "url": "private:katamari-damacy__Katamari.Damacy.USA.iso.part02", "size": 1165918208, "sha256": "dfbe5f803cfb51604197c332cbd70061a2e93350effa3ce01cd6f7bff59ca074" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
