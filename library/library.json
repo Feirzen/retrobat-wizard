@@ -4307,6 +4307,22 @@
       ] }
     },
     {
+      "id": "burnout-revenge",
+      "title": "Burnout Revenge",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "In Burnout Revenge, players compete in a range of racing game types with different aims. These take place within rush-hour traffic, and include circuit racing, Road Rage (where players cause as many rivals to crash as possible within a time limit, or until the player's car is...",
+      "added": "2026-12-02",
+      "art": "library/art/burnout-revenge.png",
+      "video": "library/video/burnout-revenge.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Burnout Revenge (USA, Canada).iso", "size": 3650453504, "sha256": "b8285c349e2765dec5c32c54e2468e9fe6b5690deb58c1899e6921cc0082c9e8", "pieces": [
+        { "name": "Burnout Revenge (USA, Canada).iso.part01", "url": "private:burnout-revenge__Burnout.Revenge.USA.Canada.iso.part01", "size": 1992294400, "sha256": "ac1185bc796501708f16279f767b2d882349950e3d08d56d5056c87e46aea7d7" },
+        { "name": "Burnout Revenge (USA, Canada).iso.part02", "url": "private:burnout-revenge__Burnout.Revenge.USA.Canada.iso.part02", "size": 1658159104, "sha256": "1ee1961c6eccad8c9ce228f0c7e06e33deca6759f1c208080d53e519a36b41fd" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
