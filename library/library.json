@@ -4342,6 +4342,23 @@
       ] }
     },
     {
+      "id": "destroy-all-humans",
+      "title": "Destroy All Humans!",
+      "system": "ps2",
+      "players": "1",
+      "description": "The game begins with a Furon, Cryptosporidium-136, hovering over a launch site with military personnel testing a rocket. The rocket is launched and destroys the ship carrying Cryptospiridium-136, and leaves him fatally wounded. Crypto-136 is later captured, by the U.S. Army....",
+      "added": "2026-12-02",
+      "art": "library/art/destroy-all-humans.jpg",
+      "video": "library/video/destroy-all-humans.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Destroy All Humans! (USA).iso", "size": 4624711680, "sha256": "dcfc70070d83d5e1f24df266a64c263cf8ab1d1ba0e71f6a10ce8a0f4d9dec73", "pieces": [
+        { "name": "Destroy All Humans! (USA).iso.part01", "url": "private:destroy-all-humans__Destroy.All.Humans.USA.iso.part01", "size": 1992294400, "sha256": "7efb569acee150c0e99b808e8367601636c0cda53854476c29bc1fc654b14e3b" },
+        { "name": "Destroy All Humans! (USA).iso.part02", "url": "private:destroy-all-humans__Destroy.All.Humans.USA.iso.part02", "size": 1992294400, "sha256": "b6f79848dd24f545ddce85773b02b5c281de28506dc7a340781afdb34808b473" },
+        { "name": "Destroy All Humans! (USA).iso.part03", "url": "private:destroy-all-humans__Destroy.All.Humans.USA.iso.part03", "size": 640122880, "sha256": "97057aeb2419c12beef26f81676c6c5de0e5cabbae8e5d4bd9c56bd6c4503c6d" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
