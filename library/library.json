@@ -4480,6 +4480,23 @@
       ] }
     },
     {
+      "id": "guitar-hero-iii-legends-of-rock",
+      "title": "Guitar Hero III : Legends of Rock",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Rock out to the third entry in in Red Octane's music series for guitar gods! Songs for Guitar Hero III include Barracuda by Heart, Sabotage by Beastie Boys, Rock And Roll All Nite by Kiss, and much more! In addition, players can experience an incredible number of added features...",
+      "added": "2026-12-02",
+      "art": "library/art/guitar-hero-iii-legends-of-rock.png",
+      "video": "library/video/guitar-hero-iii-legends-of-rock.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Guitar Hero III - Legends of Rock (USA).iso", "size": 4334649344, "sha256": "7dec92c07258ed05c42651a5b6375ccf00729433566f8f04d7fd5b6a41be2c2f", "pieces": [
+        { "name": "Guitar Hero III - Legends of Rock (USA).iso.part01", "url": "private:guitar-hero-iii-legends-of-rock__Guitar.Hero.III.-.Legends.of.Rock.USA.iso.part01", "size": 1992294400, "sha256": "bea87c2719b2bbc4f0165acb627f2995fd71dcf310f25c3bde92949e829dff29" },
+        { "name": "Guitar Hero III - Legends of Rock (USA).iso.part02", "url": "private:guitar-hero-iii-legends-of-rock__Guitar.Hero.III.-.Legends.of.Rock.USA.iso.part02", "size": 1992294400, "sha256": "d6cb85a9fdaa177ef4c85267c3f3d29623782ac0c056e151df56d0d18b9eb3bc" },
+        { "name": "Guitar Hero III - Legends of Rock (USA).iso.part03", "url": "private:guitar-hero-iii-legends-of-rock__Guitar.Hero.III.-.Legends.of.Rock.USA.iso.part03", "size": 350060544, "sha256": "2d73744f4b9c77c4ba830a359f6abc273cfb11e04a50868f48950e940399429a" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
