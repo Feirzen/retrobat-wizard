@@ -4359,6 +4359,23 @@
       ] }
     },
     {
+      "id": "dragon-ball-z-budokai-3",
+      "title": "Dragon Ball Z : Budokai 3",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "All the power of DBZ is yours. A Hall of Fame cast of the greatest DBZ, DBGT and DBZ movie characters meet for first time for some of the fastest paced, highest intensity battles ever seen. New abilities include, for the first time on PlayStation 2, the ability to fly at will in...",
+      "added": "2026-12-02",
+      "art": "library/art/dragon-ball-z-budokai-3.jpg",
+      "video": "library/video/dragon-ball-z-budokai-3.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Dragon Ball Z - Budokai 3 (USA).iso", "size": 4657807360, "sha256": "8ced71e264ad7efbcc374a2322b1b6714872355b822c579d22f661758f119014", "pieces": [
+        { "name": "Dragon Ball Z - Budokai 3 (USA).iso.part01", "url": "private:dragon-ball-z-budokai-3__Dragon.Ball.Z.-.Budokai.3.USA.iso.part01", "size": 1992294400, "sha256": "c3294154c94dd6bdd2293d41ce2b1135abc52bd2a8a2f6204dedca5fd45c7282" },
+        { "name": "Dragon Ball Z - Budokai 3 (USA).iso.part02", "url": "private:dragon-ball-z-budokai-3__Dragon.Ball.Z.-.Budokai.3.USA.iso.part02", "size": 1992294400, "sha256": "4c95f9f96b5e3778833cfb327b557d4135f23de6396ab611c4a9cd0a29dc963a" },
+        { "name": "Dragon Ball Z - Budokai 3 (USA).iso.part03", "url": "private:dragon-ball-z-budokai-3__Dragon.Ball.Z.-.Budokai.3.USA.iso.part03", "size": 673218560, "sha256": "50165c8306ed2299fa311e5e74e79fbcb4d6a59c3415f2c6c483fc864c53404f" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
