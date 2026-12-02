@@ -4410,6 +4410,23 @@
       ] }
     },
     {
+      "id": "final-fantasy-x",
+      "title": "Final Fantasy X",
+      "system": "ps2",
+      "players": "1",
+      "description": "Square's acclaimed role-playing series makes its PlayStation 2 debut with Final Fantasy X. Players assume the role of Tidus, an athletic teenager who witnessed the destruction of his home city by an evil entity named Sin. While his life was spared, Tidus' contact with Sin opened...",
+      "added": "2026-12-02",
+      "art": "library/art/final-fantasy-x.png",
+      "video": "library/video/final-fantasy-x.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Final Fantasy X (USA, Canada).iso", "size": 4508221440, "sha256": "31d59977ef19f0ff7018d2787d18beaa569331138c0e5f351e0bdac387a2a031", "pieces": [
+        { "name": "Final Fantasy X (USA, Canada).iso.part01", "url": "private:final-fantasy-x__Final.Fantasy.X.USA.Canada.iso.part01", "size": 1992294400, "sha256": "c4b9cb47015bc28d859a0256eda0feddccd421d7cf72deddc94fd4ff764b9b51" },
+        { "name": "Final Fantasy X (USA, Canada).iso.part02", "url": "private:final-fantasy-x__Final.Fantasy.X.USA.Canada.iso.part02", "size": 1992294400, "sha256": "5044c8bca8cb3a902a39b23095e1c2b5b23638ee69f83241d627981602e00a19" },
+        { "name": "Final Fantasy X (USA, Canada).iso.part03", "url": "private:final-fantasy-x__Final.Fantasy.X.USA.Canada.iso.part03", "size": 523632640, "sha256": "e6508682e5d0d4b1097fb032e221bcdc645203e380da1d002075de8f89941cba" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
