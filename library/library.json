@@ -4559,6 +4559,22 @@
       ] }
     },
     {
+      "id": "kingdom-hearts-ii",
+      "title": "Kingdom Hearts II",
+      "system": "ps2",
+      "players": "1",
+      "description": "Sora, Donald, and Goofy are back in the third installment (second for PS2) of the Kingdom Hearts series, continuing where Kingdom Hearts: Chain of Memories left off. The trio awakens from their sleep and goes to Twilight Town. When the game begins, you will first have control...",
+      "added": "2026-12-02",
+      "art": "library/art/kingdom-hearts-ii.png",
+      "video": "library/video/kingdom-hearts-ii.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Kingdom Hearts II (USA).iso", "size": 3966500864, "sha256": "6b67c781f5430b1a01b6175957d51a255dd52ce7d1f7a937914e02523c9fcc8d", "pieces": [
+        { "name": "Kingdom Hearts II (USA).iso.part01", "url": "private:kingdom-hearts-ii__Kingdom.Hearts.II.USA.iso.part01", "size": 1992294400, "sha256": "156037318faff71032fdae783d206bb7642fa5560444718329a03aef95ed76ed" },
+        { "name": "Kingdom Hearts II (USA).iso.part02", "url": "private:kingdom-hearts-ii__Kingdom.Hearts.II.USA.iso.part02", "size": 1974206464, "sha256": "7ba8f5f210406bdb7fb6b44ec71e1ed6b8055c6c0d24a7bea8cfec240204a724" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
