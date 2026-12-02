@@ -4291,6 +4291,22 @@
       ]
     },
     {
+      "id": "burnout-3-takedown",
+      "title": "Burnout 3 : Takedown",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Burnout 3: Takedown is a racing game which encourages aggressive driving and lets you use your vehicle to smash your way to the finish line by taking out your rivals and causing massive multi-car pileups. The more cars you take out, damage you inflict, the more events and cars...",
+      "added": "2026-12-02",
+      "art": "library/art/burnout-3-takedown.png",
+      "video": "library/video/burnout-3-takedown.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Burnout 3 - Takedown (USA, Canada).iso", "size": 2867822592, "sha256": "adef8a4cdb3210ce9cfa58f2b4d281772590621741b0235a6d06e6d5fc2f390a", "pieces": [
+        { "name": "Burnout 3 - Takedown (USA, Canada).iso.part01", "url": "private:burnout-3-takedown__Burnout.3.-.Takedown.USA.Canada.iso.part01", "size": 1992294400, "sha256": "3bf07ad488c37986f73b77e1c3ee53b9ca614e23cb6e7916aec2ae7054286878" },
+        { "name": "Burnout 3 - Takedown (USA, Canada).iso.part02", "url": "private:burnout-3-takedown__Burnout.3.-.Takedown.USA.Canada.iso.part02", "size": 875528192, "sha256": "5a47d5afdf0022bd0ea0e841d2c19c972788f6f0fb9ffebb7c93d75b04a7c675" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
