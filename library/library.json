@@ -4376,6 +4376,23 @@
       ] }
     },
     {
+      "id": "dragon-quest-viii-journey-of-the-cursed",
+      "title": "Dragon Quest VIII : Journey of the Cursed King",
+      "system": "ps2",
+      "players": "1",
+      "description": "Dragon Quest VIII: Journey of the Cursed King is the latest installment of the immensely popular Dragon Quest series and the first to be released for the PlayStation 2 computer entertainment system. For the first time ever, the colorful characters, exotic environments, and...",
+      "added": "2026-12-02",
+      "art": "library/art/dragon-quest-viii-journey-of-the-cursed.png",
+      "video": "library/video/dragon-quest-viii-journey-of-the-cursed.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Dragon Quest VIII - Journey of the Cursed King (USA).iso", "size": 4180148224, "sha256": "a38f71b7a02f1ae0fe65cc78137ee9c943b75b44473ae1cd5ed89ef0e61400e9", "pieces": [
+        { "name": "Dragon Quest VIII - Journey of the Cursed King (USA).iso.part01", "url": "private:dragon-quest-viii-journey-of-the-cursed__Dragon.Quest.VIII.-.Journey.of.the.Cursed.King.USA.iso.part01", "size": 1992294400, "sha256": "0327221af50596a2cd279973fa4441685640e9abe9161f7d13cf369c6a699267" },
+        { "name": "Dragon Quest VIII - Journey of the Cursed King (USA).iso.part02", "url": "private:dragon-quest-viii-journey-of-the-cursed__Dragon.Quest.VIII.-.Journey.of.the.Cursed.King.USA.iso.part02", "size": 1992294400, "sha256": "ba5b83be4b10a0f67faa2547ff96bc7cc2bd528e6d548bbea58fa44ac92cb059" },
+        { "name": "Dragon Quest VIII - Journey of the Cursed King (USA).iso.part03", "url": "private:dragon-quest-viii-journey-of-the-cursed__Dragon.Quest.VIII.-.Journey.of.the.Cursed.King.USA.iso.part03", "size": 195559424, "sha256": "323f1fd374427a86276a32dae4a68f3ea6fbd222ad8e5439d07e5a5ddb8f78f3" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
