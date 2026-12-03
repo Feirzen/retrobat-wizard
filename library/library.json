@@ -4724,6 +4724,22 @@
       ] }
     },
     {
+      "id": "sly-3-honor-among-thieves",
+      "title": "Sly 3 : Honor Among Thieves",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Sly and the gang is back in this third outing of Sly Raccoon-series. This time, the story takes the boys (Sly, Bentley and Murray) to the fortress that houses the treasures of Sly's family. Although they are still weary from the adventures in the previous game, they have to get...",
+      "added": "2026-12-02",
+      "art": "library/art/sly-3-honor-among-thieves.jpg",
+      "video": "library/video/sly-3-honor-among-thieves.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Sly 3 - Honor Among Thieves (USA).iso", "size": 3553755136, "sha256": "a7286a1ef2f0c82391eb0618765b251efdb7381e8a0b96af2c8000a2562bc9eb", "pieces": [
+        { "name": "Sly 3 - Honor Among Thieves (USA).iso.part01", "url": "private:sly-3-honor-among-thieves__Sly.3.-.Honor.Among.Thieves.USA.iso.part01", "size": 1992294400, "sha256": "5a566b3dac512d775c32ef1cf8c5cb6d7b08e6e291287798889cc5a68a644a38" },
+        { "name": "Sly 3 - Honor Among Thieves (USA).iso.part02", "url": "private:sly-3-honor-among-thieves__Sly.3.-.Honor.Among.Thieves.USA.iso.part02", "size": 1561460736, "sha256": "fa170bf92bce61416a8ebd239baef7efa4a91b82bf9801f3b30aeb866ffc8649" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
