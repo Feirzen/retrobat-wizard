@@ -4756,6 +4756,23 @@
       ] }
     },
     {
+      "id": "soulcalibur-iii",
+      "title": "Soulcalibur III",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Soulcalibur III is a 3D fighting game featuring a variety of characters, each carrying a distinctive weapon and unique fighting style. The basics of the combat is a derived, in different stances, from a combination of Horizontal Attacks, Vertical Attacks, Throws, Kicks and a...",
+      "added": "2026-12-02",
+      "art": "library/art/soulcalibur-iii.png",
+      "video": "library/video/soulcalibur-iii.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Soulcalibur III (USA).iso", "size": 4384325632, "sha256": "92e578c32f7e29cd70d3428ef72d91b717bb532085a69ef0cdf7c842f7a6ce48", "pieces": [
+        { "name": "Soulcalibur III (USA).iso.part01", "url": "private:soulcalibur-iii__Soulcalibur.III.USA.iso.part01", "size": 1992294400, "sha256": "5295cc6ebbddfdbb76e4fb2a9fe19fcc6a28b521c14d338d230f3d70e47d6ea7" },
+        { "name": "Soulcalibur III (USA).iso.part02", "url": "private:soulcalibur-iii__Soulcalibur.III.USA.iso.part02", "size": 1992294400, "sha256": "43af02ac35d1a70db241809008d70b2514aa0e1ffbf5899dd7c507e5a02dcb5f" },
+        { "name": "Soulcalibur III (USA).iso.part03", "url": "private:soulcalibur-iii__Soulcalibur.III.USA.iso.part03", "size": 399736832, "sha256": "54b128f9e8572d0fa7021240d6134fec7dc6f5b795a3461cea55c7baea8c5e22" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
