@@ -4626,6 +4626,22 @@
       ] }
     },
     {
+      "id": "psychonauts",
+      "title": "Psychonauts",
+      "system": "ps2",
+      "players": "1",
+      "description": "Psychonauts is a 3D platform game starring a gifted young psychic named Raz as he attends school to become a member of a top-secret intelligence organization. As part of his academic \"studies,\" Raz must enter classmates' minds to solve their problems, ranging from childhood...",
+      "added": "2026-12-02",
+      "art": "library/art/psychonauts.png",
+      "video": "library/video/psychonauts.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Psychonauts (USA).iso", "size": 3514302464, "sha256": "a94dbc0c98e6aaca7c46837d7ce481bd3c4debd62d84a717cd029439b4768f4c", "pieces": [
+        { "name": "Psychonauts (USA).iso.part01", "url": "private:psychonauts__Psychonauts.USA.iso.part01", "size": 1992294400, "sha256": "2f48fb9554074ad5d2ca3909d0d8383f0e5a4e87aac8078c753bd276584ce99e" },
+        { "name": "Psychonauts (USA).iso.part02", "url": "private:psychonauts__Psychonauts.USA.iso.part02", "size": 1522008064, "sha256": "e8b95d0a347a3301b790a5d849f513fc7c3fb0350d9e2e4b4e5ea39853279517" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
