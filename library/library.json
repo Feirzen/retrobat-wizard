@@ -4642,6 +4642,23 @@
       ] }
     },
     {
+      "id": "ratchet-clank",
+      "title": "Ratchet & Clank",
+      "system": "ps2",
+      "players": "1",
+      "description": "Ratchet & Clank involves the two protagonists Ratchet, a furry alien creature, and Clank, a nerdy little robot, going on a quest to find Captain Qwark and ultimately to help save the galaxy. Firstly each of the game's levels are huge sweeping vistas with extremely detailed...",
+      "added": "2026-12-02",
+      "art": "library/art/ratchet-clank.png",
+      "video": "library/video/ratchet-clank.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Ratchet & Clank (USA) (En,Fr,De,Es,It).iso", "size": 4214095872, "sha256": "ab849fe7cc9cc81c487d61b0d3ea15b5849943481b6a6ebf4d9aa9cf7bc40d9d", "pieces": [
+        { "name": "Ratchet & Clank (USA) (En,Fr,De,Es,It).iso.part01", "url": "private:ratchet-clank__Ratchet.Clank.USA.En.Fr.De.Es.It.iso.part01", "size": 1992294400, "sha256": "1fb38854876ee14739c611582b35e6380905c3b4a9efc2b941130cae68022bcd" },
+        { "name": "Ratchet & Clank (USA) (En,Fr,De,Es,It).iso.part02", "url": "private:ratchet-clank__Ratchet.Clank.USA.En.Fr.De.Es.It.iso.part02", "size": 1992294400, "sha256": "38cd8fe63746dc0c55802b45d190a252932d091b36ac346ec5b2fb0f6f542aa5" },
+        { "name": "Ratchet & Clank (USA) (En,Fr,De,Es,It).iso.part03", "url": "private:ratchet-clank__Ratchet.Clank.USA.En.Fr.De.Es.It.iso.part03", "size": 229507072, "sha256": "9ff6d605b8e5ec5a3c49cdb8d558531104c027a18de24e5f1b755f929765b8c4" }
+      ] }
+    },
+    {
       "id": "ratchet-clank-going-commando",
       "title": "Ratchet & Clank : Going Commando",
       "system": "ps2",
