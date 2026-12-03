@@ -4860,6 +4860,38 @@
       "min": "3.2.0"
     },
     {
+      "id": "the-last-of-us",
+      "title": "The Last of Us",
+      "system": "ps3",
+      "players": "1",
+      "description": "It has been 20 years since a special strain of cordyceps fungus emerged and began infecting humans, systematically taking over their brains and turning them into The Infected. Since then, the United States military, or what's left of it, has placed much of the country under...",
+      "added": "2026-12-03",
+      "art": "library/art/the-last-of-us.jpg",
+      "video": "library/video/the-last-of-us.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "Last of Us, The (USA) (En,Fr,Es,Pt).ps3", "name": "the-last-of-us.zip", "size": 32153079163, "sha256": "47589c91fa9a8f826375b5076d37a54145f290772bfa0dd45c8b6a7d29d41f17", "pieces": [
+        { "name": "the-last-of-us.zip.part01", "url": "private:the-last-of-us__the-last-of-us.zip.part01", "size": 1992294400, "sha256": "053f1e320f2796397be84b5cbdc33aec750ac5004564c1c2e93a766c2559d9d6" },
+        { "name": "the-last-of-us.zip.part02", "url": "private:the-last-of-us__the-last-of-us.zip.part02", "size": 1992294400, "sha256": "5158ab6293a645c7f26b667994bc136ecf6f98400c9f51eaa6275e5aaa2af82f" },
+        { "name": "the-last-of-us.zip.part03", "url": "private:the-last-of-us__the-last-of-us.zip.part03", "size": 1992294400, "sha256": "0949c518f7c73dade8d39a0171c9144445fd7bf1e34553277ab7bd500f3f5ca1" },
+        { "name": "the-last-of-us.zip.part04", "url": "private:the-last-of-us__the-last-of-us.zip.part04", "size": 1992294400, "sha256": "5b70cd8fd2181c64c659b90ab0d4ee579c94ab0541ba436013342815997c1fcd" },
+        { "name": "the-last-of-us.zip.part05", "url": "private:the-last-of-us__the-last-of-us.zip.part05", "size": 1992294400, "sha256": "b4abb72356435eb2e210e01a51577b09df96549a2eadc0cfffd03df5a9815373" },
+        { "name": "the-last-of-us.zip.part06", "url": "private:the-last-of-us__the-last-of-us.zip.part06", "size": 1992294400, "sha256": "0775fa0301b643e9b5bf97ccf62ac709e203218d5b42d9bf6a8deb67b54a0242" },
+        { "name": "the-last-of-us.zip.part07", "url": "private:the-last-of-us__the-last-of-us.zip.part07", "size": 1992294400, "sha256": "31fb7696768f5a566e56e23ddb301d113798aac0305a70cd43d0b0d1d83b89f9" },
+        { "name": "the-last-of-us.zip.part08", "url": "private:the-last-of-us__the-last-of-us.zip.part08", "size": 1992294400, "sha256": "f2ba1e03c7496806c15a3074034882bbfe6e5e35d38000401e699fe7ca5a2037" },
+        { "name": "the-last-of-us.zip.part09", "url": "private:the-last-of-us__the-last-of-us.zip.part09", "size": 1992294400, "sha256": "6a539899919542ac8030607a5c80677d4b804799b58442cf0fb92914c5d9d481" },
+        { "name": "the-last-of-us.zip.part10", "url": "private:the-last-of-us__the-last-of-us.zip.part10", "size": 1992294400, "sha256": "ead9cad0fb191e1cf24e45701a226f33bbcca70217b6a79e4ad970a9818f8a75" },
+        { "name": "the-last-of-us.zip.part11", "url": "private:the-last-of-us__the-last-of-us.zip.part11", "size": 1992294400, "sha256": "ecc17ad309cfda76e8482594cb8693b80fb4657b1e4637500d7783b78a9561c6" },
+        { "name": "the-last-of-us.zip.part12", "url": "private:the-last-of-us__the-last-of-us.zip.part12", "size": 1992294400, "sha256": "1c26754c11bf5910add78399266d21fc088239a590dc09c709bee75ca4e89f61" },
+        { "name": "the-last-of-us.zip.part13", "url": "private:the-last-of-us__the-last-of-us.zip.part13", "size": 1992294400, "sha256": "e005e4bcae5a65e2dc9a94ad185f72c6f537d888cd33799920cf5a6f502de63b" },
+        { "name": "the-last-of-us.zip.part14", "url": "private:the-last-of-us__the-last-of-us.zip.part14", "size": 1992294400, "sha256": "c9464f00c409f5335306960dbb89d7a9e1984fa25e63ba426fd8358d1fece89f" },
+        { "name": "the-last-of-us.zip.part15", "url": "private:the-last-of-us__the-last-of-us.zip.part15", "size": 1992294400, "sha256": "cfbd20a994627e73715d2b446c1ff42b2a97b4292c793d8f6a570b75dfb5ba17" },
+        { "name": "the-last-of-us.zip.part16", "url": "private:the-last-of-us__the-last-of-us.zip.part16", "size": 1992294400, "sha256": "4cbacdcbad9f1b211a2ca6f3486d2291f3ea6da08d88ea415586d75ddf34bcf6" },
+        { "name": "the-last-of-us.zip.part17", "url": "private:the-last-of-us__the-last-of-us.zip.part17", "size": 276368763, "sha256": "9d515b4648a4b92430fe6355c2d466b51574e3614006a8f34a444ee23b7df6df" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
