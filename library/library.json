@@ -4824,6 +4824,22 @@
       ] }
     },
     {
+      "id": "we-love-katamari",
+      "title": "We Love Katamari",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "The quirky gameplay that captivated the world returns to roll up anything and everything that gets in your way! The King of All Cosmos grew to stardom after replacing the stars with the Prince's Katamaris. In response to this new found fame, the King is out to appease his fans...",
+      "added": "2026-12-02",
+      "art": "library/art/we-love-katamari.png",
+      "video": "library/video/we-love-katamari.mp4",
+      "files": [
+      ],
+      "parts": { "name": "We Love Katamari (USA).iso", "size": 3552477184, "sha256": "34f06fe5346c070a134fb38ded0b670afb9b9e5849304b1797da5984efc03325", "pieces": [
+        { "name": "We Love Katamari (USA).iso.part01", "url": "private:we-love-katamari__We.Love.Katamari.USA.iso.part01", "size": 1992294400, "sha256": "25d6bcde01581a2954c9519b9d2bb16c7790ef9fab14f864cfad889e4950e967" },
+        { "name": "We Love Katamari (USA).iso.part02", "url": "private:we-love-katamari__We.Love.Katamari.USA.iso.part02", "size": 1560182784, "sha256": "65a64f6bd505317c6c23760b0538660e122d155545e862c842a4722ef5246d1b" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
