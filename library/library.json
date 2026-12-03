@@ -4692,6 +4692,22 @@
       ] }
     },
     {
+      "id": "shadow-of-the-colossus",
+      "title": "Shadow of the Colossus",
+      "system": "ps2",
+      "players": "1",
+      "description": "End-level bosses are standard fare in video games, but the bosses are the levels in this unusual adventure. Developed by the studio that created the PS2's critically acclaimed Ico, Shadow of the Colossus is another fantasy-themed puzzle adventure that's light on dialog and heavy...",
+      "added": "2026-12-02",
+      "art": "library/art/shadow-of-the-colossus.png",
+      "video": "library/video/shadow-of-the-colossus.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Shadow of the Colossus (USA).iso", "size": 2693955584, "sha256": "d431a5b7e6c7009713d743c22ac5fd61077da40d5f7923e3250fe072a226eacb", "pieces": [
+        { "name": "Shadow of the Colossus (USA).iso.part01", "url": "private:shadow-of-the-colossus__Shadow.of.the.Colossus.USA.iso.part01", "size": 1992294400, "sha256": "5cd44db531a3a776f6ee9bd66e66bb08272bfd1efdd8a6aa45d962e59fee3efa" },
+        { "name": "Shadow of the Colossus (USA).iso.part02", "url": "private:shadow-of-the-colossus__Shadow.of.the.Colossus.USA.iso.part02", "size": 701661184, "sha256": "5e680cc97519bd8c15cb1458495dee9d7e27b96096fe668df685e7f5f4c8497b" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
