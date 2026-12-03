@@ -4642,6 +4642,22 @@
       ] }
     },
     {
+      "id": "ratchet-clank-going-commando",
+      "title": "Ratchet & Clank : Going Commando",
+      "system": "ps2",
+      "players": "1",
+      "description": "From the creators of Ratchet & Clank comes the next installment of this sci-fi action adventure series. Ratchet & Clank: Going Commando features more than 50 imaginative weapons and gadgets. The more things you blow up, the stronger Ratchet gets and the more advanced the weapons...",
+      "added": "2026-12-02",
+      "art": "library/art/ratchet-clank-going-commando.png",
+      "video": "library/video/ratchet-clank-going-commando.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Ratchet & Clank - Going Commando (USA) (v2.00).iso", "size": 3824615424, "sha256": "eda31b4519d16014164090e8a36733af63ef8e458a96d37d6054b65c00ec6e72", "pieces": [
+        { "name": "Ratchet & Clank - Going Commando (USA) (v2.00).iso.part01", "url": "private:ratchet-clank-going-commando__Ratchet.Clank.-.Going.Commando.USA.v2.00.iso.part01", "size": 1992294400, "sha256": "fac172e8f5b31304d59352991fa5daec211e6a4587e155597abebcf9b0291989" },
+        { "name": "Ratchet & Clank - Going Commando (USA) (v2.00).iso.part02", "url": "private:ratchet-clank-going-commando__Ratchet.Clank.-.Going.Commando.USA.v2.00.iso.part02", "size": 1832321024, "sha256": "1c38d788ad3d8c5abb565c0c71a00be9134cebf21db1f4f88f928be4b2ce7f40" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
