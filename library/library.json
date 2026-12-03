@@ -4860,6 +4860,25 @@
       "min": "3.2.0"
     },
     {
+      "id": "littlebigplanet-game-of-the-year-edition",
+      "title": "LittleBigPlanet : Game of the Year Edition",
+      "system": "ps3",
+      "players": "1-4",
+      "description": "Winner of over 80 multiple awards, including several Game of the Year awards, LittleBigPlanet returns with its signature \"Play, Create and Share\" experience plus irresistible new bonus content. Players can play 18 brand new levels, create their own experiences with bonus costume...",
+      "added": "2026-12-03",
+      "art": "library/art/littlebigplanet-game-of-the-year-edition.jpg",
+      "video": "library/video/littlebigplanet-game-of-the-year-edition.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "LittleBigPlanet - Game of the Year Edition (USA, Canada) (En,Ja,Fr,De,Es,It,Nl,Pt,Sv,No,Da,Fi,Zh,Ko,Ru).ps3", "name": "littlebigplanet-game-of-the-year-edition.zip", "size": 7334102799, "sha256": "204e2c0a31e71f17f3f8723eadcfe2614fb0862f5634e173c0307ce5f886d9cd", "pieces": [
+        { "name": "littlebigplanet-game-of-the-year-edition.zip.part01", "url": "private:littlebigplanet-game-of-the-year-edition__littlebigplanet-game-of-the-year-edition.zip.part01", "size": 1992294400, "sha256": "cf3e176b7ee6005cd9d79292a92df630a6fa096bc04089983c3cc71c8fc02953" },
+        { "name": "littlebigplanet-game-of-the-year-edition.zip.part02", "url": "private:littlebigplanet-game-of-the-year-edition__littlebigplanet-game-of-the-year-edition.zip.part02", "size": 1992294400, "sha256": "41d84698e2b0d89a86012f68cd4cf3d59cac65ab9cb454e1af228accc87ce6c2" },
+        { "name": "littlebigplanet-game-of-the-year-edition.zip.part03", "url": "private:littlebigplanet-game-of-the-year-edition__littlebigplanet-game-of-the-year-edition.zip.part03", "size": 1992294400, "sha256": "6be573826448f9769a00bbe9379422b4227e4240b4bd422d38180b92b792aeef" },
+        { "name": "littlebigplanet-game-of-the-year-edition.zip.part04", "url": "private:littlebigplanet-game-of-the-year-edition__littlebigplanet-game-of-the-year-edition.zip.part04", "size": 1357219599, "sha256": "9df4eaec1c00af901884318504d8b629af9640bc460beea2499ad67cdb424d8d" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "system": "ps3",
