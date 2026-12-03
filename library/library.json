@@ -4591,6 +4591,25 @@
       ] }
     },
     {
+      "id": "midnight-club-3-dub-edition-remix",
+      "title": "Midnight Club 3 : DUB Edition Remix",
+      "system": "ps2",
+      "players": "1-8",
+      "description": "Midnight Club 3: DUB Edition Remix is an update to Midnight Club 3: DUB Edition. It is available as a Greatest Hits release on PlayStation 2. It was released on March 12, 2006 or exactly eleven months after the original version's release. It was released on December 19, 2012 on...",
+      "added": "2026-12-02",
+      "art": "library/art/midnight-club-3-dub-edition-remix.jpg",
+      "video": "library/video/midnight-club-3-dub-edition-remix.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Midnight Club 3 - DUB Edition Remix (USA).iso", "size": 8539963392, "sha256": "de199f7e7f57b7cb603a129217f7482d50644fd66558450dfeb5612857b732f9", "pieces": [
+        { "name": "Midnight Club 3 - DUB Edition Remix (USA).iso.part01", "url": "private:midnight-club-3-dub-edition-remix__Midnight.Club.3.-.DUB.Edition.Remix.USA.iso.part01", "size": 1992294400, "sha256": "ba2c38ce6151b273ec35cfc8dfb3e8f4d74902e03c701777b4f5fe29ca1cc80d" },
+        { "name": "Midnight Club 3 - DUB Edition Remix (USA).iso.part02", "url": "private:midnight-club-3-dub-edition-remix__Midnight.Club.3.-.DUB.Edition.Remix.USA.iso.part02", "size": 1992294400, "sha256": "feb7c18940bc671eec22d994909c40a3cc88c1f88cdc08fa34e131362801542e" },
+        { "name": "Midnight Club 3 - DUB Edition Remix (USA).iso.part03", "url": "private:midnight-club-3-dub-edition-remix__Midnight.Club.3.-.DUB.Edition.Remix.USA.iso.part03", "size": 1992294400, "sha256": "4d8f9baa5f75a4156335e03948a3412367308fc6c9496dd6cd6aed79d843f5ec" },
+        { "name": "Midnight Club 3 - DUB Edition Remix (USA).iso.part04", "url": "private:midnight-club-3-dub-edition-remix__Midnight.Club.3.-.DUB.Edition.Remix.USA.iso.part04", "size": 1992294400, "sha256": "ac7285e1831da9c2ca383dde1da50022b89acbb094dfe27cfa62c017e69b8ca3" },
+        { "name": "Midnight Club 3 - DUB Edition Remix (USA).iso.part05", "url": "private:midnight-club-3-dub-edition-remix__Midnight.Club.3.-.DUB.Edition.Remix.USA.iso.part05", "size": 570785792, "sha256": "9ff2f603c1b16d3d80089c4613560a2b043f6ac1cdf50518927180af257b122b" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
