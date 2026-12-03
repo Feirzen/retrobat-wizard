@@ -4923,6 +4923,26 @@
       "min": "3.2.0"
     },
     {
+      "id": "modnation-racers",
+      "title": "Modnation Racers",
+      "system": "ps3",
+      "players": "1-4",
+      "description": "ModNation Racers on Playstation 3 is a game of racing small cars overpowered and armed! The game is user-friendly and very multiplayer oriented. You can indeed create your driver from head to toe but also customize your kart as you wish. You can also create tracks with an...",
+      "added": "2026-12-03",
+      "art": "library/art/modnation-racers.jpg",
+      "video": "library/video/modnation-racers.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "ModNation Racers (USA) (En,Fr,Es).ps3", "name": "modnation-racers.zip", "size": 9653319202, "sha256": "a3b01959c7a84a3f6a120f53882a6ad00873c5f69eea1c179008d3a196573368", "pieces": [
+        { "name": "modnation-racers.zip.part01", "url": "private:modnation-racers__modnation-racers.zip.part01", "size": 1992294400, "sha256": "891b57c0f7bca36473acdaa2a347973850509285645e323c142a9f54aeb45798" },
+        { "name": "modnation-racers.zip.part02", "url": "private:modnation-racers__modnation-racers.zip.part02", "size": 1992294400, "sha256": "a715854855a47b128f2d4219a0a07a2248fcf4505bcc6f325db82c298ed011e5" },
+        { "name": "modnation-racers.zip.part03", "url": "private:modnation-racers__modnation-racers.zip.part03", "size": 1992294400, "sha256": "897f0a127e0159aa83fb0447bc39eeaacb831f70c30dcf38c99ddad1ad7ccb1a" },
+        { "name": "modnation-racers.zip.part04", "url": "private:modnation-racers__modnation-racers.zip.part04", "size": 1992294400, "sha256": "e6130c79a5766736c75dda734113ad7ad9a9214b69aed84b31a669e7a99d4b33" },
+        { "name": "modnation-racers.zip.part05", "url": "private:modnation-racers__modnation-racers.zip.part05", "size": 1684141602, "sha256": "21a6b0d2ce264f170ec898d8457e4a3ab628b82cea763fd7ba14ae2c0b1ad995" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "system": "ps3",
