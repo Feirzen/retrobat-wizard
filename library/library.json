@@ -4740,6 +4740,22 @@
       ] }
     },
     {
+      "id": "sly-cooper-and-the-thievius-raccoonus",
+      "title": "Sly Cooper and the Thievius Raccoonus",
+      "system": "ps2",
+      "players": "1",
+      "description": "Sly Cooper is the latest in a long line of master thieves. When he was a kit, a gang called the Fiendish Five killed his family and divided up their book on the art of thieving: the Thievius Raccoonus. Sly must defeat all the members of the gang to recover the book while evading...",
+      "added": "2026-12-02",
+      "art": "library/art/sly-cooper-and-the-thievius-raccoonus.png",
+      "video": "library/video/sly-cooper-and-the-thievius-raccoonus.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Sly Cooper and the Thievius Raccoonus (USA).iso", "size": 2802319360, "sha256": "b7d46b478efd1455f2142c00a0c81c3cf900bf46a72d0808e6d8bc477d25f49a", "pieces": [
+        { "name": "Sly Cooper and the Thievius Raccoonus (USA).iso.part01", "url": "private:sly-cooper-and-the-thievius-raccoonus__Sly.Cooper.and.the.Thievius.Raccoonus.USA.iso.part01", "size": 1992294400, "sha256": "bfd55b6abbc65df7cfa7423299bc9bb37d8b9d5af5d2fdcee792d50c4395fe89" },
+        { "name": "Sly Cooper and the Thievius Raccoonus (USA).iso.part02", "url": "private:sly-cooper-and-the-thievius-raccoonus__Sly.Cooper.and.the.Thievius.Raccoonus.USA.iso.part02", "size": 810024960, "sha256": "aeb0557c966dc29ec84b2827d1aeeb9842ed2b920f1c5de0e29bbfa44f1f9d3d" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
