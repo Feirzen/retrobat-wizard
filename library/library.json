@@ -4840,6 +4840,26 @@
       ] }
     },
     {
+      "id": "demon-s-souls",
+      "title": "Demon's Souls",
+      "system": "ps3",
+      "players": "1",
+      "description": "King Allant the XII, the last king of Boletaria, searched tirelessly to expand his might. The Nexus, a great ice shrine nestled in the mountains, bestowed the power of the souls onto him, bringing prosperity to his kingdom. Still unsated, he returned again to the Nexus, where he...",
+      "added": "2026-12-02",
+      "art": "library/art/demon-s-souls.png",
+      "video": "library/video/demon-s-souls.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "Demon's Souls (USA).ps3", "name": "demon-s-souls.zip", "size": 8450735592, "sha256": "b9cfd431cb531462fdf80ab3e9425de2e8e096680fb1f1df511dc7ac187b5624", "pieces": [
+        { "name": "demon-s-souls.zip.part01", "url": "private:demon-s-souls__demon-s-souls.zip.part01", "size": 1992294400, "sha256": "89b91fc73b97e2482caf12bb0a5d79c392a451d3ce6c51da05a97f3039719a88" },
+        { "name": "demon-s-souls.zip.part02", "url": "private:demon-s-souls__demon-s-souls.zip.part02", "size": 1992294400, "sha256": "73bc6f60c9c32eac43057b50e9619c014cca46d5a3af5f39cb90fcfd2b5e4d92" },
+        { "name": "demon-s-souls.zip.part03", "url": "private:demon-s-souls__demon-s-souls.zip.part03", "size": 1992294400, "sha256": "a4bd79dd1de33f82a661f73d88457b590c46639923f85bcf4f679f59f85a1a8a" },
+        { "name": "demon-s-souls.zip.part04", "url": "private:demon-s-souls__demon-s-souls.zip.part04", "size": 1992294400, "sha256": "396ba7e4aa0c1ee52cb59dfb4f199744f80c11d2a9dd2f7b3edb272ea4a0ed6f" },
+        { "name": "demon-s-souls.zip.part05", "url": "private:demon-s-souls__demon-s-souls.zip.part05", "size": 481557992, "sha256": "ff65a675a0c7b870f3629955118fdde30e2866613fa7c1809b5d94d73a830ada" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
