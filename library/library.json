@@ -4903,6 +4903,26 @@
       "min": "3.2.0"
     },
     {
+      "id": "littlebigplanet-3",
+      "title": "LittleBigPlanet 3",
+      "system": "ps3",
+      "players": "1-4",
+      "description": "Sackboy is back - and he's brought along new friends! PlayStation's most imaginative franchise, LittleBigPlanet, is back with a new cast of playable plush characters in the biggest handcrafted adventure yet! Three all-new hand-stitched heroes will completely change the way you...",
+      "added": "2026-12-03",
+      "art": "library/art/littlebigplanet-3.png",
+      "video": "library/video/littlebigplanet-3.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "LittleBigPlanet 3 (USA) (En,Fr).ps3", "name": "littlebigplanet-3.zip", "size": 8117705949, "sha256": "c0ab9d638aa59ba914e6f04b7bf943f40ba80364cb9424b4ff1bfdba04092255", "pieces": [
+        { "name": "littlebigplanet-3.zip.part01", "url": "private:littlebigplanet-3__littlebigplanet-3.zip.part01", "size": 1992294400, "sha256": "a3749b81f8b5a8bb853ad8c06abd48a910e80c36d841361042c373304d06e63c" },
+        { "name": "littlebigplanet-3.zip.part02", "url": "private:littlebigplanet-3__littlebigplanet-3.zip.part02", "size": 1992294400, "sha256": "b204df5717e49cb45535c2b5400dbef506b6151203193d5d78c8295acf09bc9a" },
+        { "name": "littlebigplanet-3.zip.part03", "url": "private:littlebigplanet-3__littlebigplanet-3.zip.part03", "size": 1992294400, "sha256": "6f3ac1cb33a78f98fab51100d47c40eb6d2fa19896b0088b9b93031a32e5b15c" },
+        { "name": "littlebigplanet-3.zip.part04", "url": "private:littlebigplanet-3__littlebigplanet-3.zip.part04", "size": 1992294400, "sha256": "61cc08e22d710a7a8487cd40df0114c61723b4c7c24c87f0e274f2309ad502ca" },
+        { "name": "littlebigplanet-3.zip.part05", "url": "private:littlebigplanet-3__littlebigplanet-3.zip.part05", "size": 148528349, "sha256": "b8ffe4d0b68172c4736c0543789be6fd83490d36fd55f877ebb928ebccb93cb1" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "system": "ps3",
