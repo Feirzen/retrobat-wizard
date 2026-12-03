@@ -4879,6 +4879,30 @@
       "min": "3.2.0"
     },
     {
+      "id": "littlebigplanet-2-special-edition",
+      "title": "LittleBigPlanet 2 : Special Edition",
+      "system": "ps3",
+      "players": "1-4",
+      "description": "The LittleBigPlanet 2: Special Edition contains over $35 worth of bonus content, including the LittleBigPlanet 2 Move Pack: Rise of the Cakeling, which combines the PlayStation Move motion controller with the world of LittleBigPlanet, a completely new Sackboy adventure with...",
+      "added": "2026-12-03",
+      "art": "library/art/littlebigplanet-2-special-edition.jpg",
+      "video": "library/video/littlebigplanet-2-special-edition.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "LittleBigPlanet 2 - Special Edition (USA) (En,Fr,Es,Pt).ps3", "name": "littlebigplanet-2-special-edition.zip", "size": 17407823687, "sha256": "21afb3b965443cf6f62d9d847614b2c6cc853a5112a10ff3cfac67ca071320c8", "pieces": [
+        { "name": "littlebigplanet-2-special-edition.zip.part01", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part01", "size": 1992294400, "sha256": "61d27f7a71d44dda792ebe820948e72c6bb5d8c7b03a3c341a86984d080eeeba" },
+        { "name": "littlebigplanet-2-special-edition.zip.part02", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part02", "size": 1992294400, "sha256": "15a6ae93d49c942419479638a54855ee2ec1d47bbe07147b4b03518f024a312b" },
+        { "name": "littlebigplanet-2-special-edition.zip.part03", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part03", "size": 1992294400, "sha256": "a42b363668b79b832b421695b9b1cc568857d8cfaa490b923fe140e947e4bb17" },
+        { "name": "littlebigplanet-2-special-edition.zip.part04", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part04", "size": 1992294400, "sha256": "1714f8725858521cccd416f9a698f654437c3105c6a5db0932feb15a2dd7b4dd" },
+        { "name": "littlebigplanet-2-special-edition.zip.part05", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part05", "size": 1992294400, "sha256": "99afe9704455192702665843b32df29cc3a133a16e66b869884bb284bec1889c" },
+        { "name": "littlebigplanet-2-special-edition.zip.part06", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part06", "size": 1992294400, "sha256": "8242595b573b1c8813d7719a184e74199ca6edc8b30cdd95e96acd514d2b7dcc" },
+        { "name": "littlebigplanet-2-special-edition.zip.part07", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part07", "size": 1992294400, "sha256": "bc05eb917b31930ef277e53684cd4038edf1635e7a4bd5ee8809fd45c5342013" },
+        { "name": "littlebigplanet-2-special-edition.zip.part08", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part08", "size": 1992294400, "sha256": "1105b2a2ca4fa9187933505e96826a806368032eb6fd2a751873dec3fb00629e" },
+        { "name": "littlebigplanet-2-special-edition.zip.part09", "url": "private:littlebigplanet-2-special-edition__littlebigplanet-2-special-edition.zip.part09", "size": 1469468487, "sha256": "950afe6853ae1d4eeb776398d6ef214d3d1f2e356ec727975a267e1b5a0424bf" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "system": "ps3",
