@@ -4962,6 +4962,31 @@
       "min": "3.2.0"
     },
     {
+      "id": "ratchet-clank-all-4-one",
+      "title": "Ratchet & Clank : All 4 One",
+      "system": "ps3",
+      "players": "",
+      "description": "We find our heroes in the midst of a dilemma of intergalactic proportions when Dr. Nefarious' latest evil plan goes awry leaving Ratchet, Clank, Qwark and Nefarious himself caught in the snare of a powerful and mysterious machine. Begrudgingly, the Galaxy's biggest do-gooders...",
+      "added": "2026-12-03",
+      "art": "library/art/ratchet-clank-all-4-one.jpg",
+      "video": "library/video/ratchet-clank-all-4-one.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "Ratchet & Clank - All 4 One (USA, Brazil) (En,Fr,Es).ps3", "name": "ratchet-clank-all-4-one.zip", "size": 19418959345, "sha256": "2fcd20da3fb33f21a6f57190ea720c1280f717b16584599ac49b3faeb9ba0af1", "pieces": [
+        { "name": "ratchet-clank-all-4-one.zip.part01", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part01", "size": 1992294400, "sha256": "ed6c4fa2775c21bea2a31b3c6b6bf9101aa916182efc62bcc94f4a4d67fd22d5" },
+        { "name": "ratchet-clank-all-4-one.zip.part02", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part02", "size": 1992294400, "sha256": "1ec8709adef0539878dd48d4b5e11e5afe97c97e414a393c25b5cf5327fd37b0" },
+        { "name": "ratchet-clank-all-4-one.zip.part03", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part03", "size": 1992294400, "sha256": "9c6970b67e78de72b70a4c3a9d4817d9ce77ffbd538058c9ce0d88e8f50d9f07" },
+        { "name": "ratchet-clank-all-4-one.zip.part04", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part04", "size": 1992294400, "sha256": "7e2ef3d4511d31c5c4d25e0aca56d7b0250211909057c98c248e6e68b7de8f20" },
+        { "name": "ratchet-clank-all-4-one.zip.part05", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part05", "size": 1992294400, "sha256": "c302be74959c77007bc27961dedda336e614979f3202b729d81b726411b926d9" },
+        { "name": "ratchet-clank-all-4-one.zip.part06", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part06", "size": 1992294400, "sha256": "192f995e14b4df981031de4e315243b268b1546eb417be58142eb791e0f5028e" },
+        { "name": "ratchet-clank-all-4-one.zip.part07", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part07", "size": 1992294400, "sha256": "dabf80e27567ac053271933685cb8f8be88c9800884fa82eaff69eaaf14eb819" },
+        { "name": "ratchet-clank-all-4-one.zip.part08", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part08", "size": 1992294400, "sha256": "ab17334110f3be1a1cc8e8b2b20a5ca6477eda0013b27ded573cc1b79a382e21" },
+        { "name": "ratchet-clank-all-4-one.zip.part09", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part09", "size": 1992294400, "sha256": "a32a8b9318f635264c36f0ed1d7652ed564b8b693dc60e21312349a2e3918638" },
+        { "name": "ratchet-clank-all-4-one.zip.part10", "url": "private:ratchet-clank-all-4-one__ratchet-clank-all-4-one.zip.part10", "size": 1488309745, "sha256": "646955985fe4481e7af747bd3aadf73261808ed80f3496fbd3fbda05c6bbfec1" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "system": "ps3",
