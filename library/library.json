@@ -4773,6 +4773,23 @@
       ] }
     },
     {
+      "id": "star-wars-battlefront",
+      "title": "Star Wars : Battlefront",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Star Wars: Battlefront encompasses battles between four main factions from both the original and prequel trilogies: the Galactic Republic and the Confederacy of Independent Systems (CIS) of the prequel era, and the Rebel Alliance and Galactic Empire of the classic trilogy....",
+      "added": "2026-12-02",
+      "art": "library/art/star-wars-battlefront.png",
+      "video": "library/video/star-wars-battlefront.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Star Wars - Battlefront (USA).iso", "size": 4697260032, "sha256": "92cbed1aa64817d8db425a8c2982590a727a1bc0ec62fd7c2dc2d02610ef930d", "pieces": [
+        { "name": "Star Wars - Battlefront (USA).iso.part01", "url": "private:star-wars-battlefront__Star.Wars.-.Battlefront.USA.iso.part01", "size": 1992294400, "sha256": "2cb168ce7e6cd92576f4d250be1ee764f30f6ddf9420e2fb4ab704dc616bfefd" },
+        { "name": "Star Wars - Battlefront (USA).iso.part02", "url": "private:star-wars-battlefront__Star.Wars.-.Battlefront.USA.iso.part02", "size": 1992294400, "sha256": "9eb40ce0259889ddf470025003513a81c2cdcef2d9b74f5d07c09ca375b7ae1c" },
+        { "name": "Star Wars - Battlefront (USA).iso.part03", "url": "private:star-wars-battlefront__Star.Wars.-.Battlefront.USA.iso.part03", "size": 712671232, "sha256": "1037f9fc1608dd83850bc5f48f73a44951ac90760b79ef904666428a7e4ca754" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
