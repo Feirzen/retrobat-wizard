@@ -4943,6 +4943,25 @@
       "min": "3.2.0"
     },
     {
+      "id": "playstation-all-stars-battle-royale",
+      "title": "Playstation All-stars Battle Royale",
+      "system": "ps3",
+      "players": "2-4",
+      "description": "PlayStation All-Stars Battle Royale is a fighting game for PS3. It brings together twenty or so of Sony's iconic characters, such as PaRappa, Kratos from God of War, Sly, Nathan Drake from Uncharted and Big Daddy from Bioshock. The matches allow for games between the Vita and...",
+      "added": "2026-12-03",
+      "art": "library/art/playstation-all-stars-battle-royale.jpg",
+      "video": "library/video/playstation-all-stars-battle-royale.mp4",
+      "files": [
+      ],
+      "bundle": { "folder": "PlayStation All-Stars Battle Royale (USA) (En,Fr,Es,Pt).ps3", "name": "playstation-all-stars-battle-royale.zip", "size": 6315223515, "sha256": "6744212537f63115cdb1095f0769de23138fb77ed675787995a41aeca073c764", "pieces": [
+        { "name": "playstation-all-stars-battle-royale.zip.part01", "url": "private:playstation-all-stars-battle-royale__playstation-all-stars-battle-royale.zip.part01", "size": 1992294400, "sha256": "0b2c4986b8adbe9d53c5dbfa763a5921e75e52e79b7ac82210cb0024a7625071" },
+        { "name": "playstation-all-stars-battle-royale.zip.part02", "url": "private:playstation-all-stars-battle-royale__playstation-all-stars-battle-royale.zip.part02", "size": 1992294400, "sha256": "8335aa86c4020b4df0c7e8e0830cf2a9c3d0070006199c03cbb6fb7f3240336d" },
+        { "name": "playstation-all-stars-battle-royale.zip.part03", "url": "private:playstation-all-stars-battle-royale__playstation-all-stars-battle-royale.zip.part03", "size": 1992294400, "sha256": "943d997f1810f3318490f7ab360d327ce058c9ceacf1459729481fa4ed10392c" },
+        { "name": "playstation-all-stars-battle-royale.zip.part04", "url": "private:playstation-all-stars-battle-royale__playstation-all-stars-battle-royale.zip.part04", "size": 338340315, "sha256": "16565f80e4b1603f8572e087c37a7af09f9d7fda7b12a6cc278e3fad0bab79ed" }
+      ] },
+      "min": "3.2.0"
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "system": "ps3",
