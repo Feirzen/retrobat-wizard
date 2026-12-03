@@ -4658,6 +4658,23 @@
       ] }
     },
     {
+      "id": "ratchet-clank-up-your-arsenal",
+      "title": "Ratchet & Clank : Up Your Arsenal",
+      "system": "ps2",
+      "players": "1-8",
+      "description": "In Ratchet & Clank: Up Your Arsenal, Ratchet and Clank once again team up for an all-new adventure that combines diverse gameplay with elements of action, exploration, adventure, puzzle-solving, strategy, and role-playing into one experience. Together with the Q-Force, Ratchet...",
+      "added": "2026-12-02",
+      "art": "library/art/ratchet-clank-up-your-arsenal.png",
+      "video": "library/video/ratchet-clank-up-your-arsenal.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Ratchet & Clank - Up Your Arsenal (USA) (En,Fr,Es).iso", "size": 4379377664, "sha256": "e3b571f3dbf7ec38c7bf084a0dc6416ae37ec1cc003f7b9a0a266f1838c393db", "pieces": [
+        { "name": "Ratchet & Clank - Up Your Arsenal (USA) (En,Fr,Es).iso.part01", "url": "private:ratchet-clank-up-your-arsenal__Ratchet.Clank.-.Up.Your.Arsenal.USA.En.Fr.Es.iso.part01", "size": 1992294400, "sha256": "2293a78c693aa92a7609082a0fbcea0d4af2d562108f452405bfce84bff29455" },
+        { "name": "Ratchet & Clank - Up Your Arsenal (USA) (En,Fr,Es).iso.part02", "url": "private:ratchet-clank-up-your-arsenal__Ratchet.Clank.-.Up.Your.Arsenal.USA.En.Fr.Es.iso.part02", "size": 1992294400, "sha256": "dede3835392edfd7f8f3290b8c41b317ed152e4661db1b5590ef64cf71147c58" },
+        { "name": "Ratchet & Clank - Up Your Arsenal (USA) (En,Fr,Es).iso.part03", "url": "private:ratchet-clank-up-your-arsenal__Ratchet.Clank.-.Up.Your.Arsenal.USA.En.Fr.Es.iso.part03", "size": 394788864, "sha256": "083448501c5c0e11aeded87935b95fb0ce09523ba22aa5238d7d9b9e9c23043b" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
