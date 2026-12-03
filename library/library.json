@@ -4708,6 +4708,22 @@
       ] }
     },
     {
+      "id": "sly-2-band-of-thieves",
+      "title": "Sly 2 : Band of Thieves",
+      "system": "ps2",
+      "players": "1",
+      "description": "Thief and raccoon Sly Cooper returns in a new cel-shaded platforming adventure wherein he forms a band of thieves with Bentley the turtle and Murray the purple, hippo-like creature, which each have their own role within the game. Sly is the fastest, most agile member of the band...",
+      "added": "2026-12-02",
+      "art": "library/art/sly-2-band-of-thieves.jpg",
+      "video": "library/video/sly-2-band-of-thieves.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Sly 2 - Band of Thieves (USA).iso", "size": 2884141056, "sha256": "225ab9d824e15d8f985c8cc16bd6210f1fb174d36b56cd2abbdac2dba1fc1830", "pieces": [
+        { "name": "Sly 2 - Band of Thieves (USA).iso.part01", "url": "private:sly-2-band-of-thieves__Sly.2.-.Band.of.Thieves.USA.iso.part01", "size": 1992294400, "sha256": "f51642fcea8f8ea48f74bb3ee0ac4252bde3c22bff36867afe8cb259ee986264" },
+        { "name": "Sly 2 - Band of Thieves (USA).iso.part02", "url": "private:sly-2-band-of-thieves__Sly.2.-.Band.of.Thieves.USA.iso.part02", "size": 891846656, "sha256": "dbcaf44dbbb7b97fcb5435c1c7b524d2c612dd570ca016d3f59aab266bb70f49" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
