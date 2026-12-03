@@ -4790,6 +4790,23 @@
       ] }
     },
     {
+      "id": "star-wars-battlefront-ii",
+      "title": "Star Wars : Battlefront II",
+      "system": "ps2",
+      "players": "2-24",
+      "description": "Battlefront II features a more narrative-based campaign, retelling portions of the Star Wars story from the point of view of a veteran Imperial stormtrooper, reminiscing about his tour of duty in service of both the Galactic Republic and as part of the Galactic Empire. Gameplay...",
+      "added": "2026-12-02",
+      "art": "library/art/star-wars-battlefront-ii.png",
+      "video": "library/video/star-wars-battlefront-ii.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Star Wars - Battlefront II (USA) (v2.01).iso", "size": 4665671680, "sha256": "831f6b45ce8915c78f0c23544e4beacc95e9d896436dd11b805755532cf8f8e5", "pieces": [
+        { "name": "Star Wars - Battlefront II (USA) (v2.01).iso.part01", "url": "private:star-wars-battlefront-ii__Star.Wars.-.Battlefront.II.USA.v2.01.iso.part01", "size": 1992294400, "sha256": "15636d772984b5708fdff0da037f8285500e41f94eea9b7393a813d72047d348" },
+        { "name": "Star Wars - Battlefront II (USA) (v2.01).iso.part02", "url": "private:star-wars-battlefront-ii__Star.Wars.-.Battlefront.II.USA.v2.01.iso.part02", "size": 1992294400, "sha256": "7f4c413bc797741f1f01b0a44acf37e8e29330c2d9d7db47e6aa2f75fe1575ee" },
+        { "name": "Star Wars - Battlefront II (USA) (v2.01).iso.part03", "url": "private:star-wars-battlefront-ii__Star.Wars.-.Battlefront.II.USA.v2.01.iso.part03", "size": 681082880, "sha256": "abf0bae5c63289d72d18ed79724ceac15662ba8aff921a1140d98f876dc598bf" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
