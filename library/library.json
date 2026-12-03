@@ -4610,6 +4610,22 @@
       ] }
     },
     {
+      "id": "mortal-kombat-shaolin-monks",
+      "title": "Mortal Kombat : Shaolin Monks",
+      "system": "ps2",
+      "players": "1-2",
+      "description": "Inspired in part by the action-RPG-styled \"Konquest\" segments of 2004's Deception, Mortal Kombat: Shaolin Monks is a full-fledged fighting adventure that leads players in a violent, epic struggle through the storied Mortal Kombat universe. As either of two of the series' Shaolin...",
+      "added": "2026-12-02",
+      "art": "library/art/mortal-kombat-shaolin-monks.png",
+      "video": "library/video/mortal-kombat-shaolin-monks.mp4",
+      "files": [
+      ],
+      "parts": { "name": "Mortal Kombat - Shaolin Monks (USA).iso", "size": 3495460864, "sha256": "70ec3eb9dcd716e430d0ef4f64db3e3d17d130294f1b9e82082bed46e84a17d9", "pieces": [
+        { "name": "Mortal Kombat - Shaolin Monks (USA).iso.part01", "url": "private:mortal-kombat-shaolin-monks__Mortal.Kombat.-.Shaolin.Monks.USA.iso.part01", "size": 1992294400, "sha256": "a28bf5c1e53e2e744eda57495be4ebf1bf30074fa601d8c23bf49a599bad20d7" },
+        { "name": "Mortal Kombat - Shaolin Monks (USA).iso.part02", "url": "private:mortal-kombat-shaolin-monks__Mortal.Kombat.-.Shaolin.Monks.USA.iso.part02", "size": 1503166464, "sha256": "f2a97bcb698832d9a9f48ffad1153619aafc942e6a12b5deba3c4a4c25f4e182" }
+      ] }
+    },
+    {
       "id": "ape-escape",
       "title": "Ape Escape",
       "system": "psx",
