@@ -50,6 +50,7 @@ param(
     [int]    $KeepDays    = 365,
     [int]    $MaxFileMB   = 128,
     [switch] $Full,          # ignore the index and re-check everything
+    [switch] $DuringPlay,    # the 15-minute backup while a game runs: big disk images wait for the game to end
     [switch] $Quiet
 )
 
@@ -203,6 +204,15 @@ foreach ($d in @($BackupRoot, $versionRoot)) {
     if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
 }
 
+# --- one backup at a time (2026-11-30) --------------------------------------
+#  The game-end hook and the mid-game timer backup (Watch-Dolphin.ps1) can meet.
+#  The second waits for the first (up to 3 minutes), so the index is never
+#  written by two at once.
+$saveMutex = New-Object System.Threading.Mutex($false, 'Local\RetroBatWizardSaveBackup')
+$haveMutex = $false
+try { $haveMutex = $saveMutex.WaitOne(180000) } catch [System.Threading.AbandonedMutexException] { $haveMutex = $true }
+if (-not $haveMutex) { Write-Log 'Another save backup is still running; this one stepped aside.' 'WARN'; return }
+
 # --- Load the index -------------------------------------------------------
 $index = @{}
 if (-not $Full -and (Test-Path -LiteralPath $indexPath)) {
@@ -220,11 +230,31 @@ $statePatterns = @(
 $junkPatterns = @('\.png$', '\.jpe?g$', '\.log$', '\.tmp$', '\.txt$')
 $excludeFile  = ($statePatterns + $junkPatterns) -join '|'
 
+# (2026-12-02, second save audit) Those name rules are for RetroArch-style
+# save folders. Inside a console's own save storage EVERY file belongs to the
+# save: a Wii save keeps pictures as GF_*.jpg, Kirby's Wii U save has
+# cking_pic0_10.sav, a PS3 save has ICON0.PNG. There nothing is left out by name.
+$keepAllRegex = '^(wii|gamecube)\\dolphin-emu\\User\\(Wii\\title|Wii\\shared2|GC)\\|^wiiu\\cemu\\mlc01\\usr\\save\\|^ps3\\|^switch\\|^psvita\\|^xbox360\\|^3ds\\[^\\]+\\(sdmc|nand)\\'
+$nameSkipped = 0
+function Test-SkipByName([string]$Rel, [string]$Name) {
+    if ($Name -notmatch $excludeFile) { return $false }
+    if ($Rel -match $keepAllRegex) { return $false }
+    $script:nameSkipped++
+    return $true
+}
+
+# (2026-11-30, the save audit) 'nvram', 'hi' and 'cfg' came off this list: those are
+# MAME's own saves (an arcade board's memory, high scores, its settings) - 854
+# files under saves\mame\nvram were never versioned. What stays out is art,
+# caches, dumps, save STATES (swept separately), recordings and CHD diffs.
 $excludeDirs = @(
-    'artwork', 'ctrlr', 'Load', 'TEXTURES', 'Cache', 'ShaderCache', 'Logs', 'Dump',
-    'nvram', 'states', 'diff', 'snap', 'inp', 'cfg', 'hi', 'comments'
+    'artwork', 'ctrlr', 'TEXTURES', 'Cache', 'ShaderCache', 'Logs', 'Dump',
+    'states', 'diff', 'snap', 'inp', 'comments'
 )
 $excludeDirRegex = '(^|\\)(' + (($excludeDirs | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')(\\|$)'
+# (2026-12-02) Dolphin's Load folder: only the texture packs and mods in it are
+# left out. Load\WiiSD.raw is the Wii's SD card, where some games save.
+$excludeDirRegex = '(' + $excludeDirRegex + ')|((^|\\)Load\\(Textures|GraphicMods|DynamicInputTextures|Riivolution|ResourcePacks)(\\|$))'
 
 # Folders excluded by their WHOLE PATH, not just their name, because the same
 # folder name means something different elsewhere.
@@ -249,7 +279,15 @@ $excludePaths = @(
 $excludePathRegex = '^(' + (($excludePaths | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')(\\|$)'
 
 $maxBytes = $MaxFileMB * 1MB
-$new = 0; $same = 0; $pruned = 0; $failed = 0; $skipped = 0; $bytes = 0
+# (2026-11-30) Whole-console storage that is bigger than the cap but IS the save:
+# xemu's Xbox hard drive and its eeprom, PS2 memory cards. Backed up whatever
+# their size, keeping fewer versions ($KeepBig) because each is large.
+$bigAllowRegex = '(\.qcow2|\.ps2|\.mcd|\.vmc)$|(^|\\)(eeprom\.bin|WiiSD\.raw)$'
+# Files this big keep fewer copies, plus one more than a day old (2026-12-02)
+# so a bad afternoon can never push out every good copy.
+$KeepBig = 4
+$bigBytes = 64MB
+$new = 0; $same = 0; $pruned = 0; $failed = 0; $skipped = 0; $bytes = 0; $tooBig = @()
 
 # ---------------------------------------------------------------------------
 #  THE INDEX MUST FORGET FILES THAT ARE GONE   (added 2026-08-29, v7)
@@ -275,7 +313,12 @@ $enumerated = $false
 
 try {
     $files = @(Get-ChildItem -LiteralPath $SavesRoot -Recurse -File -Force -ErrorAction SilentlyContinue |
-             Where-Object { $_.Name -notmatch $excludeFile -and $_.Length -le $maxBytes })
+             Where-Object { -not (Test-SkipByName ($_.FullName.Substring($SavesRoot.Length).TrimStart('\')) $_.Name) -and ($_.Length -le $maxBytes -or $_.Name -match $bigAllowRegex) })
+    # anything left out for its size is SAID, never dropped silently
+    $tooBig = @(Get-ChildItem -LiteralPath $SavesRoot -Recurse -File -Force -ErrorAction SilentlyContinue |
+             Where-Object { $_.Length -gt $maxBytes -and $_.Name -notmatch $bigAllowRegex } |
+             ForEach-Object { $_.FullName.Substring($SavesRoot.Length).TrimStart('\') } |
+             Where-Object { ($_ -notmatch $excludeFile -or $_ -match $keepAllRegex) -and $_ -notmatch $excludePathRegex -and (Split-Path $_ -Parent) -notmatch $excludeDirRegex -and $_ -notmatch '^ps3\\rpcs3\\dev_hdd0\\game\\' })
 
     # the PC ports' own save folders, filed as <system>\_port\<file>
     $portRel = @{}
@@ -309,6 +352,11 @@ try {
         # excluded should have its old index entry dropped too, which is what
         # cleared out Cemu's play-diary leftovers.
         $seen[$rel] = $true
+
+        # (2026-12-02) During play, a disk image of gigabytes (the Xbox's hard
+        # drive) is open in the emulator and would be copied every 15 minutes.
+        # It waits for the game to end, when the game-end backup takes it.
+        if ($DuringPlay -and $f.Length -ge $bigBytes) { $same++; continue }
 
         # --- FAST PATH -----------------------------------------------------
         # Unchanged timestamp + size, and the version we recorded is still on
@@ -358,28 +406,56 @@ try {
         $dest = Join-Path $histDir ('{0}_{1}__{2}' -f $stamp, $short, $shortLeaf)
         if (-not $PSCmdlet.ShouldProcess($dest, 'Save new version')) { continue }
 
-        try {
-            Copy-Item -LiteralPath $f.FullName -Destination $dest -Force -ErrorAction Stop
-
-            # Verify the copy landed whole. A shutdown mid-copy would otherwise
-            # leave a truncated file that the index would wrongly trust.
-            $written = Get-Item -LiteralPath $dest -ErrorAction Stop
-            if ($written.Length -ne $f.Length) {
-                Remove-Item -LiteralPath $dest -Force -ErrorAction SilentlyContinue
-                throw "copy was incomplete ($($written.Length) of $($f.Length) bytes)"
+        # (2026-11-30, the save audit) A game can be writing the file while it is
+        # copied (the mid-game timer backup, or an emulator still closing):
+        # Dolphin's fst.bin once landed 77632 of 75840 bytes. So the copy only
+        # counts when the file did not change while it was copied: same size and
+        # time before and after, and the copy's own checksum is what names it.
+        # Otherwise wait a moment and try again, three times.
+        $ok = $false; $lastWhy = ''
+        for ($try = 1; $try -le 3 -and -not $ok; $try++) {
+            try {
+                $before = Get-Item -LiteralPath $f.FullName -ErrorAction Stop
+                $tmpDest = $dest + '.partial'
+                Copy-Item -LiteralPath $f.FullName -Destination $tmpDest -Force -ErrorAction Stop
+                $after = Get-Item -LiteralPath $f.FullName -ErrorAction Stop
+                $written = Get-Item -LiteralPath $tmpDest -ErrorAction Stop
+                if ($after.Length -ne $before.Length -or $after.LastWriteTimeUtc -ne $before.LastWriteTimeUtc -or $written.Length -ne $after.Length) {
+                    Remove-Item -LiteralPath $tmpDest -Force -ErrorAction SilentlyContinue
+                    $lastWhy = "it changed while it was being copied ($($written.Length) of $($after.Length) bytes)"
+                    Start-Sleep -Seconds 2
+                    continue
+                }
+                $copyHash = (Get-FileHash -LiteralPath $tmpDest -Algorithm SHA256 -ErrorAction Stop).Hash.Substring(0,8).ToLower()
+                if ($copyHash -ne $short) {
+                    $short = $copyHash
+                    $dest = Join-Path $histDir ('{0}_{1}__{2}' -f $stamp, $short, $shortLeaf)
+                }
+                if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $tmpDest -Force -ErrorAction SilentlyContinue }
+                else { Move-Item -LiteralPath $tmpDest -Destination $dest -Force -ErrorAction Stop }
+                $ok = $true
+                $new++; $bytes += $after.Length
+                $index[$rel] = @{ m = $after.LastWriteTimeUtc.Ticks; s = $after.Length; h = $short; v = (Get-RelativeVersionPath $dest) }
             }
-
-            $new++; $bytes += $f.Length
-            $index[$rel] = @{ m = $f.LastWriteTimeUtc.Ticks; s = $f.Length; h = $short; v = (Get-RelativeVersionPath $dest) }
+            catch { $lastWhy = $_.Exception.Message; try { if (Test-Path -LiteralPath ($dest + '.partial')) { Remove-Item -LiteralPath ($dest + '.partial') -Force } } catch { }; Start-Sleep -Seconds 1 }
         }
-        catch { Write-Problem "Failed to version $rel - $($_.Exception.Message)"; $failed++; continue }
+        if (-not $ok) { Write-Problem "Failed to version $rel - $lastWhy (tried 3 times; the next backup tries again)"; $failed++; continue }
 
         # --- Prune this file's history ------------------------------------
         $cutoff  = (Get-Date).AddDays(-$KeepDays)
-        $history = Get-ChildItem -LiteralPath $histDir -File -ErrorAction SilentlyContinue | Sort-Object Name -Descending
-        if ($history.Count -gt $KeepPerFile) {
-            foreach ($old in $history | Select-Object -Skip $KeepPerFile) {
-                if (-not $keepAnyAge -and $old.LastWriteTime -gt $cutoff) { continue }
+        $history = @(Get-ChildItem -LiteralPath $histDir -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike '*.partial' -and $_.Name -notmatch '_prerestore__' } | Sort-Object Name -Descending)
+        $isBig = ($f.Length -ge $bigBytes)
+        $keepN = $(if ($isBig) { $KeepBig } else { $KeepPerFile })
+        # For a big file, the newest copy made more than a day ago stays too.
+        $dayOld = ''
+        if ($isBig) {
+            $dayAgo = (Get-Date).AddDays(-1).ToString('yyyy-MM-dd_HHmmss')
+            foreach ($h in $history) { if ($h.Name.Length -ge 17 -and $h.Name.Substring(0, 17) -lt $dayAgo) { $dayOld = $h.Name; break } }
+        }
+        if ($history.Count -gt $keepN) {
+            foreach ($old in $history | Select-Object -Skip $keepN) {
+                if ($old.Name -eq $dayOld) { continue }
+                if (-not $isBig -and -not $keepAnyAge -and $old.LastWriteTime -gt $cutoff) { continue }
                 try { Remove-Item -LiteralPath $old.FullName -Force -ErrorAction Stop; $pruned++ } catch { }
             }
         }
@@ -399,7 +475,12 @@ finally {
     try { $index | ConvertTo-Json -Depth 4 -Compress | Set-Content -LiteralPath $indexPath -Encoding UTF8 -ErrorAction Stop }
     catch { Write-Log "Could not save index - next run will be slow. $($_.Exception.Message)" 'WARN' }
 
+    if (@($tooBig).Count -gt 0) {
+        Write-Log ("{0} file(s) bigger than {1} MB were left out (raise -MaxFileMB if one is a save): {2}" -f @($tooBig).Count, $MaxFileMB, ((@($tooBig) | Select-Object -First 5) -join '; ')) 'WARN'
+    }
+    if ($nameSkipped -gt 0) { Write-Log ("{0} file(s) left out by name (save states, pictures and logs outside a console's own save storage)." -f $nameSkipped) }
     $mb = [math]::Round($bytes / 1MB, 2)
     Write-Log ("Run {0}: {1} new ({2} MB), {3} unchanged, {4} skipped, {5} pruned, {6} failed, {7} no longer on the drive." -f `
                $stamp, $new, $mb, $same, $skipped, $pruned, $failed, $forgotten)
+    if ($haveMutex) { try { $saveMutex.ReleaseMutex() } catch { } }
 }

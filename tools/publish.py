@@ -71,6 +71,7 @@ def package_drift(repo):
     z = zipfile.ZipFile(pk)
     have = {i.filename: i for i in z.infolist()}
     n = 0; size = 0
+    files = [f for f in files if not f.lower().endswith(('.mp4', '.webm', '.mkv'))]   # never in the package
     for rel in files:
         data = open(os.path.join(drive, rel), 'rb').read()
         i = have.get(rel)
@@ -86,6 +87,10 @@ if sys.argv[1] == 'package':
     os.makedirs(os.path.join(repo, 'package'), exist_ok=True)
     pk = os.path.join(repo, 'package', 'wizard-package.zip')
     tmp = pk + '.tmp'
+    # (2026-11-30) videos stay out of the package: they do not compress, they would
+    # push it past GitHub's 100 MB limit, and the update engine fetches anything the
+    # package lacks one file at a time anyway (each video is well under the limit).
+    files = [f for f in files if not f.lower().endswith(('.mp4', '.webm', '.mkv'))]
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel in files:
             info = zipfile.ZipInfo(rel, date_time=(2020, 1, 1, 0, 0, 0))

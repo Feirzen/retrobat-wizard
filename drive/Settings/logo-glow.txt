@@ -1,0 +1,51 @@
+; LOGO GLOW - a thin white outline (or soft glow) on the parts of a logo that vanish on black.
+; Easiest: Wizard > Features > Logo outlines > "Choose logos...". Or by hand:
+;     default | <settings for every logo>
+;     = <system/images/file name> | on / off / auto | <settings for that logo>
+;     + Some Game      always on (any part of the file name)     - Some Game   never
+; Settings: mode=outline|glow; size=0.5-6; str=0.1-1 (brightness); sens=0-1 (catch more);
+;           pts=+x,y/-x,y (clicks on the logo, 0-1: + adds the word there, - removes it)
+; Changes happen at once from the picker, or at the next PLAY.
+default | mode=outline;size=1.5;str=0.9;sens=0.5
+= 3ds/images/Detective Pikachu (USA) (En,Ja,Fr,De,Es,It,Zh)-marquee.png | off | mode=outline;size=1;str=0.6;sens=0.5;pts=-0.192,0.731
+= 3ds/images/Fire Emblem Fates - Birthright (USA)-marquee.png | off | mode=glow;size=1.5;str=0.9;sens=0.5
+= 3ds/images/Mario Kart 7 (USA) (En,Fr,Es) (Rev 1)-marquee.png | off | mode=outline;size=1.5;str=0.9;sens=1
+= 3ds/images/Pokemon Ultra Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png | off | mode=outline;size=0.5;str=0.9;sens=0.5
+= 3ds/images/Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko)-marquee.png | off | 
+= 3ds/images/Super Smash Bros. for Nintendo 3DS (USA) (En,Fr,Es) (Rev 7)-marquee.png | on | mode=outline;size=1;str=0.9;sens=0.1
+= gamecube/images/Fire Emblem - Path of Radiance (USA)-marquee.png | off | 
+= gamecube/images/Mario Power Tennis (USA) (Rev 1)-marquee.png | off | 
+= gamecube/images/Nickelodeon The SpongeBob SquarePants Movie (USA) (Rev 1)-marquee.png | off | 
+= gamecube/images/Shrek 2 (USA)-marquee.png | off | 
+= gb/images/Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 2)-marquee.png | on | mode=glow;size=2.5;str=0.7;sens=0.5;pts=+p0.503,0.915/+p0.511,0.896/+p0.746,0.919/+p0.709,0.906/+p0.904,0.91/+p0.61,0.011/+p0.602,0.001/+p0.6,0.024/+p0.602,0.02/+p0.649,0.052/+p0.567,0.062/+p0.387,0.011/+p0.486,0.043/+p0.805,0.011/+p0.843,0.052
+= gba/images/2 Games in 1_ Finding Nemo - The Continuing Adventures + The Incredibles-marquee.png | on | mode=glow;size=1;str=0.9;sens=0.5;pts=+0.369,0.593/+0.665,0.614/-p0.372,0.803/-p0.283,0.444/-p0.176,0.39/-p0.172,0.444/-p0.168,0.553/-p0.172,0.585/-p0.178,0.585/-p0.178,0.64/-p0.178,0.651/-0.174,0.629/+p0.581,0.607/+p0.544,0.585/+p0.488,0.575/+p0.62,0.4
+= gba/images/Classic NES Series_ The Legend of Zelda-marquee.png | auto | mode=outline;size=1;str=0.9;sens=0.5
+= gba/images/Classic NES Series_ Zelda II - The Adventure of Link-marquee.png | auto | mode=glow;size=0.75;str=0.45;sens=0.5
+= gbc/images/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible)-marquee.png | on | mode=glow;size=2.5;str=0.6;sens=0.5;pts=+p0.312,0.948/+p0.314,0.948/+p0.46,0.877/+p0.448,0.964/+p0.488,0.902/+p0.62,0.902/+p0.661,0.933/+p0.326,0.019/+p0.411,0.065/+p0.523,0.014/+p0.478,0.04/+p0.559,0.019/+p0.701,0.009/+p0.746,0.05/+p0.746,0.014
+= gbc/images/Mario Tennis (USA)-marquee.png | off | 
+= gbc/images/Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png | off | 
+= jackbox/images/The Jackbox Party Pack 3-marquee.png | auto | mode=glow;size=1;str=0.9;sens=0.5
+= jackbox/images/The Jackbox Party Pack 6-marquee.png | on | mode=outline;size=1.5;str=0.9;sens=0.5;pts=+0.549,0.625
+= megadrive/images/Aladdin (USA)-marquee.png | auto | mode=glow;size=1;str=0.9;sens=0.5
+= megadrive/images/Ecco the Dolphin (USA, Europe, Korea) (En)-marquee.png | off | 
+= n64/images/Mystical Ninja Starring Goemon (USA)-marquee.png | off | 
+= nds/images/Chrono Trigger (USA) (En,Fr)-marquee.png | off | mode=glow;size=1.5;str=0.9;sens=0.3
+= nds/images/Mario Kart DS (USA, Australia) (En,Fr,De,Es,It)-marquee.png | off | 
+= nds/images/Nintendogs - Best Friends (USA)-marquee.png | on | mode=outline;size=1;str=0.9;sens=1;pts=+0.713,0.315
+= nds/images/Pokemon - Pearl Version (USA) (Rev 5)-marquee.png | off | 
+= nds/images/Pokemon_ Diamond Version-marquee.png | off | 
+= nds/images/Professor Layton and the Curious Village (USA, Australia)-marquee.png | off | 
+= nes/images/Legend of Zelda, The (USA) (Rev 1)-marquee.png | auto | mode=outline;size=1;str=0.9;sens=0.5
+= nes/images/Zelda II - The Adventure of Link (USA)-marquee.png | auto | mode=outline;size=1;str=0.9;sens=0.5
+= psx/images/Castlevania - Symphony of the Night (USA)-marquee.png | off | 
+= psx/images/Gran Turismo 2 (USA) (Simulation Mode) (Rev 2)-marquee.png | off | 
+= snes/images/Teenage Mutant Ninja Turtles IV - Turtles in Time (USA)-marquee.png | off | 
+= steam/images/Boomerang Fu-marquee.png | off | 
+= wiiu/images/LEGO City Undercover (USA) (En,Fr,Es) (Rev 1)-marquee.png | on | mode=outline;size=1.5;str=0.9;sens=0.5;pts=+p0.485,0.888/+p0.741,0.86
+= wiiu/images/Super Smash Bros. for Wii U (USA) (En,Fr,Es) (Rev 9)-marquee.png | auto | mode=outline;size=1;str=0.8;sens=0.5
+= wiiu/images/Zelda-marquee.png | off | 
+= xbox/images/Fuzion Frenzy (USA).xiso-marquee.png | off | 
+= xbox/images/Grabbed by the Ghoulies (USA) (En,Fr,De,Es,It).xiso-marquee.png | off | 
+= xbox/images/Nickelodeon Avatar - The Last Airbender (USA).xiso-marquee.png | on | mode=outline;size=1.5;str=1;sens=0.5;pts=+0.307,0.937/+0.099,0.957/+0.161,0.942
+= xbox360/images/Supreme Commander (USA)-marquee.png | off | 
+= xbox360/images/Supreme Commander 2 (USA, Europe) (En,Fr,De,Es,It)-marquee.png | off | 

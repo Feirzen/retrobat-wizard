@@ -159,7 +159,7 @@ foreach ($a in $archives) {
     $inner  = $roms[0]
     $target = Join-Path $romDir (Split-Path $inner.Path -Leaf)
 
-    if (Test-Path $target) {
+    if (Test-Path -LiteralPath $target) {
         $plan += [pscustomobject]@{ Archive = $a; Skip = "$(Split-Path $target -Leaf) already exists" }
         continue
     }
@@ -244,7 +244,7 @@ foreach ($job in $todo) {
     # watermark files stay inside the archive where they belong.
     & $sevenZ e -y -o"$romDir" -- $job.Archive.FullName $job.InnerPath | Out-Null
 
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $job.Target)) {
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $job.Target)) {
         Say ("        FAILED - 7-Zip exit code $LASTEXITCODE. Original left alone." ) 'Red'
         $failed++
         continue

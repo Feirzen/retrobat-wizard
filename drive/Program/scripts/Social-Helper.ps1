@@ -373,8 +373,16 @@ function Send-CheckIn([string]$State) {
 try {
     [void](Send-CheckIn 'on'); $lastPublish = Get-Date
 
+    # (2026-11-30) A helper started before an update kept running the old code for
+    # hours (and kept writing the old shape of the players list). It now notices
+    # its own files changing and starts again on the new ones.
+    $codeFiles = @($PSCommandPath, (Join-Path $PSScriptRoot 'SocialEngine.ps1'))
+    $codeStamp = (($codeFiles | ForEach-Object { try { (Get-Item -LiteralPath $_).LastWriteTimeUtc.Ticks } catch { 0 } }) -join ',')
+    $script:restartMe = $false
     while ($true) {
         Start-Sleep -Seconds 10
+        $nowStamp = (($codeFiles | ForEach-Object { try { (Get-Item -LiteralPath $_).LastWriteTimeUtc.Ticks } catch { 0 } }) -join ',')
+        if ($nowStamp -ne $codeStamp) { Write-SocialLog $Ws 'helper: updated, starting again on the new code'; $script:restartMe = $true; break }
 
         # --- still wanted? ---------------------------------------------------
         if (-not (Test-Path -LiteralPath (Get-SocialPaths $Ws).Profile)) {
@@ -448,7 +456,20 @@ try {
             $all = Get-SocialPlayers $Ws
             if ($all.Ok) {
                 # Name answers from an admin, a password changed on another drive.
-                try { [void](Update-SocialFromOnline $Ws $all.Players @{ Names = $all.Names; Admins = $all.Admins }) } catch { }
+                try { [void](Update-SocialFromOnline $Ws $all.Players @{ Names = $all.Names; Admins = $all.Admins; Removed = $all.Removed }) } catch { }
+                # (2026-11-30) messages from an admin: a popup once each, then the Social page keeps them
+                try {
+                    foreach ($m in @(Get-SocialMessagesFor $prof @{ Messages = $all.Messages })) {
+                        if (Test-SocialMessageSeen $Ws $m.Id 'popped') { continue }
+                        $from = @($all.Players | Where-Object { $null -ne $_ -and $_.Id -eq $m.From }) | Select-Object -First 1
+                        $fromName = $(if ($null -ne $from) { $from.Username } else { 'an admin' })
+                        if ($null -eq $from) { $from = [pscustomobject]@{ Id = ''; Avatar = 'icon:gamepad'; Username = 'Admin' } }
+                        if ($prof.Popups) { Show-Popup $from ('Message from ' + $fromName) $m.Text }
+                        Add-SocialMessageSeen $Ws $m.Id 'popped'
+                    }
+                } catch { Write-SocialLog $Ws ("messages: " + $_.Exception.Message) }
+                # (2026-11-30) on an admin's drive only: keep the history (messages, invites, answers)
+                try { if (@($all.Admins) -contains [string]$prof.Id) { [void](Add-AdminHistory $Ws $all.Players $all.Messages) } } catch { }
                 $view = Get-SocialView $prof $all.Players (Get-SocialNowUtc)
                 $online = @{}
                 foreach ($f in @($view.Friends)) {
@@ -488,8 +509,17 @@ try {
 catch { Write-SocialLog $Ws ("helper: stopped on an error - " + $_.Exception.Message) }
 finally {
     $game = $null
-    try { [void](Send-CheckIn 'offline') } catch { }
-    try { Set-SocialIncognito $Ws $false } catch { }
-    Write-SocialLog $Ws 'helper: signed off'
+    if (-not $script:restartMe) {
+        try { [void](Send-CheckIn 'offline') } catch { }
+        try { Set-SocialIncognito $Ws $false } catch { }
+        Write-SocialLog $Ws 'helper: signed off'
+    }
     try { $mutex.ReleaseMutex() } catch { }
+    if ($script:restartMe) {
+        try {
+            Start-Sleep -Seconds 2   # let a copy still being written finish
+            $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+            Start-Process -FilePath $ps -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $PSCommandPath) -WindowStyle Hidden -WorkingDirectory $env:TEMP
+        } catch { }
+    }
 }

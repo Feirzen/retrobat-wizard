@@ -506,6 +506,21 @@ if (-not $MenuOnly -and -not $PreviewsOnly) {
             })
         }
     }
+    # --- 4. console loading videos (2026-11-30) ----------------------------
+    #  system\loadingscreens\<console>.mp4: the short clip RetroBat shows while
+    #  a game of that console starts. Same level as the intros, because they
+    #  hand straight over to the game.
+    $loadDir = Join-Path $Root 'system\loadingscreens'
+    if (Test-Path $loadDir) {
+        foreach ($i in @(Get-ChildItem -Path $loadDir -File -Include *.mp4,*.webm,*.mkv -Recurse -ErrorAction SilentlyContinue)) {
+            [void]$work.Add([pscustomobject]@{
+                Path   = $i.FullName
+                Target = $IntroTargetLufs
+                Kind   = 'loading'
+                Label  = 'loading\' + $i.Name
+            })
+        }
+    }
 }
 
 # --- what still needs measuring --------------------------------------------
@@ -514,11 +529,13 @@ $toCheck = @($work | Where-Object { -not $checked.ContainsKey((Get-Key $_.Path $
 $nPrev = @($work | Where-Object { $_.Kind -eq 'preview' }).Count
 $nMenu = @($work | Where-Object { $_.Kind -eq 'menu' }).Count
 $nIntro = @($work | Where-Object { $_.Kind -eq 'intro' }).Count
+$nLoad = @($work | Where-Object { $_.Kind -eq 'loading' }).Count
 
 Say ""
 Say ("Game preview videos : {0}   (target {1} LUFS)" -f $nPrev, $PreviewTargetLufs) 'White'
 Say ("Menu videos         : {0}   (target {1} LUFS)" -f $nMenu, $MenuTargetLufs) 'White'
 Say ("Intro videos        : {0}   (target {1} LUFS)" -f $nIntro, $IntroTargetLufs) 'White'
+Say ("Console loading     : {0}   (target {1} LUFS)" -f $nLoad, $IntroTargetLufs) 'White'
 Say ("Already checked     : {0}" -f ($work.Count - $toCheck.Count)) 'DarkGray'
 Say ("To measure now      : {0}" -f $toCheck.Count) 'White'
 Say ""
@@ -598,6 +615,9 @@ foreach ($j in $toCheck) {
         'intro' {
             $prefix = 'introvideos-original'; $subFol = 'video'; $destRt = $backupIntro
         }
+        'loading' {
+            $prefix = 'introvideos-original'; $subFol = 'loadingscreens'; $destRt = $backupIntro
+        }
         default {
             $prefix = 'gamevideos-original'
             $subFol = Split-Path (Split-Path $file.FullName -Parent) -Parent | Split-Path -Leaf
@@ -654,6 +674,14 @@ foreach ($j in $toCheck) {
         Copy-Item -LiteralPath $tmp -Destination $file.FullName -Force
         Say ("  FIXED    $label") 'Green'
         Say ("           {0} LUFS -> {1} LUFS, {2}s fade-in" -f $m.I, $j.Target, $FadeInSeconds) 'DarkGray'
+        # (2026-11-30) A video with a protected master copy (Program\restore\, put
+        # back after RetroBat updates) gets the levelled version as its master
+        # too, or the restore would put the loud original back every time.
+        try {
+            $relLive = $file.FullName.Substring($Root.TrimEnd('\').Length).TrimStart('\')
+            $master = Join-Path (Join-Path $Root '_Wizard\Program\restore') $relLive
+            if (Test-Path -LiteralPath $master) { Copy-Item -LiteralPath $file.FullName -Destination $master -Force; Say '           (its protected copy updated too)' 'DarkGray' }
+        } catch { }
         $fixed++
         $newlyChecked.Add((Get-Key $j.Path $j.Target))
     }

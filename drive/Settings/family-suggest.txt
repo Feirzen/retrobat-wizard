@@ -1,0 +1,14 @@
+; Games Claude suggested looking at for family-friendly (2026-11-27). They are NOT hidden by this file:
+; the Family filter window shows them as "Suggested" so you can decide. Same name rules as family-hide.txt.
+; --- recommended to hide ---
+Bully: Scholarship Edition
+R.E.P.O
+Scary Game 2 The Mad Shepherd
+HELLDIVERS
+; --- your call (T-rated, but a step more mature than the rest) ---
+Destroy All Humans!
+Twisted Metal 2
+WWF No Mercy
+Xenoblade Chronicles X
+Medal of Honor
+Uncharted 2 : Among Thieves

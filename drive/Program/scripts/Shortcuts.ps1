@@ -62,6 +62,14 @@ function ConvertTo-ShortcutName {
 
 # Works out where the shortcuts belong: the drive root above RetroBat when
 # there is one, otherwise the RetroBat folder itself.
+#
+# 2026-11-22: ALSO the folder above RetroBat when somebody has made that
+# folder RetroBat's front door on purpose, by putting SETUP RETROBAT.bat
+# there (it carries the ROOT-SETUP-BUTTON marker). Steven's drive keeps
+# RetroBat inside R:\HomeBox\Arcade\ now, with the buttons in Arcade, and
+# without this the icons were rebuilt INSIDE the RetroBat folder while the
+# ones in Arcade went stale. A copy on somebody's desktop has no marker
+# above it, so it still gets its icons beside PLAY.bat as before.
 function Get-ShortcutFolder {
     [CmdletBinding()]
     param([string] $Root = '')
@@ -73,7 +81,26 @@ function Get-ShortcutFolder {
     # '' when Root is already a drive root, and a real folder path when
     # RetroBat lives inside one.
     if ($parent -match '^[A-Za-z]:\\$') { return $parent }
+    if (Test-FrontDoorFolder -Folder $parent) { return $parent }
     return $Root
+}
+
+# Does this folder hold a SETUP RETROBAT button (any name, found by its
+# marker)? Only small .bat files are read. Never throws.
+function Test-FrontDoorFolder {
+    [CmdletBinding()]
+    param([string] $Folder = '')
+
+    try {
+        if ([string]::IsNullOrWhiteSpace($Folder) -or -not (Test-Path -LiteralPath $Folder)) { return $false }
+        foreach ($b in @(Get-ChildItem -LiteralPath $Folder -Filter '*.bat' -File -ErrorAction SilentlyContinue)) {
+            if ($b.Length -gt 64KB) { continue }
+            $txt = ''
+            try { $txt = [System.IO.File]::ReadAllText($b.FullName) } catch { continue }
+            if ($txt -like '*ROOT-SETUP-BUTTON*') { return $true }
+        }
+    } catch { }
+    return $false
 }
 
 

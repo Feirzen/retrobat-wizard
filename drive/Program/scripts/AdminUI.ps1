@@ -87,7 +87,7 @@ function Add-AdminChannelCard($panel) {
         $b = New-Object System.Windows.Controls.Button
         $b.Padding = '12,5'; $b.FontSize = 13; $b.Margin = '0,4,12,4'; $b.Tag = $opt[1]; $b.MinWidth = 150
         if ($isOn) {
-            $b.Content = ([char]0x2714 + '  ' + $opt[0] + ' - in use')
+            $b.Content = ([string][char]0x2714 + '  ' + $opt[0] + ' - in use')
             $b.FontWeight = 'Bold'; $b.BorderBrush = (New-Brush $opt[4]); $b.BorderThickness = '2'; $b.IsHitTestVisible = $false
         }
         elseif ($workshop) { $b.Content = ($opt[0] + ' - off here'); $b.IsEnabled = $false }
@@ -237,6 +237,59 @@ function Render-Admin {
         [void]$panel.Children.Add($row)
     }
 
+    # --- everyone (2026-11-30, v2) ------------------------------------------------
+    #  Pictures beside names, a name opens the profile friends see, and every
+    #  message, invite and answer is kept for the admins (History).
+    [void]$panel.Children.Add((New-IconHeader 'E716' 'Everyone'))
+    $eh = New-Text 'Every profile, newest check-in first. Click a name to see their profile as friends see it. Messages pop up on their computer; they can answer with a thumbs up or a few words. Delete takes a profile off everybody''s lists and can be undone below.' $ColDim 13
+    $eh.TextWrapping = 'Wrap'; [void]$panel.Children.Add($eh)
+    $tools = New-Object System.Windows.Controls.StackPanel; $tools.Orientation = 'Horizontal'; $tools.Margin = '0,8,0,6'
+    $ab2 = New-AdminIconButton 'E715' 'Message everyone...' { Invoke-AdminMessage 'all' 'everyone' }; $ab2.Margin = '0,0,8,0'
+    [void]$tools.Children.Add($ab2)
+    [void]$tools.Children.Add((New-AdminIconButton 'E81C' 'History' { Show-AdminHistory '' }))
+    [void]$panel.Children.Add($tools)
+    try { [void](Add-AdminHistory $Ws $players $ex.Messages) } catch { }
+    $meE = $null; try { $meE = Read-SocialProfile $Ws } catch { }
+    $nowE = Get-SocialNowUtc
+    $sorted = @($players | Where-Object { $null -ne $_ } | Sort-Object @{ Expression = { if ($null -ne $_.Seen) { $_.Seen } else { [DateTime]::MinValue } }; Descending = $true })
+    foreach ($p in $sorted) {
+        $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.Margin = '0,5,0,0'
+        try { $av = New-SocialAvatar $p 28; $av.Margin = '0,0,8,0'; [void]$row.Children.Add($av) } catch { }
+        $nb = New-Object System.Windows.Controls.Button
+        $nb.Content = $p.Username + $(if (@($ex.Admins) -contains $p.Id) { '  (admin)' } else { '' })
+        $nb.Tag = $p; $nb.Width = 190; $nb.HorizontalContentAlignment = 'Left'; $nb.Background = [System.Windows.Media.Brushes]::Transparent
+        $nb.BorderThickness = '0'; $nb.Foreground = (New-Brush $ColText); $nb.FontSize = 14; $nb.Cursor = 'Hand'; $nb.VerticalAlignment = 'Center'
+        $nb.ToolTip = 'See ' + $p.Username + '''s profile, as friends see it'
+        $nb.Add_Click({ param($s2, $e2) try { Show-SocialFriendCard ([string]$s2.Tag.Id) } catch { Log ('admin: profile card - ' + $_.Exception.Message) } })
+        [void]$row.Children.Add($nb)
+        $line = ''; try { $line = (Get-SocialPresence $p $nowE).Line } catch { }
+        $t2 = New-Text $line $ColDim 12; $t2.Width = 210; $t2.VerticalAlignment = 'Center'; $t2.TextTrimming = 'CharacterEllipsis'
+        [void]$row.Children.Add($t2)
+        [void]$row.Children.Add((New-AdminIconButton 'E715' 'Message' { param($s2, $e2) Invoke-AdminMessage ([string]$s2.Tag.Id) ([string]$s2.Tag.Username) } $p))
+        [void]$row.Children.Add((New-AdminIconButton 'E81C' 'History' { param($s2, $e2) Show-AdminHistory ([string]$s2.Tag.Id) } $p))
+        [void]$row.Children.Add((New-AdminIconButton 'E8AC' 'Rename' { param($s2, $e2) Invoke-AdminRename $s2.Tag } $p))
+        if ($null -eq $meE -or $p.Id -ne $meE.Id) {
+            $db = New-AdminIconButton 'E74D' 'Delete' { param($s2, $e2) Invoke-AdminDeletePlayer $s2.Tag $true } $p
+            $db.Background = (New-Brush '#FF5A1E22'); $db.BorderBrush = (New-Brush '#FFE0524D'); $db.Foreground = (New-Brush '#FFFFD9D6')
+            [void]$row.Children.Add($db)
+        }
+        [void]$panel.Children.Add($row)
+    }
+    $gone = @()
+    try { $gone = @(Get-SocialCachedRemovedPlayers $Ws) } catch { }
+    if ($gone.Count -gt 0) {
+        $gt = New-Text 'Deleted (can be restored):' $ColText 13 $true; $gt.Margin = '0,12,0,2'
+        [void]$panel.Children.Add($gt)
+        foreach ($p in $gone) {
+            $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.Margin = '0,4,0,0'
+            try { $av = New-SocialAvatar $p 24; $av.Opacity = 0.5; [void]$row.Children.Add($av) } catch { }
+            $t = New-Text $p.Username $ColDim 14; $t.Width = 190; $t.VerticalAlignment = 'Center'
+            [void]$row.Children.Add($t)
+            [void]$row.Children.Add((New-AdminIconButton 'E777' 'Restore' { param($s2, $e2) Invoke-AdminDeletePlayer $s2.Tag $false } $p))
+            [void]$panel.Children.Add($row)
+        }
+    }
+
     # --- the online library ------------------------------------------------------
     [void]$panel.Children.Add((New-IconHeader 'E898' 'Online library'))
     if ((Get-AdminLibKey $Ws) -eq '') {
@@ -333,6 +386,106 @@ function Invoke-AdminName($Player, [bool]$Approve) {
     Render-Admin
 }
 
+function Invoke-AdminMessage([string]$To, [string]$ToName) {
+    $txt = (Show-TextInput $WizardName ("Message to {0}. It pops up on their computer, waits at PLAY, and stays on their Social page until they answer or press Got it:" -f $ToName) '').Trim()
+    if ($txt -eq '') { return }
+    $me = $null; try { $me = Read-SocialProfile $Ws } catch { }
+    $from = $(if ($null -ne $me -and -not $me.Guest) { [string]$me.Id } else { '' })
+    if (Send-AdminMessage $Ws $from $To $txt) { $script:adminNote = "Sent to $ToName. It reaches them within a couple of minutes of their next check-in."; Log ("admin: message to {0}" -f $ToName); Start-SocialFetch }
+    else { $script:adminNote = 'GitHub would not take it. Try again.' }
+    Render-Admin
+}
+
+# A button with a small Windows symbol in front (Segoe MDL2 Assets).
+function New-AdminIconButton([string]$Code, [string]$Text, [scriptblock]$OnClick, $Tag = '') {
+    $b = New-SocialButton '' $OnClick $Tag
+    $sp = New-Object System.Windows.Controls.StackPanel; $sp.Orientation = 'Horizontal'
+    $g = New-Object System.Windows.Controls.TextBlock
+    $g.Text = [string][char][Convert]::ToInt32($Code, 16); $g.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe MDL2 Assets')
+    $g.FontSize = 12; $g.Margin = '0,0,6,0'; $g.VerticalAlignment = 'Center'
+    [void]$sp.Children.Add($g)
+    $t = New-Object System.Windows.Controls.TextBlock; $t.Text = $Text; $t.VerticalAlignment = 'Center'
+    [void]$sp.Children.Add($t)
+    $b.Content = $sp
+    return $b
+}
+
+# Every message, invite and answer this admin drive has seen; one person's, or everybody's.
+function Show-AdminHistory([string]$Only) {
+    Enter-Working 'fetching answers'
+    try { [void](Add-AdminHistory $Ws @(Get-SocialPlayersNow) (Get-SocialCachedExtras $Ws).Messages @(Get-AdminReplies $Ws)) } catch { Log ('admin history: ' + $_.Exception.Message) }
+    finally { Exit-Working }
+    $names = @{}
+    foreach ($x in @(Get-SocialPlayersNow)) { if ($null -ne $x) { $names[[string]$x.Id] = $x } }
+    foreach ($x in @(Get-SocialCachedRemovedPlayers $Ws)) { if ($null -ne $x -and -not $names.ContainsKey([string]$x.Id)) { $names[[string]$x.Id] = $x } }
+    $nm = { param($id) if ($id -eq 'all') { 'everyone' } elseif ($names.ContainsKey([string]$id)) { $names[[string]$id].Username } elseif ($id -eq '') { 'an admin' } else { [string]$id } }
+    $items = @(Read-AdminHistory $Ws)
+    if ($Only -ne '') { $items = @($items | Where-Object { $_.From -eq $Only -or $_.To -eq $Only -or @(([string]$_.To).Split(',')) -contains $Only -or $_.To -eq 'all' }) }
+    $w = New-Object System.Windows.Window
+    Start-PadForDialogs
+    $w.Title = $(if ($Only -ne '') { 'History - ' + (& $nm $Only) } else { 'History - everyone' })
+    $w.Width = 760; $w.Height = 640; $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
+    try { Set-WizardIcon $w } catch { }
+    $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '18'
+    $hd = New-Text 'Messages, play invites and answers, newest first. Kept on this drive only, for admins.' $ColDim 13
+    $hd.TextWrapping = 'Wrap'; $hd.Margin = '0,0,0,10'
+    [System.Windows.Controls.DockPanel]::SetDock($hd, 'Top'); [void]$dp.Children.Add($hd)
+    $ok = New-Object System.Windows.Controls.Button; $ok.Content = 'Close'; $ok.Padding = '18,6'; $ok.HorizontalAlignment = 'Right'; $ok.Margin = '0,10,0,0'
+    $ok.Add_Click({ $script:histWin.Close() })
+    [System.Windows.Controls.DockPanel]::SetDock($ok, 'Bottom'); [void]$dp.Children.Add($ok)
+    $sv = New-Object System.Windows.Controls.ScrollViewer; $sv.VerticalScrollBarVisibility = 'Auto'
+    $sp = New-Object System.Windows.Controls.StackPanel
+    if ($items.Count -eq 0) { [void]$sp.Children.Add((New-Text 'Nothing yet. Messages, invites and answers land here from now on.' $ColDim 13)) }
+    $icons = @{ 'message' = 'E715'; 'invite' = 'E7FC'; 'invite answer' = 'E8FB'; 'thumbs up' = 'E8E1'; 'answer' = 'E8BD'; 'appeal' = 'E72E' }
+    foreach ($it in ($items | Select-Object -First 400)) {
+        $row = New-Object System.Windows.Controls.DockPanel; $row.Margin = '0,0,0,8'
+        $fromP = $(if ($names.ContainsKey([string]$it.From)) { $names[[string]$it.From] } else { $null })
+        if ($null -ne $fromP) { try { $av = New-SocialAvatar $fromP 26; [System.Windows.Controls.DockPanel]::SetDock($av, 'Left'); [void]$row.Children.Add($av) } catch { } }
+        $col = New-Object System.Windows.Controls.StackPanel
+        $top = New-Object System.Windows.Controls.StackPanel; $top.Orientation = 'Horizontal'
+        $gl = New-Object System.Windows.Controls.TextBlock; $gl.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe MDL2 Assets'); $gl.FontSize = 12; $gl.Margin = '0,2,6,0'
+        $gl.Text = [string][char][Convert]::ToInt32($(if ($icons.ContainsKey($it.Kind)) { $icons[$it.Kind] } else { 'E946' }), 16); $gl.Foreground = (New-Brush '#FFE5B83B')
+        [void]$top.Children.Add($gl)
+        $to = $(if ($it.Kind -eq 'appeal') { 'the admins (from a deleted profile)' } elseif ($it.Kind -eq 'thumbs up' -or $it.Kind -eq 'answer') { 'your message' } else { ((([string]$it.To).Split(',') | ForEach-Object { & $nm $_ }) -join ', ') })
+        $when = $(if ($null -ne $it.When) { $it.When.ToLocalTime().ToString('MMM d, h:mm tt') } else { '' })
+        [void]$top.Children.Add((New-Text ('{0}  {1}  to {2}' -f (& $nm $it.From), $it.Kind, $to) $ColText 13 $true))
+        [void]$top.Children.Add((New-Text ('   ' + $when) $ColDim 12))
+        [void]$col.Children.Add($top)
+        $body = $(if ($it.Kind -eq 'thumbs up') { [char]::ConvertFromUtf32(0x1F44D) } else { [string]$it.Text })
+        if ($body -ne '') { $bt = New-Text $body $ColDim 13; $bt.TextWrapping = 'Wrap'; [void]$col.Children.Add($bt) }
+        [void]$row.Children.Add($col)
+        [void]$sp.Children.Add($row)
+    }
+    $sv.Content = $sp; [void]$dp.Children.Add($sv)
+    $w.Content = $dp
+    $script:histWin = $w
+    [void]$w.ShowDialog()
+}
+
+function Invoke-AdminRename($Player) {
+    $n = (Show-TextInput $WizardName ("New name for {0}:" -f $Player.Username) ([string]$Player.Username)).Trim()
+    if ($n -eq '' -or $n -eq $Player.Username) { return }
+    $why = Test-SocialUsername $n
+    if ($why -ne '') { [void](Show-Choice $WizardName $why @('OK')); return }
+    if (Test-SocialNameTaken @(Get-SocialPlayersNow) $n $Player.Id) { [void](Show-Choice $WizardName "Somebody else already has the name $n." @('OK')); return }
+    if (Set-AdminRename $Ws $Player.Id $n) { $script:adminNote = "$($Player.Username) becomes $n the next time their wizard checks in."; Log ("admin: renamed {0} -> {1}" -f $Player.Username, $n); Start-SocialFetch }
+    else { $script:adminNote = 'GitHub would not take it. Try again.' }
+    Render-Admin
+}
+
+# (2026-11-30) Was also called Invoke-AdminRemove, the same name as "Remove games..."
+# further down, so the later one won and Take off opened the game remover.
+function Invoke-AdminDeletePlayer($Player, [bool]$Remove) {
+    if ($Remove -and (Show-Choice $WizardName ("Delete $($Player.Username)?`n`nThey come off everybody's friends lists and can no longer be seen online. Their own games, saves and profile stay on their drive.`n`nThis can be undone: Deleted profiles are listed at the bottom of Everyone, with Restore.") @('Delete', 'Cancel')) -ne 'Delete') { return }
+    if (Set-AdminRemoved $Ws $Player.Id $Remove) {
+        $script:adminNote = $(if ($Remove) { "$($Player.Username) is deleted. Restore is at the bottom of Everyone." } else { "$($Player.Username) is restored." })
+        Log ("admin: {0} {1}" -f $(if ($Remove) { 'deleted' } else { 'restored' }), $Player.Username)
+        $script:socialFetched = $null
+        Start-SocialFetch
+    } else { $script:adminNote = 'GitHub would not take it. Try again.' }
+    Render-Admin
+}
+
 function Invoke-AdminSetAdmin([string]$Id, [bool]$Add) {
     $ex = Get-SocialCachedExtras $Ws
     $ids = @($ex.Admins)
@@ -402,7 +555,7 @@ function Show-QueueEditor($Items, [string[]]$Lines) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 640; $w.Height = 520
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $hd = New-Text 'Publish these to the online library? They go up in this order, one at a time. Move them with the arrows, or cross one off. Only games that may be shared: homebrew, freeware, fan-made, your own.' $ColText 14
     $hd.Margin = '0,0,0,10'
@@ -607,7 +760,7 @@ function Show-PublishPicker {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 1000; $w.Height = 700; $w.MinWidth = 700; $w.MinHeight = 480
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $hd = New-Text 'Pick games for the online library: files and folder games alike, from any console. Tick as many as you like. Only games that may be shared: homebrew, freeware, fan-made, your own.' $ColText 14
     $hd.Margin = '0,0,0,10'; $hd.TextWrapping = 'Wrap'

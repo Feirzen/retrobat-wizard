@@ -188,7 +188,8 @@ function ConvertFrom-HexCode {
 # ---------------------------------------------------------------------------
 
 $script:SaveDataExtensions = @(
-    'srm','sav','dsv','eep','fla','mpk','sra','rtc','bsv','sram','mcr','mcd','gme','nvm'
+    'srm','sav','dsv','eep','fla','mpk','sra','rtc','bsv','sram','mcr','mcd','gme','nvm',
+    'ps2','qcow2','hi'   # (2026-11-30) PS2 memory cards, the Xbox hard drive, MAME high scores
 )
 
 # ---------------------------------------------------------------------------
@@ -204,6 +205,11 @@ $script:SaveExtraRoots = @(
     @{ System = '2ship';     Dir = 'emulators\2ship\saves';     Name = '2 Ship 2 Harkinian' }
     @{ System = 'starship';  Dir = 'emulators\starship\Save';   Name = 'Starship' }
     @{ System = 'ghostship'; Dir = 'emulators\ghostship\Save';  Name = 'Ghostship' }
+    # (2026-11-30, the save audit) Sonic 3 A.I.R. keeps its saves beside the program
+    @{ System = 'sonic3air'; Dir = 'emulators\sonic3air\savedata'; Name = 'Sonic 3 A.I.R.' }
+    # (2026-12-02, second save audit) emulators that keep saves beside the program
+    @{ System = 'model3';    Dir = 'emulators\supermodel\NVRAM';   Name = 'Sega Model 3 (high scores and settings)' }
+    @{ System = 'jaguar';    Dir = 'emulators\bigpemu\userdata';   Name = 'Atari Jaguar (BigPEmu)' }
 )
 
 # Where a backed-up file really lives: saves\<rel>, or the port's own folder.
@@ -280,6 +286,30 @@ function Get-SaveGroupInfo {
             $r.Why = 'Cemu system file'; return $r
         }
 
+        # (2026-11-30, the save audit) whole-console storage: one "game" each,
+        # so it shows on the Saves page instead of as a system file
+        'xbox' {
+            if ($leaf -match '\.qcow2$') { $r.GameId = 'Xbox hard drive (every Xbox game)'; $r.Kind = 'name'; $r.Category = 'game'; return $r }
+            if ($leaf -ieq 'eeprom.bin') { $r.GameId = 'Xbox settings (eeprom)'; $r.Kind = 'name'; $r.Category = 'game'; return $r }
+            $r.Why = 'xemu file'; return $r
+        }
+        'chihiro' {
+            if ($leaf -match '\.qcow2$') { $r.GameId = 'Chihiro arcade storage'; $r.Kind = 'name'; $r.Category = 'arcade'; return $r }
+            $r.Why = 'xemu file'; return $r
+        }
+        'ps2' {
+            # PCSX2 memory cards: Mcd001.ps2 ... or a folder card Mcd001.ps2\...
+            if ($Rel -match '\\(Mcd\d+)\.ps2(\\|$)') { $r.GameId = ('PS2 memory card ' + [int]($Matches[1].Substring(3))); $r.Kind = 'name'; $r.Category = 'game'; return $r }
+            if ($leaf -match '^(.+)\.ps2$') { $r.GameId = ('PS2 memory card ' + $Matches[1]); $r.Kind = 'name'; $r.Category = 'game'; return $r }
+        }
+        'mame' {
+            # saves\mame\nvram\<rom>\...  and  saves\mame\hi\<rom>.hi : one arcade board each
+            if ($parts.Count -ge 4 -and $parts[1] -match '^(nvram|cfg)$') { $r.GameId = $parts[2]; $r.Kind = 'name'; $r.Category = 'arcade'; return $r }
+            if ($parts.Count -ge 3 -and $parts[1] -match '^(nvram|cfg|hi)$' -and $leaf.Contains('.')) { $r.GameId = $leaf.Substring(0, $leaf.IndexOf('.')); $r.Kind = 'name'; $r.Category = 'arcade'; return $r }
+            # the same per-ROM memory rule as every other arcade folder (below)
+            if ($leaf -match '^(.+?)\.(zip|7z)\.(nvmem\d*|eeprom|nvram)$') { $r.GameId = $Matches[1]; $r.Kind = 'name'; $r.Category = 'arcade'; return $r }
+            $r.Why = 'MAME file'; return $r
+        }
         default {
             # Arcade boards keep a small memory file per ROM, and SOME BOARDS
             # KEEP TWO: reicast writes both .nvmem and .nvmem2 for a fair
@@ -429,6 +459,7 @@ function Get-SaveFileVersions {
 
     foreach ($f in @(Get-ChildItem -LiteralPath $dir -File -ErrorAction SilentlyContinue)) {
         if ($f.Name -notmatch '__') { continue }
+        if ($f.Name -match '\.(partial|restoring)$') { continue }   # a copy cut short is never offered
         if ($f.Name -notmatch '^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})(\d{2})_') { continue }
         $stamp = '{0}_{1}{2}{3}' -f $Matches[1], $Matches[2], $Matches[3], $Matches[4]
         $when  = Format-SaveStamp $stamp
@@ -545,14 +576,19 @@ function Restore-SaveSnapshot {
             if (-not (Test-Path -LiteralPath $targetDir)) {
                 New-Item -ItemType Directory -Path $targetDir -Force -ErrorAction Stop | Out-Null
             }
-            Copy-Item -LiteralPath $item.Path -Destination $target -Force -ErrorAction Stop
+            # (2026-12-02) Copied next to the save first, checked, then swapped
+            # in, so a power cut mid-copy never leaves a half-written save.
+            $tmp = $target + '.restoring'
+            Copy-Item -LiteralPath $item.Path -Destination $tmp -Force -ErrorAction Stop
 
             # Verify. A copy cut short by a shutdown must not be trusted, the
             # same lesson Backup-RetroBatSaves.ps1 learned.
-            $written = Get-Item -LiteralPath $target -ErrorAction Stop
+            $written = Get-Item -LiteralPath $tmp -ErrorAction Stop
             if ($written.Length -ne $item.Size) {
+                Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
                 throw ('copy was incomplete ({0} of {1} bytes)' -f $written.Length, $item.Size)
             }
+            Move-Item -LiteralPath $tmp -Destination $target -Force -ErrorAction Stop
             $restored++
         }
         catch {

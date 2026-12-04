@@ -117,6 +117,38 @@ if (-not (Test-Path (Join-Path $Root 'retrobat.ini'))) {
 
 Add-Type -AssemblyName PresentationFramework
 
+# (2026-11-30, Steven: "change the taskbar logo from the powershell logo to the
+# wizard logo") Our own name in the taskbar, so Windows stops filing the wizard
+# under PowerShell; each window then shows wizard.ico (Set-WizardIcon).
+try {
+    Add-Type -Namespace RBWiz -Name Shell -MemberDefinition '[System.Runtime.InteropServices.DllImport("shell32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'
+    [void][RBWiz.Shell]::SetCurrentProcessExplicitAppUserModelID('HomeBox.RetroBatWizard')
+} catch { }
+# (2026-11-30, Steven: "when I have a popup open and click away, the popup insists
+# on staying on top ... I'd love for it to go back with the wizard") A box that
+# belongs to the open wizard window goes behind other programs with it. With no
+# wizard window up (starting, or PLAY with the wizard in the taskbar) it still
+# stays in front, so it can never get lost behind everything.
+function Set-DialogOwner($w) {
+    try {
+        $m = $script:win
+        if ($null -ne $m -and $m -ne $w -and $m.IsVisible -and [string]$m.WindowState -ne 'Minimized') {
+            $w.Owner = $m; $w.Topmost = $false
+            try { Set-WizardIcon $w } catch { }
+        }
+    } catch { }
+}
+$script:wizIcon = $null
+function Set-WizardIcon($w) {
+    try {
+        if ($null -eq $script:wizIcon) {
+            $ip = Join-Path $WizardDir 'wizard.ico'
+            if (Test-Path -LiteralPath $ip) { $script:wizIcon = [System.Windows.Media.Imaging.BitmapFrame]::Create((New-Object System.Uri($ip))) }
+        }
+        if ($null -ne $script:wizIcon -and $null -ne $w) { $w.Icon = $script:wizIcon }
+    } catch { }
+}
+
 # ===========================================================================
 #  THE LOADING SPLASH
 # ===========================================================================
@@ -380,6 +412,10 @@ if ($script:adminOk -and (Test-Path -LiteralPath $adminUiLib)) {
 $script:familyOk = $false
 $ffLib = Join-Path $ScriptsDir 'FamilyFilter.ps1'
 if (Test-Path -LiteralPath $ffLib) { try { . $ffLib; $script:familyOk = $true } catch { Log "could not load FamilyFilter.ps1: $_" } }
+# LogoGlow.ps1 (2026-11-28): a faint white glow on logos that vanish on black
+$script:glowOk = $false
+$lgLib = Join-Path $ScriptsDir 'LogoGlow.ps1'
+if (Test-Path -LiteralPath $lgLib) { try { . $lgLib; $script:glowOk = $true } catch { Log "could not load LogoGlow.ps1: $_" } }
 function Test-FamilyOn { if (-not $script:familyOk) { return $false }; try { return (Test-FfOn $Ws) } catch { return $false } }
 
 #  GameLibrary.ps1 is the Games tab: add a game, the online library.
@@ -669,7 +705,7 @@ $script:SharedStylesXaml = @'
       <Setter.Value>
         <ControlTemplate TargetType="Expander">
           <DockPanel>
-            <ToggleButton x:Name="Hd" DockPanel.Dock="Top" Cursor="Hand" HorizontalAlignment="Stretch"
+            <ToggleButton x:Name="Hd" DockPanel.Dock="Top" Cursor="Hand" HorizontalAlignment="Stretch" Foreground="{TemplateBinding Foreground}"
                           Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
                           IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
               <ToggleButton.Template>
@@ -744,7 +780,7 @@ function Show-Choice([string]$Title, [string]$Message, [string[]]$Buttons) {
     # Wider for four choices, so their labels fit on one row.
     $w.Title = $Title; $w.Width = $(if (@($Buttons).Count -ge 4) { 680 } else { 480 }); $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel
     $sp.Margin = '22'
     $msg = New-Text $Message $ColText 15
@@ -795,7 +831,7 @@ function Show-PlaceToggles([string]$Title, [string]$Message, [string[]]$Current,
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 500; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
 
     $sp = New-Object System.Windows.Controls.StackPanel
     $sp.Margin = '22'
@@ -886,7 +922,7 @@ function Show-ListPick([string]$Title, [string]$Message, [string[]]$Items) {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 540; $w.Height = 480
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
 
     $dp = New-Object System.Windows.Controls.DockPanel
     $dp.Margin = '20'
@@ -949,7 +985,7 @@ function Show-CheckPick([string]$Title, [string]$Message, [string[]]$Items, [boo
     Start-PadForDialogs
     $w.Title = $Title; $w.Width = 560; $w.Height = 500
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel
     $dp.Margin = '20'
     $msg = New-Text $Message $ColText 14
@@ -1021,6 +1057,91 @@ function Test-RetroBatRunning {
     $p = Get-Process -Name 'emulationstation', 'RetroBat', 'BatGui' -ErrorAction SilentlyContinue
     return ($null -ne $p)
 }
+# (2026-11-30, Steven: "unlock any settings that can be edited no issue while
+# RetroBat is running ... lock settings if they can't be touched") Most of the
+# wizard is RetroBat's own settings, which RetroBat rewrites as it closes: those
+# still wait. These two let the rest through:
+#   Test-ProgramRunning  one emulator's own files (Cemu, Dolphin, RPCS3), only that emulator matters
+#   Test-GameRunning     saves: only a game that is running can write over them
+function Test-ProgramRunning([string[]]$Names) { return ($null -ne (Get-Process -Name $Names -ErrorAction SilentlyContinue)) }
+function Test-GameRunning {
+    # RetroBat starts every game through emulatorLauncher, which stays open while it plays
+    if (Test-ProgramRunning @('emulatorLauncher', 'retroarch', 'Dolphin', 'Cemu', 'rpcs3', 'pcsx2-qt', 'pcsx2', 'xemu', 'xenia', 'xenia_canary', 'azahar', 'citra-qt', 'melonDS', 'duckstation-qt-x64-ReleaseLTCG', 'PPSSPPWindows64', 'flycast', 'ryujinx')) { return $true }
+    try { $rg = Get-SsRunningGame; if ($null -ne $rg -and $rg.Running) { return $true } } catch { }
+    return $false
+}
+
+# ---------------------------------------------------------------------------
+#  Opening one of our other windows (2026-11-30). Steven: "I need to know if
+#  something is loading or just broken, or just missed the button press."
+#  So the button says "Opening..." straight away and stays that way until the
+#  window is really up. If PowerShell refuses the script (or it stops before
+#  its window appears) the reason is shown, not swallowed: its error output
+#  goes to Cache\logs\start-<name>.txt and comes up in a box.
+# ---------------------------------------------------------------------------
+$script:openWatch = @()
+function Start-ScriptWindow([string]$Script, [string]$Title, $Button) {
+    $name = [System.IO.Path]::GetFileNameWithoutExtension($Script)
+    $err = Join-Path $Ws ('Cache\logs\start-' + $name + '.txt')
+    try { if (Test-Path -LiteralPath $err) { Remove-Item -LiteralPath $err -Force -ErrorAction SilentlyContinue } } catch { }
+    if (-not (Test-Path -LiteralPath $Script)) { [void](Show-Choice $WizardName ("Could not find {0}.`n`nRun RUN THIS AFTER AN UPDATE.bat, or check that the drive is plugged in." -f $Script) @('OK')); return }
+    # already open? bring nobody a second copy
+    $have = @(Get-Process -Name powershell -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq $Title })
+    if ($have.Count -gt 0) { Log ("{0}: already open" -f $Title); try { [void][RBWiz.Win]::Front($have[0].MainWindowHandle) } catch { }; return }
+    $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = (Join-Path $env:SystemRoot 'System32\cmd.exe')
+    $psi.Arguments = ('/d /c ""{0}" -NoProfile -ExecutionPolicy Bypass -STA -File "{1}" 2>"{2}""' -f $ps, $Script, $err)
+    $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+    try { $proc = [System.Diagnostics.Process]::Start($psi) } catch { [void](Show-Choice $WizardName ('Could not start it: ' + $_.Exception.Message) @('OK')); return }
+    Log ("{0}: opening" -f $Title)
+    $old = $null
+    if ($null -ne $Button) { $old = $Button.Content; $Button.Content = 'Opening...'; $Button.IsEnabled = $false }
+    $script:openWatch += [pscustomobject]@{ Proc = $proc; Title = $Title; Err = $err; Button = $Button; Old = $old; Since = [DateTime]::UtcNow; Slow = $false }
+    if ($null -eq $script:openTimer) {
+        $script:openTimer = New-Object System.Windows.Threading.DispatcherTimer
+        $script:openTimer.Interval = [TimeSpan]::FromMilliseconds(400)
+        $script:openTimer.Add_Tick({ Update-OpenWatch })
+    }
+    $script:openTimer.Start()
+}
+function Update-OpenWatch {
+    $keep = @()
+    foreach ($o in @($script:openWatch)) {
+        $done = $false; $msg = ''
+        try {
+            $up = @(Get-Process -Name powershell -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq $o.Title })
+            if ($up.Count -gt 0) { $done = $true; Log ("{0}: open" -f $o.Title) }
+            elseif ($o.Proc.HasExited) {
+                $done = $true
+                $txt = ''; try { if (Test-Path -LiteralPath $o.Err) { $txt = ([System.IO.File]::ReadAllText($o.Err)).Trim() } } catch { }
+                if ($txt -ne '') {
+                    if ($txt.Length -gt 900) { $txt = $txt.Substring(0, 900) + ' ...' }
+                    $msg = ("{0} could not open. PowerShell said:`n`n{1}`n`n(Saved in _Wizard\Cache\logs\{2}. Send Claude a screenshot of this.)" -f $o.Title, $txt, (Split-Path $o.Err -Leaf))
+                    Log ("{0}: could not open - {1}" -f $o.Title, ($txt -replace '\s+', ' '))
+                } else { Log ("{0}: closed" -f $o.Title) }
+            }
+            elseif (-not $o.Slow -and ([DateTime]::UtcNow - $o.Since).TotalSeconds -gt 25) {
+                $o.Slow = $true
+                if ($null -ne $o.Button) { $o.Button.Content = 'Still opening (the first time can take a minute)...' }
+            }
+            elseif (([DateTime]::UtcNow - $o.Since).TotalSeconds -gt 180) { $done = $true; Log ("{0}: gave up waiting for its window" -f $o.Title) }
+        } catch { $done = $true }
+        if ($done) {
+            if ($null -ne $o.Button) { try { $o.Button.Content = $o.Old; $o.Button.IsEnabled = $true } catch { } }
+            if ($msg -ne '') { [void](Show-Choice $WizardName $msg @('OK')) }
+        } else { $keep += $o }
+    }
+    $script:openWatch = $keep
+    if ($keep.Count -eq 0 -and $null -ne $script:openTimer) { $script:openTimer.Stop() }
+}
+try {
+    Add-Type -Namespace RBWiz -Name Win -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(System.IntPtr h);
+[System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(System.IntPtr h, int c);
+public static bool Front(System.IntPtr h) { ShowWindow(h, 9); return SetForegroundWindow(h); }
+'@
+} catch { }
 
 # Runs another of our scripts, captures everything it prints into the log,
 # returns its exit code.
@@ -1094,7 +1215,7 @@ function Invoke-UpdateRepair([string]$newVersion) {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $WizardName; $w.Width = 470; $w.Height = 150
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     $head = New-Text ("RetroBat updated to {0}." -f $newVersion) $ColText 15 $true
     $line = New-Text 'Putting your settings back...' $ColDim 14
@@ -1231,7 +1352,7 @@ function Show-WhoIsPlaying {
     Start-PadForDialogs
     $w.Title = "Who's playing?"; $w.Width = 700; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.ResizeMode = 'NoResize'
-    $w.Topmost = $true
+    $w.Topmost = $true; Set-DialogOwner $w
     $script:whoWin = $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '28,22,28,22'
     $t = New-Text "Who's playing?" $ColText 26 $true; $t.HorizontalAlignment = 'Center'
@@ -1384,6 +1505,13 @@ function Start-PlayFlow {
     try { $who = Show-WhoIsPlaying } catch { Log ("who's playing: {0}" -f $_.Exception.Message); $who = 'play' }
     if ($who -eq 'cancel') { Log 'PLAY cancelled at Who''s playing'; return }
     if ($who -eq 'wizard') { if (-not (Show-WizardBack 'profile')) { Show-MainWindow $null 'profile' }; return }
+    # (2026-11-30) messages from an admin wait here: read and answer, or later
+    try {
+        if (@(Get-UnreadAdminMessages).Count -gt 0) {
+            Close-Splash
+            if ((Show-MessagesWindow $true) -eq 'cancel') { Log 'PLAY cancelled at the messages'; return }
+        }
+    } catch { Log ('messages at PLAY: ' + $_.Exception.Message) }
     # Play time from here on belongs to whoever just picked (2026-10-17).
     if ($script:socialOk) {
         try { $me = Read-SocialProfile $Ws; [void](Update-SocialPlayLedger $Root $Ws $(if ($null -ne $me -and -not $me.Guest) { [string]$me.Id } else { 'guest' }) -Switch) } catch { Log ('play time: ' + $_.Exception.Message) }
@@ -1444,6 +1572,12 @@ function Start-PlayFlow {
         try {
             $steamSync = Sync-SteamSystem -Root $Root
             Log ('steam: ' + $steamSync.Message)
+            # 2026-11-22: Steam waits quietly in the tray, so a Steam game
+            # never cold-starts Steam (pop-ups) and RetroBat never kills it
+            # mid cloud-save. See Start-SteamQuietly in SteamEngine.ps1.
+            if (Get-Command Start-SteamQuietly -ErrorAction SilentlyContinue) {
+                Log ('steam: background - ' + (Start-SteamQuietly -Root $Root))
+            }
         }
         catch { Log ('steam: could not sync the shelf - ' + $_.Exception.Message) }
     }
@@ -1485,6 +1619,14 @@ function Start-PlayFlow {
     if ($script:familyOk) {
         try { $ff = Sync-FamilyFilter $Root $Ws; Log ('family filter: ' + $ff.Message) }
         catch { Log ('family filter: could not apply - ' + $_.Exception.Message) }
+    }
+
+    # --- logo glow: dark logos get a faint white glow (2026-11-28) ------------
+    #  Same reason again: RetroBat reads the pictures as it starts. Rescraped
+    #  logos are noticed (their contents changed) and glowed again.
+    if ($script:glowOk) {
+        try { $lg = Sync-LogoGlow $Root $Ws; Log ('logo glow: ' + $lg.Message) }
+        catch { Log ('logo glow: could not apply - ' + $_.Exception.Message) }
     }
 
     # --- the shared ScreenScraper login, for setups made before it ---------
@@ -1643,6 +1785,20 @@ function Start-PlayFlow {
 
     Log 'launching RetroBat'
     Close-Splash
+    $script:playLaunched = $true
+    # (2026-11-30) With RetroBat's start video on, our own player shows it while
+    # RetroBat loads underneath: a loading circle, then "Ready" and A to go in
+    # (scripts\Show-Splash.ps1). RetroBat's own intro is off for that one start.
+    $spl = Join-Path $ScriptsDir 'Show-Splash.ps1'
+    $useSplash = $false
+    try { $useSplash = (Test-Path -LiteralPath $spl) -and ([System.IO.File]::ReadAllText((Join-Path $Root 'retrobat.ini')) -match '(?m)^\s*EnableIntro\s*=\s*1') } catch { }
+    if ($useSplash) {
+        try {
+            Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-STA', '-File', ('"' + $spl + '"'), '-Root', ('"' + $Root + '"')) -WindowStyle Hidden
+            Log 'start video: our player, RetroBat loading underneath'
+            return
+        } catch { Log ('start video: ' + $_.Exception.Message + ' - starting RetroBat as usual') }
+    }
     Start-Process -FilePath (Join-Path $Root 'RetroBat.exe') -WorkingDirectory $Root
 }
 
@@ -2065,7 +2221,7 @@ function Show-FeaturePicker([switch]$AllowBack) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $WizardName; $w.Width = 600; $w.Height = 560
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $hd = New-Text 'The extras this wizard adds. All of them are on unless you untick them. Settings > This setup changes them later.' $ColText 14
     $hd.TextWrapping = 'Wrap'; $hd.Margin = '0,0,0,10'
@@ -2120,7 +2276,7 @@ function Invoke-SetupWork($Work, [string[]]$Places) {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $WizardName; $w.Width = 520; $w.Height = 160
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     $head = New-Text 'Setting this computer up...' $ColText 15 $true
     $line = New-Text 'Starting...' $ColDim 14
@@ -3481,8 +3637,12 @@ function Set-AfterWork([string]$What) {
 
 # PLAY on the home page.
 function Invoke-PlayButton {
+    # (2026-11-30) RetroBat already open: PLAY says so, and pressing it goes back to RetroBat.
+    if (Test-RetroBatRunning) { Update-PlayState; try { $script:win.WindowState = 'Minimized' } catch { }; return }
     $work = @(Get-RunningWork)
-    if ($work.Count -eq 0) { $script:closeNow = $true; $script:win.Close(); Start-PlayFlow; return }
+    # (2026-11-30, Steven: "make it not close automatically and go to sleep mode
+    # until in focus again") PLAY keeps the wizard, minimised and asleep.
+    if ($work.Count -eq 0) { Start-PlayKeepWorking; return }
     $list = Format-RunningWork $work
     if (@($work | Where-Object { -not $_.Safe }).Count -gt 0) {
         $pick = Show-Choice $WizardName ("RetroBat starts as soon as this is done:`n`n{0}" -f $list) @('PLAY when it is done', 'Cancel')
@@ -3494,10 +3654,113 @@ function Invoke-PlayButton {
 }
 
 # PLAY with the wizard kept open (down in the taskbar) for work that carries on.
+# (2026-11-30, Steven: "when I click start I'd love to see a loading ... on the play
+# button, and have the wizard stay up while it loads, and then the video can take
+# the front") The wizard stays where it is with PLAY reading "Loading...", and
+# steps aside (minimised, asleep) only once the start video, or RetroBat itself,
+# is really on screen.
+function Set-PlayLoading([bool]$On) {
+    try {
+        if ($null -eq $script:playButton) { return }
+        if ($On) {
+            $tb = New-Object System.Windows.Controls.TextBlock; $tb.Text = 'Loading'; $tb.FontSize = 28; $tb.TextAlignment = 'Center'
+            $script:playButton.Content = $tb; $script:playLoadTb = $tb; $script:playShowsOpen = $null
+            # let it paint before PLAY's own work starts
+            $script:playButton.Dispatcher.Invoke([action]{ }, [System.Windows.Threading.DispatcherPriority]::Render)
+        } else { $script:playLoadTb = $null; $script:playShowsOpen = $null; Update-PlayState; if ($null -eq $script:playShowsOpen -or -not $script:playShowsOpen) { $script:playButton.Content = 'PLAY' } }
+    } catch { }
+}
 function Start-PlayKeepWorking {
-    try { $script:win.WindowState = 'Minimized' } catch { }
     $script:playKeptOpen = $true
+    $script:playLaunched = $false
+    Set-PlayLoading $true
     try { Start-PlayFlow } finally { $script:playKeptOpen = $false }
+    if (-not $script:playLaunched) { Set-PlayLoading $false; Update-PlayState; return }   # cancelled on the way in
+    # wait (without holding anything up) for the start video or RetroBat to appear, then step aside
+    $script:playWaitStart = [DateTime]::UtcNow; $script:playDots = 0
+    if ($null -eq $script:playWaitTimer) {
+        $script:playWaitTimer = New-Object System.Windows.Threading.DispatcherTimer
+        $script:playWaitTimer.Interval = [TimeSpan]::FromMilliseconds(350)
+        $script:playWaitTimer.Add_Tick({
+            $script:playDots = ($script:playDots + 1) % 4
+            if ($null -ne $script:playLoadTb) { $script:playLoadTb.Text = 'Loading' + ('.' * $script:playDots) }
+            $up = $false
+            try {
+                if (@(Get-Process -Name powershell -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'RetroBat start video' }).Count -gt 0) { $up = $true }
+                elseif (@(Get-Process -Name emulationstation -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero }).Count -gt 0) { $up = $true }
+            } catch { }
+            if ($up -or ([DateTime]::UtcNow - $script:playWaitStart).TotalSeconds -gt 45) {
+                $script:playWaitTimer.Stop()
+                Set-PlayLoading $false
+                try { $script:win.WindowState = 'Minimized' } catch { }
+                Log $(if ($up) { 'PLAY: on screen, the wizard steps aside' } else { 'PLAY: nothing showed within 45 s, the wizard steps aside anyway' })
+            }
+        })
+    }
+    $script:playWaitTimer.Start()
+}
+
+# ---------------------------------------------------------------------------
+#  Asleep while minimised (2026-11-30). The controller poll (25 times a
+#  second) and the moving pictures stop, so a wizard left in the taskbar
+#  while RetroBat runs costs nothing. Opening it again wakes everything and
+#  checks RetroBat: PLAY reads "RetroBat is open" while it is.
+# ---------------------------------------------------------------------------
+$script:asleep = $false; $script:playShowsOpen = $false; $script:rbTicks = 0; $script:playLoadTb = $null; $script:playWaitTimer = $null
+function Set-WizardAsleep([bool]$Sleep) {
+    if ($Sleep -and $script:playKeptOpen) { return }   # PLAY's own boxes (Who's playing) still need the controller
+    if ($Sleep -eq $script:asleep) { return }
+    $script:asleep = $Sleep
+    foreach ($n in @('padTimer', 'spriteTimer', 'rbTimer')) {
+        try { $t = Get-Variable -Scope Script -Name $n -ValueOnly -ErrorAction SilentlyContinue; if ($null -ne $t) { if ($Sleep) { $t.Stop() } else { $t.Start() } } } catch { }
+    }
+    Log $(if ($Sleep) { 'asleep (minimised)' } else { 'awake' })
+    if (-not $Sleep) { Update-PlayState }
+}
+function Update-PlayState {
+    try {
+        if ($null -eq $script:playButton) { return }
+        if ($null -ne $script:playLoadTb) { return }   # PLAY is showing "Loading..." right now
+        $open = Test-RetroBatRunning
+        if ($open -eq $script:playShowsOpen) { return }
+        $script:playShowsOpen = $open
+        if ($open) {
+            $tb = New-Object System.Windows.Controls.TextBlock
+            $tb.Text = 'RetroBat is open'; $tb.FontSize = 24; $tb.TextAlignment = 'Center'; $tb.TextWrapping = 'Wrap'
+            $script:playButton.Content = $tb
+            $script:playButton.ToolTip = 'Back to RetroBat. Settings RetroBat rewrites as it closes wait until it is closed.'
+        } else { $script:playButton.Content = 'PLAY'; $script:playButton.ToolTip = $null }
+    } catch { }
+}
+# (2026-11-30) PS3 firmware: fetched from Sony in the background when this
+# setup has PS3 games and no bios\PS3UPDAT.PUP yet (scripts\Get-Ps3Firmware.ps1).
+function Start-Ps3FirmwareFetch([switch]$Force) {
+    try {
+        if (Test-Path -LiteralPath (Join-Path $Root 'bios\PS3UPDAT.PUP')) { return }
+        $fw = Join-Path $ScriptsDir 'Get-Ps3Firmware.ps1'
+        if (-not (Test-Path -LiteralPath $fw)) { return }
+        $hasPs3 = @(Get-ChildItem -LiteralPath (Join-Path $Root 'roms\ps3') -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '\.(ps3|psn)$' }).Count -gt 0
+        if (-not $hasPs3 -and -not $Force) { return }
+        $st = Get-Ps3FirmwareStatus
+        if (-not $Force -and $st.State -eq 'failed' -and $st.When -gt (Get-Date).AddHours(-6)) { return }   # not every start after a failure
+        Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + $fw + '"'), '-Root', ('"' + $Root + '"')) -WindowStyle Hidden
+        Log 'ps3 firmware: fetching from Sony in the background'
+    } catch { Log ('ps3 firmware: ' + $_.Exception.Message) }
+}
+function Get-Ps3FirmwareStatus {
+    if (Test-Path -LiteralPath (Join-Path $Root 'bios\PS3UPDAT.PUP')) { return @{ State = 'ready'; Why = ''; When = (Get-Date) } }
+    $f = Join-Path $Ws 'Cache\ps3-firmware.txt'
+    if (-not (Test-Path -LiteralPath $f)) { return @{ State = 'none'; Why = ''; When = [DateTime]::MinValue } }
+    $t = ''; try { $t = [System.IO.File]::ReadAllText($f).Trim() } catch { }
+    $p = $t.Split('|', 2)
+    return @{ State = $p[0]; Why = $(if ($p.Count -gt 1) { $p[1] } else { '' }); When = (Get-Item -LiteralPath $f).LastWriteTime }
+}
+function Start-RetroBatWatch {
+    if ($null -ne $script:rbTimer) { return }
+    $script:rbTimer = New-Object System.Windows.Threading.DispatcherTimer
+    $script:rbTimer.Interval = [TimeSpan]::FromSeconds(3)
+    $script:rbTimer.Add_Tick({ Update-PlayState; $script:rbTicks++; if ($script:rbTicks % 5 -eq 1) { Update-MessageBell } })
+    if (-not $script:asleep) { $script:rbTimer.Start() }
 }
 
 # Twice a second: the banner, and whatever was waiting for the work to end.
@@ -3694,7 +3957,7 @@ function Show-PadKeyboard($Target) {
 
     $w = New-Object System.Windows.Window
     $w.Title = 'Type with the controller'; $w.SizeToContent = 'WidthAndHeight'; $w.ResizeMode = 'NoResize'
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     try { $o = [System.Windows.Window]::GetWindow($Target); if ($null -ne $o -and $o.IsVisible) { $w.Owner = $o; $w.WindowStartupLocation = 'CenterOwner' } } catch { }
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '18'
 
@@ -3985,6 +4248,40 @@ function Restart-WizardWindow([string]$Area = '') {
     } catch { Log ('could not reopen the wizard - ' + $_.Exception.Message) }
 }
 
+# (2026-11-27) marks what is picked so far: (picked) on the mode, a ring on the colour
+function Update-ThemePickMarks {
+    try {
+        foreach ($pb in @($script:modeButtons)) {
+            $t = [string]$pb.Uid
+            if ([string]$pb.Tag -eq (Get-WizThemeMode)) { $t += '   (now)' }
+            if ([string]$pb.Tag -eq $script:pendTheme) { $pb.FontWeight = 'Bold'; $pb.BorderThickness = '2'; $pb.BorderBrush = (New-Brush $ColText) } else { $pb.FontWeight = 'Normal'; $pb.BorderThickness = '1'; $pb.ClearValue([System.Windows.Controls.Control]::BorderBrushProperty) }
+            $pb.Content = $t
+        }
+        foreach ($ab in @($script:accButtons)) {
+            if ([string]$ab.Tag -eq $script:pendAcc) { $ab.BorderThickness = '2'; $ab.BorderBrush = (New-Brush $ColText) } else { $ab.BorderThickness = '1'; $ab.ClearValue([System.Windows.Controls.Control]::BorderBrushProperty) }
+        }
+        $apb = $script:win.FindName('ThemeApply')
+        if ($null -ne $apb) {
+            $same = ($script:pendTheme -eq (Get-WizThemeMode)) -and ($script:pendAcc -eq (Get-WizAccent))
+            $apb.Content = $(if ($same) { 'Close' } else { 'Apply (reopens the wizard)' })
+        }
+    } catch { Log ('theme pick marks: ' + $_.Exception.Message) }
+}
+function Apply-ThemePick {
+    try {
+        $same = ($script:pendTheme -eq (Get-WizThemeMode)) -and ($script:pendAcc -eq (Get-WizAccent))
+        if ($same) { if ($null -ne $script:themePick) { $script:themePick.Visibility = 'Collapsed' }; return }
+        if ($script:pendAcc -ne (Get-WizAccent)) { Set-WizAccent $script:pendAcc }
+        if ($script:pendTheme -ne (Get-WizThemeMode)) { Set-WizThemeMode $script:pendTheme }
+        Log ('new look: theme -> ' + $script:pendTheme + ', accent -> ' + $script:pendAcc + ', reopening')
+        $me = $PSCommandPath; if ([string]::IsNullOrWhiteSpace($me)) { $me = Join-Path $WizardDir 'SetupWizard.ps1' }
+        $area = Get-RailArea
+        $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $cmd = "Start-Sleep -Milliseconds 700; & '" + $me.Replace("'", "''") + "' -Tab " + $area
+        Start-Process -FilePath $ps -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-Command', $cmd) -WindowStyle Hidden
+        $script:win.Close()
+    } catch { Log ('new look: apply failed - ' + $_.Exception.Message) }
+}
 function Switch-WizardTheme([string]$Mode = '') {
     try {
         if (@('system', 'light', 'dark') -notcontains $Mode) { return }
@@ -4025,7 +4322,7 @@ function Open-ControllerList {
     if (-not $ready) { Log 'controllers: SDL not available, Windows'' list instead'; Open-WindowsControllerList; return }
     $w = New-Object System.Windows.Window
     $w.Title = $WizardName + '  -  Controllers'; $w.Width = 640; $w.SizeToContent = 'Height'; $w.MaxHeight = 760
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $outer = New-Object System.Windows.Controls.StackPanel; $outer.Margin = '22'
     [void]$outer.Children.Add((New-Text 'Controllers' $ColText 20 $true))
     $sub = New-Text 'Press any button on a controller and its row lights up. Buzz makes one shake, so you can tell which is which.' $ColDim 13
@@ -4205,6 +4502,21 @@ function Initialize-TitleBar {
         # glow, red for the X.
         $gold = Convert-ThemeHex '#FFE8B84A'
         $glyphFont = New-Object System.Windows.Media.FontFamily('Segoe MDL2 Assets')
+        # (2026-11-30) messages waiting: a bell with a count, only when there are some
+        try {
+            $bell = New-Object System.Windows.Controls.Button
+            $bsp = New-Object System.Windows.Controls.StackPanel; $bsp.Orientation = 'Horizontal'
+            $bg0 = New-Object System.Windows.Controls.TextBlock; $bg0.Text = [string][char]0xE7ED; $bg0.FontFamily = $glyphFont; $bg0.FontSize = 13; $bg0.VerticalAlignment = 'Center'
+            $bc0 = New-Object System.Windows.Controls.Border; $bc0.Background = (New-Brush '#FFE0524D'); $bc0.CornerRadius = '7'; $bc0.Padding = '5,0'; $bc0.Margin = '3,0,0,0'; $bc0.VerticalAlignment = 'Center'
+            $bct = New-Object System.Windows.Controls.TextBlock; $bct.FontSize = 10; $bct.FontWeight = 'Bold'; $bct.Foreground = [System.Windows.Media.Brushes]::White; $bc0.Child = $bct
+            [void]$bsp.Children.Add($bg0); [void]$bsp.Children.Add($bc0)
+            $bell.Content = $bsp; $bell.Height = $barH; $bell.Padding = '10,0'; $bell.BorderThickness = '0'; $bell.Uid = 'busy-ok'; $bell.Focusable = $false
+            $bell.Background = [System.Windows.Media.Brushes]::Transparent; $bell.Foreground = (New-Brush $gold); $bell.Visibility = 'Collapsed'; $bell.Cursor = 'Hand'
+            [System.Windows.Shell.WindowChrome]::SetIsHitTestVisibleInChrome($bell, $true)
+            $bell.Add_Click({ [void](Show-MessagesWindow $false) })
+            [void]$btns.Children.Add($bell)
+            $script:tbBell = $bell; $script:tbBellCount = $bct
+        } catch { Log ('title bar: bell - ' + $_.Exception.Message) }
         foreach ($b0 in @(@('min', [string][char]0xE921, 'Minimise'), @('max', [string][char]0xE922, 'Full screen / window'), @('close', [string][char]0xE8BB, 'Close'))) {
             $b = New-Object System.Windows.Controls.Button
             $b.Content = $b0[1]; $b.Tag = $b0[0]; $b.ToolTip = $b0[2]; $b.Uid = 'busy-ok'
@@ -4320,29 +4632,33 @@ function Initialize-NewLook {
         if ($null -ne $tb -and $null -ne $script:themePick) {
             $tb.Add_Click({ $script:themePick.Visibility = $(if ($script:themePick.Visibility -eq 'Visible') { 'Collapsed' } else { 'Visible' }) })
         }
-        # the accent colour (2026-10-17): a swatch each, the one in use ringed
+        # (2026-11-27) Pick the mode and the colour, nothing reloads until Apply. Twelve colours now.
+        $script:pendTheme = Get-WizThemeMode
+        $script:pendAcc = $(if (Get-Command Get-WizAccent -ErrorAction SilentlyContinue) { Get-WizAccent } else { 'gold' })
+        $script:accButtons = @(); $script:modeButtons = @()
         $ap = $script:win.FindName('AccentPick')
         if ($null -ne $ap -and (Get-Command Get-WizAccent -ErrorAction SilentlyContinue)) {
-            $nowAcc = Get-WizAccent
-            foreach ($an in @(@('gold', '#FFE5B83B', 'Gold'), @('blue', '#FF3B8AE5', 'Blue'), @('violet', '#FF9B5BE5', 'Violet'), @('rose', '#FFE53B8A', 'Rose'))) {
+            foreach ($an in @(@('gold', '#FFE4B83F', 'Gold'), @('orange', '#FFE4813F', 'Orange'), @('red', '#FFE44A3F', 'Red'), @('rose', '#FFE43F86', 'Rose'), @('pink', '#FFE43FBD', 'Pink'), @('violet', '#FF8C3FE4', 'Violet'), @('indigo', '#FF3F3FE4', 'Indigo'), @('blue', '#FF3F8CE4', 'Blue'), @('sky', '#FF3FB8E4', 'Sky'), @('teal', '#FF3FE4D9', 'Teal'), @('mint', '#FF3FE4A2', 'Mint'), @('green', '#FF3FE455', 'Green'))) {
                 $ab = New-Object System.Windows.Controls.Button
                 $ab.Width = 30; $ab.Height = 24; $ab.Margin = '0,3,6,0'; $ab.ToolTip = $an[2]; $ab.Tag = $an[0]
                 $sw = New-Object System.Windows.Controls.Border
                 $sw.Width = 18; $sw.Height = 12; $sw.CornerRadius = '2'
                 $sw.Background = (New-Object System.Windows.Media.BrushConverter).ConvertFromString($an[1])   # the real colour, not themed
                 $ab.Content = $sw
-                if ($an[0] -eq $nowAcc) { $ab.BorderThickness = '2'; $ab.BorderBrush = (New-Brush $ColText) }
-                $ab.Add_Click({ param($s2, $e2) Switch-WizardAccent ([string]$s2.Tag) })
-                [void]$ap.Children.Add($ab)
+                $ab.Add_Click({ param($s2, $e2) $script:pendAcc = [string]$s2.Tag; Update-ThemePickMarks })
+                [void]$ap.Children.Add($ab); $script:accButtons += $ab
             }
         }
         foreach ($pair in @(@('ThemeAuto', 'system'), @('ThemeLight', 'light'), @('ThemeDark', 'dark'))) {
             $pb = $script:win.FindName($pair[0])
             if ($null -eq $pb) { continue }
-            $pb.Tag = $pair[1]
-            if ($pair[1] -eq (Get-WizThemeMode)) { $pb.Content = [string]$pb.Content + '   (now)' }
-            $pb.Add_Click({ param($s, $e) Switch-WizardTheme ([string]$s.Tag) })
+            $pb.Tag = $pair[1]; $pb.Uid = [string]$pb.Content
+            $pb.Add_Click({ param($s, $e) $script:pendTheme = [string]$s.Tag; Update-ThemePickMarks })
+            $script:modeButtons += $pb
         }
+        $apb = $script:win.FindName('ThemeApply')
+        if ($null -ne $apb) { $apb.Add_Click({ Apply-ThemePick }) }
+        Update-ThemePickMarks
         # one feedback link on Home
         $fl = $script:win.FindName('FeedbackLink')
         if ($null -ne $fl) { $fl.Add_Click({ if ($script:bugOk) { Show-BugDialog 'bug' } }) }
@@ -4754,6 +5070,7 @@ function Show-MainWindow($status, [string]$startTab = 'play') {
             <Button x:Name="ThemeDark"  Content="Dark"               Margin="0,3,0,0" HorizontalContentAlignment="Left"/>
             <TextBlock Text="Accent colour" Foreground="#FF9AA0AA" FontSize="12" Margin="2,10,0,2"/>
             <WrapPanel x:Name="AccentPick"/>
+            <Button x:Name="ThemeApply" Content="Apply" Margin="0,10,0,0" Padding="14,5" HorizontalAlignment="Left" FontWeight="Bold"/>
           </StackPanel>
         </StackPanel>
         <StackPanel>
@@ -5461,7 +5778,14 @@ function Show-MainWindow($status, [string]$startTab = 'play') {
         # so a slow or missing connection can never hold the window back.
         Start-UpdatePeek
         Start-SocialSession
+        Start-RetroBatWatch
+        Update-PlayState
+        Update-MessageBell
+        Start-Ps3FirmwareFetch
     })
+    $script:win.Add_StateChanged({ Set-WizardAsleep ([string]$script:win.WindowState -eq 'Minimized') })
+    $script:win.Add_Activated({ if ($script:asleep) { Set-WizardAsleep $false } else { Update-PlayState } })
+    Set-WizardIcon $script:win
     $script:win.Add_SizeChanged({ Update-PlayScale })
     # Closing while something is still working: ask, because a half-done
     # repair or backup is worse than waiting a few seconds (2026-10-12).
@@ -6264,7 +6588,7 @@ function Show-ConsolePick([string]$Message, $Systems) {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $WizardName; $w.Width = 460; $w.Height = 420
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $msg = New-Text $Message $ColText 14; $msg.TextWrapping = 'Wrap'; $msg.Margin = '0,0,0,12'
     [System.Windows.Controls.DockPanel]::SetDock($msg, 'Top'); [void]$dp.Children.Add($msg)
@@ -6334,7 +6658,7 @@ function Show-ChoiceScroll([string]$Title, [string]$Message) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 560; $w.Height = 420
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $ok = New-Object System.Windows.Controls.Button
     $ok.Content = 'OK'; $ok.Padding = '18,6'; $ok.FontSize = 14; $ok.HorizontalAlignment = 'Right'; $ok.Margin = '0,12,0,0'
@@ -6476,7 +6800,7 @@ function Show-LibGameDetails($Game) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $Game.Title; $w.Width = 620; $w.SizeToContent = 'Height'; $w.MaxHeight = 720
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $g = New-Object System.Windows.Controls.Grid; $g.Margin = '22'
     foreach ($cw in @('Auto', '*')) { $cd = New-Object System.Windows.Controls.ColumnDefinition; $cd.Width = $cw; [void]$g.ColumnDefinitions.Add($cd) }
     $img = New-Object System.Windows.Controls.Image; $img.MaxWidth = 220; $img.MaxHeight = 300; $img.Stretch = 'Uniform'; $img.VerticalAlignment = 'Top'; $img.Margin = '0,0,18,0'
@@ -6936,7 +7260,7 @@ function Render-Games {
 #  only while RetroBat is closed (it rewrites es_settings.cfg as it exits, so
 #  a change made while it runs would be thrown away).
 # ---------------------------------------------------------------------------
-function New-NetCard([string]$Title, [string]$Badge, [string]$BadgeColour, [string[]]$Lines, $Buttons) {
+function New-NetCard([string]$Title, [string]$Badge, [string]$BadgeColour, [string[]]$Lines, $Buttons, $Extra = $null) {
     $card = New-Object System.Windows.Controls.Border
     $card.Background = (New-Brush $ColPanel); $card.Padding = '14,10'; $card.Margin = '0,10,0,0'
     $card.CornerRadius = '4'
@@ -6953,6 +7277,7 @@ function New-NetCard([string]$Title, [string]$Badge, [string]$BadgeColour, [stri
         $t = New-Text $l $ColDim 13; $t.TextWrapping = 'Wrap'; $t.Margin = '0,4,0,0'
         [void]$sp.Children.Add($t)
     }
+    if ($null -ne $Extra) { [void]$sp.Children.Add($Extra) }
     if (@($Buttons).Count -gt 0) {
         $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.Margin = '0,8,0,0'
         foreach ($b in @($Buttons)) { $b.Margin = '0,0,8,0'; [void]$row.Children.Add($b) }
@@ -7022,10 +7347,270 @@ function Open-NetplayLink([string]$Url) {
 }
 
 # How to join a friend for the console an invite names, in one line.
+# (2026-11-30) The games on this drive that take two or more players, for each
+# card. From the game lists' <players> (kept right by Settings\player-counts.ini
+# at every PLAY). Hidden games (family filter) are left out.
+# v2 (Steven: "make the list of games an optional dropdown ... add logos"):
+# folded away until opened, then drawn with each game's logo, and a tag on the
+# games that have an online service of their own.
+$script:netGamesCache = @{}
+function Get-NetplayGames([string[]]$Systems, [int]$Max = 400) {
+    $out = New-Object System.Collections.Generic.List[object]
+    foreach ($sys in $Systems) {
+        if (-not $script:netGamesCache.ContainsKey($sys)) {
+            $list = New-Object System.Collections.Generic.List[object]
+            $gl = Join-Path $Root ('roms\' + $sys + '\gamelist.xml')
+            if (Test-Path -LiteralPath $gl) {
+                try {
+                    $t = [System.IO.File]::ReadAllText($gl)
+                    foreach ($m in [regex]::Matches($t, '<game\b[^>]*>(.*?)</game>', 'Singleline')) {
+                        $g = $m.Groups[1].Value
+                        if ($g -match '<hidden>\s*true\s*</hidden>') { continue }
+                        $pm = [regex]::Match($g, '<players>\s*(\d+)(?:\s*-\s*(\d+))?\s*</players>')
+                        if (-not $pm.Success) { continue }
+                        $n = [int]$pm.Groups[1].Value
+                        if ($pm.Groups[2].Success) { $n = [int]$pm.Groups[2].Value }
+                        if ($n -lt 2) { continue }
+                        $nm = [regex]::Match($g, '<name>(.*?)</name>', 'Singleline')
+                        if (-not $nm.Success) { continue }
+                        $logo = ''
+                        foreach ($tag in @('marquee', 'thumbnail', 'image')) {
+                            $mm = [regex]::Match($g, ('<{0}>(.*?)</{0}>' -f $tag), 'Singleline')
+                            if ($mm.Success) {
+                                $rel = [System.Net.WebUtility]::HtmlDecode($mm.Groups[1].Value).Trim() -replace '^\./', '' -replace '/', '\'
+                                $lp = Join-Path (Join-Path $Root ('roms\' + $sys)) $rel
+                                if (Test-Path -LiteralPath $lp) { $logo = $lp; break }
+                            }
+                        }
+                        $name = [System.Net.WebUtility]::HtmlDecode($nm.Groups[1].Value).Trim()
+                        $list.Add([pscustomobject]@{ Name = $name; Players = $n; System = $sys; Logo = $logo; Online = (Get-NetplayOwnOnline $sys $name) })
+                    }
+                } catch { Log ("netplay: could not read the {0} game list - {1}" -f $sys, $_.Exception.Message) }
+            }
+            $script:netGamesCache[$sys] = $list
+        }
+        foreach ($x in $script:netGamesCache[$sys]) { $out.Add($x) }
+    }
+    return @($out | Sort-Object @{ Expression = { if ($null -ne $_.Online) { 0 } else { 1 } } }, @{ Expression = { - $_.Players } }, Name | Select-Object -First $Max)
+}
+# Games with an online service of their own that beats plain netplay: @{ Tag; Tip } or $null.
+function Get-NetplayOwnOnline([string]$Sys, [string]$Name) {
+    $n = $Name.ToLower()
+    switch -regex ($Sys) {
+        '^gamecube$' { if ($n -match 'melee') { return @{ Tag = 'Slippi'; Tip = 'Has its own online, Slippi: matchmaking and rollback, smoother than netplay.' } } }
+        '^wii$' { if ($n -match 'mario kart wii|smash bros\.? brawl|mario strikers charged|city folk|let''s go to the city|battle revolution|mario & sonic|tatsunoko|monster hunter tri|call of duty|guitar hero|rock band|tetris party|bomberman|dragon ball|naruto|sonic & sega all-stars') { return @{ Tag = 'Wiimmfi'; Tip = 'Plays online with strangers on Wiimmfi. Needs your own Wii (or Wii U) NAND in Dolphin.' } } }
+        '^(nds|ds)$' { if ($n -match 'mario kart ds|pokemon (diamond|pearl|platinum|heartgold|soulsilver|black|white)|tetris ds|metroid prime hunters|animal crossing|bomberman|star fox command|clubhouse games|42 all-time|advance wars|bleach') { return @{ Tag = 'Wiimmfi'; Tip = 'Plays online on Wiimmfi from melonDS (the DNS step on the card).' } } }
+        '^wiiu$' { if ($n -match 'mario kart 8|splatoon|smash bros|minecraft|mario maker|pikmin 3|xenoblade') { return @{ Tag = 'Pretendo'; Tip = 'Plays online on Pretendo. Needs files from your own Wii U.' } } }
+        '^ps3$' { return @{ Tag = 'RPCN'; Tip = 'May play online through RPCS3''s RPCN. The RPCN page lists which games do.' } }
+        '^3ds$' { if ($n -match 'mario kart 7|pokemon|smash bros|animal crossing') { return @{ Tag = 'Online'; Tip = 'Some online through Azahar rooms or Pretendo; best on a real 3DS.' } } }
+    }
+    return $null
+}
+function Get-NetLogoPicture([string]$Path) {
+    try {
+        $bmp = New-Object System.Windows.Media.Imaging.BitmapImage
+        $fs = [System.IO.File]::OpenRead($Path)
+        try { $bmp.BeginInit(); $bmp.StreamSource = $fs; $bmp.DecodePixelHeight = 64; $bmp.CacheOption = 'OnLoad'; $bmp.EndInit(); $bmp.Freeze() } finally { $fs.Dispose() }
+        return $bmp
+    } catch { return $null }
+}
+function New-NetGameList([string[]]$Systems, [string]$Label = 'Games on this drive for two or more') {
+    $games = @(Get-NetplayGames $Systems)
+    if ($games.Count -eq 0) { return $null }
+    $exp = New-Object System.Windows.Controls.Expander
+    $exp.Margin = '0,8,0,0'; $exp.FontSize = 13; $exp.Foreground = (New-Brush $ColText)
+    $own = @($games | Where-Object { $null -ne $_.Online }).Count
+    $exp.Header = ('{0}  ({1}{2})' -f $Label, $games.Count, $(if ($own -gt 0) { ', ' + $own + ' with their own online' } else { '' }))
+    $exp.Tag = $games
+    $wp = New-Object System.Windows.Controls.WrapPanel; $wp.Margin = '0,6,0,0'
+    $exp.Content = $wp
+    # drawn the first time it is opened, so the tab stays quick
+    $exp.Add_Expanded({ param($s2, $e2)
+        $w = $s2.Content
+        if ($w.Children.Count -gt 0) { return }
+        foreach ($g in @($s2.Tag)) {
+            $b = New-Object System.Windows.Controls.Border
+            $b.Background = (New-Brush '#FF1B1D26'); $b.CornerRadius = '6'; $b.Padding = '8,6'; $b.Margin = '0,0,8,8'; $b.Width = 150
+            $sp = New-Object System.Windows.Controls.StackPanel
+            $pic = $null; if ($g.Logo -ne '') { $pic = Get-NetLogoPicture $g.Logo }
+            if ($null -ne $pic) {
+                $img = New-Object System.Windows.Controls.Image; $img.Source = $pic; $img.Height = 40; $img.Stretch = 'Uniform'
+                [void]$sp.Children.Add($img)
+            }
+            $nt = New-Text $g.Name $ColText 11; $nt.TextTrimming = 'CharacterEllipsis'; $nt.HorizontalAlignment = 'Center'; $nt.Margin = '0,4,0,0'
+            [void]$sp.Children.Add($nt)
+            $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.HorizontalAlignment = 'Center'; $row.Margin = '0,3,0,0'
+            [void]$row.Children.Add((New-Text ('{0}P' -f $g.Players) $ColDim 10))
+            if ($null -ne $g.Online) {
+                $tg = New-Object System.Windows.Controls.Border
+                $tg.Background = (New-Brush '#FFE5B83B'); $tg.CornerRadius = '3'; $tg.Padding = '5,0'; $tg.Margin = '6,0,0,0'
+                $tg.Child = (New-Text $g.Online.Tag '#FF111116' 10 $true)
+                [void]$row.Children.Add($tg)
+                $b.ToolTip = $g.Online.Tip
+            } else { $b.ToolTip = $g.Name }
+            [void]$sp.Children.Add($row)
+            $b.Child = $sp
+            [void]$w.Children.Add($b)
+        }
+    })
+    return $exp
+}
+# Step-by-step, in its own window, numbered big. ("Let's make it so I can click
+# on these menus and see exactly what to click.")
+function Show-NetSteps([string]$Title, [string[]]$Steps, [string]$Note = '', $Help = $null) {
+    $w = New-Object System.Windows.Window
+    Start-PadForDialogs
+    $w.Title = $Title; $w.Width = 600; $w.SizeToContent = 'Height'; $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
+    try { Set-WizardIcon $w } catch { }
+    $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
+    [void]$sp.Children.Add((New-Text $Title $ColText 18 $true))
+    $i = 0
+    foreach ($st in $Steps) {
+        $i++
+        $row = New-Object System.Windows.Controls.DockPanel; $row.Margin = '0,12,0,0'
+        $nb = New-Object System.Windows.Controls.Border; $nb.Width = 30; $nb.Height = 30; $nb.CornerRadius = '15'; $nb.Background = (New-Brush '#FFE5B83B'); $nb.VerticalAlignment = 'Top'; $nb.Margin = '0,0,12,0'
+        $nt = New-Text ([string]$i) '#FF111116' 14 $true; $nt.HorizontalAlignment = 'Center'; $nt.VerticalAlignment = 'Center'; $nb.Child = $nt
+        [System.Windows.Controls.DockPanel]::SetDock($nb, 'Left'); [void]$row.Children.Add($nb)
+        $t = New-Text $st $ColText 14; $t.TextWrapping = 'Wrap'; $t.VerticalAlignment = 'Center'
+        [void]$row.Children.Add($t)
+        [void]$sp.Children.Add($row)
+    }
+    if ($Note -ne '') { $n = New-Text $Note $ColDim 12; $n.TextWrapping = 'Wrap'; $n.Margin = '0,16,0,0'; [void]$sp.Children.Add($n) }
+    # (2026-11-30) trouble-shooting folds away: there when it does not work, quiet when it does
+    if ($null -ne $Help) {
+        $hx = New-Object System.Windows.Controls.Expander; $hx.Margin = '0,14,0,0'; $hx.FontSize = 13; $hx.Foreground = (New-Brush $ColText)
+        $hx.Header = $(if ($Help.Title) { $Help.Title } else { 'Can''t connect?' })
+        $hsp = New-Object System.Windows.Controls.StackPanel; $hsp.Margin = '18,6,0,0'
+        $ht = New-Text $Help.Text $ColDim 13; $ht.TextWrapping = 'Wrap'; [void]$hsp.Children.Add($ht)
+        if ($Help.Link) {
+            $hb = New-Object System.Windows.Controls.Button; $hb.Content = $Help.LinkText; $hb.Tag = $Help.Link; $hb.Padding = '12,4'; $hb.Margin = '0,8,0,0'; $hb.HorizontalAlignment = 'Left'
+            $hb.Add_Click({ param($s2, $e2) Open-NetplayLink ([string]$s2.Tag) })
+            [void]$hsp.Children.Add($hb)
+        }
+        $hx.Content = $hsp
+        [void]$sp.Children.Add($hx)
+    }
+    $ok = New-Object System.Windows.Controls.Button; $ok.Content = 'Got it'; $ok.Padding = '18,6'; $ok.HorizontalAlignment = 'Right'; $ok.Margin = '0,18,0,0'
+    $ok.Add_Click({ $script:stepsWin.Close() })
+    [void]$sp.Children.Add($ok)
+    $w.Content = $sp
+    $script:stepsWin = $w
+    [void]$w.ShowDialog()
+}
+# Parsec: installed here for them, quietly, with Windows' own installer (winget).
+function Install-ParsecForMe {
+    $wg = ''
+    try { $c = Get-Command winget.exe -ErrorAction SilentlyContinue; if ($null -ne $c) { $wg = $c.Source } } catch { }
+    if ($wg -eq '') {
+        [void](Show-Choice $WizardName "This computer cannot install Parsec by itself, so its download page opens instead. Run what it downloads, then come back here." @('OK'))
+        Open-NetplayLink 'https://parsec.app/downloads'; return
+    }
+    Log 'netplay: installing Parsec (winget)'
+    $script:parsecProc = Start-Process -FilePath $wg -ArgumentList @('install', '--id', 'Parsec.Parsec', '-e', '--silent', '--scope', 'user', '--accept-package-agreements', '--accept-source-agreements') -WindowStyle Hidden -PassThru
+    Enter-Working 'installing Parsec (a minute or two)'
+    $script:parsecTimer = New-Object System.Windows.Threading.DispatcherTimer
+    $script:parsecTimer.Interval = [TimeSpan]::FromSeconds(1)
+    $script:parsecTimer.Add_Tick({
+        try { if (-not $script:parsecProc.HasExited) { return } } catch { }
+        $script:parsecTimer.Stop(); Exit-Working
+        $ok = ((Get-ParsecExe) -ne '')
+        Log ('netplay: Parsec install ' + $(if ($ok) { 'done' } else { 'did not finish (exit ' + $script:parsecProc.ExitCode + ')' }))
+        if ($ok) { [void](Show-Choice $WizardName "Parsec is installed.`n`nPress Open Parsec and make your free account (once). Then How to play shows the rest." @('OK')) }
+        else { [void](Show-Choice $WizardName "Parsec did not finish installing.`n`nIts download page opens next; run what it downloads." @('OK')); Open-NetplayLink 'https://parsec.app/downloads' }
+        Render-Netplay
+    })
+    $script:parsecTimer.Start()
+}
+
+# ===========================================================================
+#  CONSOLE FILES (NAND)                                            (2026-11-30)
+# ===========================================================================
+#  Steven: "add a place somewhere in the wizard that mentions what requires
+#  NANDs to function, and allow you to click there to add one." One window:
+#  what a NAND is, what on this setup uses one, whether it is here, and a
+#  button to add it. Opened from the Netplay cards and the Wii Menu section.
+function Get-CemuDataDir {
+    $p = Join-Path $Root 'emulators\cemu\portable'
+    if (Test-Path -LiteralPath $p) { return $p }
+    return (Join-Path $Root 'emulators\cemu')
+}
+function Test-WiiUConsoleFiles { $d = Get-CemuDataDir; return ((Test-Path -LiteralPath (Join-Path $d 'otp.bin')) -and (Test-Path -LiteralPath (Join-Path $d 'seeprom.bin'))) }
+function Test-WiiConsoleFiles { try { . (Join-Path $ScriptsDir 'WiiMenu.ps1'); return [bool](Test-WiiMenuInstalled $Root) } catch { return $false } }
+function Add-WiiUConsoleFiles {
+    if (Test-ProgramRunning @('Cemu')) { [void](Show-Choice $WizardName 'Cemu is open. Close the Wii U game first, then try again.' @('OK')); return }
+    try {
+        $dlg = New-Object Microsoft.Win32.OpenFileDialog
+        $dlg.Title = 'Pick otp.bin and seeprom.bin from your Wii U (hold Ctrl to pick both)'
+        $dlg.Filter = 'Wii U console files (otp.bin, seeprom.bin)|otp.bin;seeprom.bin|All files (*.*)|*.*'
+        $dlg.Multiselect = $true
+        $dlg.InitialDirectory = [Environment]::GetFolderPath('Desktop')
+        if (-not $dlg.ShowDialog()) { return }
+        $files = @($dlg.FileNames)
+    } catch { return }
+    $d = Get-CemuDataDir; $got = @()
+    foreach ($f in $files) {
+        $n = [System.IO.Path]::GetFileName($f).ToLower()
+        if (@('otp.bin', 'seeprom.bin') -notcontains $n) { continue }
+        $len = (Get-Item -LiteralPath $f).Length
+        if (($n -eq 'otp.bin' -and $len -ne 1024) -or ($n -eq 'seeprom.bin' -and $len -ne 512)) { [void](Show-Choice $WizardName ("{0} is not the right size for a Wii U file ({1} bytes), so it was left out." -f $n, $len) @('OK')); continue }
+        try { Copy-Item -LiteralPath $f -Destination (Join-Path $d $n) -Force; $got += $n } catch { Log ('nand: wii u copy - ' + $_.Exception.Message) }
+    }
+    Log ('nand: wii u files added: ' + ($got -join ', '))
+    if (Test-WiiUConsoleFiles) { [void](Show-Choice $WizardName "Both Wii U files are in.`n`nLast step, once: in Cemu, Options > General settings > Account, pick your account and set Network Service to Pretendo." @('OK')) }
+    elseif ($got.Count -gt 0) { [void](Show-Choice $WizardName ("Added {0}. The other one is still needed." -f ($got -join ' and ')) @('OK')) }
+}
+function Show-NandWindow {
+    $w = New-Object System.Windows.Window
+    Start-PadForDialogs
+    $w.Title = 'Console files (NAND)'; $w.Width = 660; $w.SizeToContent = 'Height'; $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
+    try { Set-WizardIcon $w } catch { }
+    $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
+    $hd = New-Object System.Windows.Controls.StackPanel; $hd.Orientation = 'Horizontal'
+    $g0 = New-Glyph 'E8F1' 20 '#FFE5B83B'; $g0.Margin = '0,0,10,0'; [void]$hd.Children.Add($g0)
+    [void]$hd.Children.Add((New-Text 'Console files (NAND)' $ColText 18 $true))
+    [void]$sp.Children.Add($hd)
+    $it = New-Text 'A NAND is a copy of a console''s own built-in memory: its system software, its settings, and the ID that makes it that one console. A few things here only work with the files from a console you own, because Nintendo''s software cannot come with the wizard and online services only let real consoles in. Each person needs their own: two people online with the same one at the same time can get them both blocked.' $ColDim 13
+    $it.TextWrapping = 'Wrap'; $it.Margin = '0,8,0,6'
+    [void]$sp.Children.Add($it)
+    $rows = @(
+        @{ Title = 'Wii (Dolphin)'; Uses = 'Wii Menu when a Wii game starts, and Wiimmfi online with strangers.'; Have = (Test-WiiConsoleFiles); How = 'From a Wii with the Homebrew Channel: BootMii makes nand.bin and keys.bin. A Wii U''s Wii mode works too.'
+           Buttons = @(@('I have nand.bin...', { $script:nandWin.Close(); Invoke-WiiMenuNandBin }), @('A Dolphin Wii folder...', { $script:nandWin.Close(); Invoke-WiiMenuImport })) },
+        @{ Title = 'Wii U (Cemu)'; Uses = 'Online on Pretendo: Mario Kart 8, Splatoon and more.'; Have = (Test-WiiUConsoleFiles); How = 'From a Wii U with Aroma: the dumping tool saves otp.bin and seeprom.bin.'
+           Buttons = @(,@('Add otp.bin and seeprom.bin...', { $script:nandWin.Close(); Add-WiiUConsoleFiles })) }   # the leading comma keeps a one-button list a list
+    )
+    foreach ($r in $rows) {
+        $card = New-Object System.Windows.Controls.Border
+        $card.Background = (New-Brush $ColPanel); $card.CornerRadius = '6'; $card.Padding = '14,10'; $card.Margin = '0,10,0,0'
+        $cs = New-Object System.Windows.Controls.StackPanel
+        $top = New-Object System.Windows.Controls.StackPanel; $top.Orientation = 'Horizontal'
+        [void]$top.Children.Add((New-Text $r.Title $ColText 15 $true))
+        $bd = New-Object System.Windows.Controls.Border; $bd.CornerRadius = '3'; $bd.Padding = '6,1'; $bd.Margin = '10,2,0,0'
+        $bd.Background = (New-Brush $(if ($r.Have) { $ColOnline } else { '#FF555560' }))
+        $bd.Child = (New-Text $(if ($r.Have) { 'ADDED' } else { 'NOT ADDED' }) '#FF111116' 11 $true)
+        [void]$top.Children.Add($bd)
+        [void]$cs.Children.Add($top)
+        $u = New-Text ('Used for: ' + $r.Uses) $ColText 13; $u.TextWrapping = 'Wrap'; $u.Margin = '0,4,0,0'; [void]$cs.Children.Add($u)
+        $h = New-Text ('Where it comes from: ' + $r.How) $ColDim 12; $h.TextWrapping = 'Wrap'; $h.Margin = '0,2,0,0'; [void]$cs.Children.Add($h)
+        $br = New-Object System.Windows.Controls.StackPanel; $br.Orientation = 'Horizontal'; $br.Margin = '0,8,0,0'
+        foreach ($b0 in $r.Buttons) { $b = New-Object System.Windows.Controls.Button; $b.Content = $b0[0]; $b.Padding = '12,4'; $b.Margin = '0,0,8,0'; $b.Add_Click($b0[1]); [void]$br.Children.Add($b) }
+        [void]$cs.Children.Add($br)
+        $card.Child = $cs
+        [void]$sp.Children.Add($card)
+    }
+    $ok = New-Object System.Windows.Controls.Button; $ok.Content = 'Close'; $ok.Padding = '18,6'; $ok.HorizontalAlignment = 'Right'; $ok.Margin = '0,16,0,0'
+    $ok.Add_Click({ $script:nandWin.Close() })
+    [void]$sp.Children.Add($ok)
+    $w.Content = $sp
+    $script:nandWin = $w
+    [void]$w.ShowDialog()
+    try { if ($null -ne $script:netplayPanel) { Render-Netplay } } catch { }
+}
+
 function Get-NetplayJoinHint([string]$System) {
     switch -regex ($System) {
-        '^(nes|snes|n64|gb|gbc|gba|megadrive|genesis|mastersystem|pcengine)$' { return 'How to join: open RetroBat, press the NETPLAY GAMES button on the console list, and pick their room once they host it.' }
+        '^(nes|snes|n64|gb|gbc|gba|megadrive|genesis|mastersystem|pcengine|fbneo|mame|psx)$' { return 'How to join: open RetroBat, press the NETPLAY GAMES button on the console list, and pick their room once they host it.' }
         '^(gamecube|wii)$' { return 'How to join: press "Open Dolphin for netplay" below, then Tools > Start NetPlay > Connect, and type the code from their note.' }
+        '^(ps3)$'          { return 'How to join: in RPCS3 they are an RPCN friend (Configuration > RPCN > Friends); join from the game''s own online menu.' }
         '^(3ds)$'          { return 'How to join: open Azahar below, Multiplayer > Direct Connect, with their address.' }
         '^(steam)$'        { return 'How to join: they send a Remote Play Together invite from Steam. Accept it in Steam.' }
         '^$'               { return 'How to join: ask them which game, then use the card for that console below.' }
@@ -7116,42 +7701,113 @@ function Render-Netplay {
     }
 
     # --- one card per console --------------------------------------------------
+    #  v2 (2026-11-30, Steven): games fold away with logos; no special set-ups
+    #  here (a tag on the game says when it has its own online instead); "How to
+    #  play" shows exactly what to press; launch buttons right on the card.
     [void]$panel.Children.Add((New-SectionHeader 'By console'))
-    [void]$panel.Children.Add((New-NetCard 'NES, SNES and N64' 'BEST - lowest lag' $ColOnline @(
-        'Built into RetroBat. Each computer runs the game and only the buttons travel, and it hides lag by quietly predicting them.',
-        'Host: on the game, open its options and choose START A NETPLAY GAME, then HOST A NETPLAY GAME.',
-        'Join: on the console list, open NETPLAY GAMES (its button is shown along the bottom of the screen) and pick the room.',
-        'The host is player 1. N64 party games take up to 4.') @()))
+    $script:netGamesCache = @{}   # read fresh each time the tab is drawn
+    $playB = New-NetButton 'PLAY (opens RetroBat)' { Invoke-PlayButton }
+    $raHow = New-NetButton 'How to play' { Show-NetSteps 'Arcade, NES, SNES, Genesis, N64 and PS1' @(
+        'Both of you press PLAY, so RetroBat is open on both computers.',
+        'Host: pick the game, press the button shown for GAME OPTIONS (bottom of the screen), then START A NETPLAY GAME and HOST A NETPLAY GAME. The game opens and waits.',
+        'Friend: on the list of consoles, press the NETPLAY GAMES button shown along the bottom. Your friend''s room is in the list; pick it.',
+        'Play. The host is player 1.') 'Each computer runs the game and only the buttons travel, so it feels almost like the same room.' @{ Text = 'The host ticks "Friends cannot join? Use a relay server" near the top of this page, then hosts again. That always connects, with a little more lag. Still nothing: both press PLAY again so you are on the same RetroBat version.' } }
+    [void]$panel.Children.Add((New-NetCard 'Arcade, NES, SNES, Genesis, N64 and PS1' 'BEST - lowest lag' $ColOnline @(
+        'Built into RetroBat. Each computer runs the game and only the buttons travel. Nothing to set up: both of you press PLAY.') @($playB, $raHow) (New-NetGameList @('fbneo', 'mame', 'nes', 'snes', 'megadrive', 'n64', 'psx'))))
 
     $dol = New-NetButton 'Open Dolphin for netplay' { Open-DolphinNetplay }
+    $dolHow = New-NetButton 'How to play' { Show-NetSteps 'GameCube and Wii' @(
+        'Both of you press "Open Dolphin for netplay" on this card (it fills in your name).',
+        'Host: in Dolphin, Tools > Start NetPlay > Host tab. Pick the game and press Host. A code shows at the top: send it to your friend.',
+        'Friend: Tools > Start NetPlay > Connect tab. Paste the code and press Connect.',
+        'Host presses Start. Use controllers; real Wii Remotes cannot travel over netplay.') 'If a controller does nothing, start any GameCube game from RetroBat once and quit, then try again.' }
     [void]$panel.Children.Add((New-NetCard 'GameCube and Wii' 'GREAT' $ColOnline @(
-        'Dolphin''s own netplay, in Dolphin''s own window (RetroBat cannot start it). The button fills in your name.',
-        'Host: Tools > Start NetPlay > Host, pick the game, press Host, and read the code at the top out to your friends.',
-        'Join: Tools > Start NetPlay > Connect, type the code, press Connect.',
-        'Use controllers: real Wii Remotes do not work over netplay. If a pad does nothing, start any GameCube game from RetroBat once and quit, then try again.') @($dol)))
+        'Dolphin''s own netplay, in Dolphin''s window (RetroBat cannot start it). One button opens it ready to go.') @($dol, $dolHow) (New-NetGameList @('gamecube', 'wii'))))
 
+    # Wii and DS online with strangers (Wiimmfi). Wii honestly needs a console's NAND.
+    $wfHow = New-NetButton 'How to play' { Show-NetSteps 'Wii and DS online (Wiimmfi)' @(
+        'DS: start the game in RetroBat, open its Nintendo WFC Settings, make a connection, set Auto-obtain DNS to No and the Primary DNS to 167.235.229.36. Then go online from the game''s menu.',
+        'Wii: Wiimmfi only lets in real consoles, so each player needs the NAND from their own Wii or Wii U (vWii). Put it in Dolphin once: Tools > Manage NAND > Import BootMii NAND Backup.',
+        'Wii, after that: the game is patched for Wiimmfi as it starts (being set up), then go online from the game''s own menu.') 'Games tagged Wiimmfi in the lists below have players online. Wiimmfi is fan-run and free.' }
+    $wiiHave = Test-WiiConsoleFiles
+    $wfN = New-NetButton $(if ($wiiHave) { 'Wii NAND added' } else { 'Wii NAND file still needed' }) { Show-NandWindow }
+    [void]$panel.Children.Add((New-NetCard 'Wii and DS online, with strangers' $(if ($wiiHave) { 'WIIMMFI' } else { 'WII NAND STILL NEEDED' }) $ColAway @(
+        'Real online races and battles: Mario Kart Wii and DS, Smash Bros. Brawl, Pokemon trades. DS works with one setting in the game; Wii needs the NAND from your own console. To play Wii games with friends you know, the GameCube and Wii card above needs nothing.') @($wfHow, $wfN) (New-NetGameList @('nds') 'DS games for two or more')))
+
+    # 3DS: kept, but the handhelds are really for a real 3DS.
     $az = New-NetButton 'Open Azahar' { Open-NetplayProgram (Get-AzaharExe $Root) 'Azahar' }
+    $azHow = New-NetButton 'How to play' { Show-NetSteps '3DS' @(
+        'Both of you press Open Azahar on this card.',
+        'Host: Multiplayer > Host Room, give it a name, press Host Room.',
+        'Friend: Multiplayer > Direct Connect, type the host''s address, press Connect.',
+        'Start the game and use its local wireless (download play, trades, races).') '' @{ Text = 'The host''s router has to let friends in: port 24872 (UDP) opened ("port forwarding") to the host''s computer. Each router does it a little differently; this page finds yours.'; Link = 'https://portforward.com/router.htm'; LinkText = 'Router help (opens a web page)' } }
     [void]$panel.Children.Add((New-NetCard '3DS' 'EXPERIMENTAL' $ColAway @(
-        'Azahar links 3DS games the way local wireless did: trading Pokemon, Mario Kart 7 races.',
-        'Host: Multiplayer > Host Room. Join: Multiplayer > Direct Connect, with the host''s address.',
-        'The host''s router may need port 24872 opened. If it will not connect, use Parsec below.') @($az)))
+        'Azahar links 3DS games the way local wireless did. Best on a real 3DS; here when you want it.') @($az, $azHow) (New-NetGameList @('3ds'))))
 
-    [void]$panel.Children.Add((New-NetCard 'Steam games' 'GREAT for Jackbox' $ColOnline @(
-        'Steam Remote Play Together: start the game in Steam, press Shift+Tab, right-click a friend, Remote Play Together.',
-        'Friends do not need to own the game. Works for games with local multiplayer. Steam setup is in Settings > This computer.') @()))
+    # PS3: RPCS3's own online service, RPCN
+    $rx = ''
+    try { $rx = Get-Rpcs3Exe $Root } catch { }
+    $psB = @()
+    $psL = @('RPCS3 has its own free online service, RPCN: over 100 PS3 games play online again.')
+    $fwS = Get-Ps3FirmwareStatus
+    $psL += $(switch ($fwS.State) { 'ready' { 'PS3 firmware: in place (bios\PS3UPDAT.PUP). The first PS3 game installs it.' } 'downloading' { 'PS3 firmware: downloading from Sony in the background...' } 'failed' { 'PS3 firmware: could not download (' + $fwS.Why + '). Try again below.' } default { 'PS3 firmware: comes from Sony the first time this setup has PS3 games.' } })
+    if ($rx -eq '') {
+        $psL += 'RPCS3 is not on this drive yet; it comes with the PS3 set-up.'
+    } else {
+        $on = $false
+        try { $on = Get-Rpcs3Online $Root } catch { }
+        if (-not $on) {
+            $psB += (New-NetButton 'Switch RPCS3 to RPCN' {
+                if (Test-ProgramRunning @('rpcs3')) { [void](Show-Choice $WizardName 'RPCS3 is open. Close the PS3 game first, then press this again.' @('OK')); return }
+                $msg = ''
+                try { $msg = Set-Rpcs3Online $Root $Ws } catch { $msg = 'Could not change RPCS3: ' + $_.Exception.Message }
+                Log ('netplay: ' + $msg)
+                [void](Show-Choice $WizardName $msg @('OK'))
+                Render-Netplay
+            })
+        }
+        $psB += (New-NetButton 'Open RPCS3' { Open-NetplayProgram (Get-Rpcs3Exe $Root) 'RPCS3' })
+        $psB += (New-NetButton 'How to play' { Show-NetSteps 'PS3 online (RPCN)' @(
+            'Once: press Open RPCS3, then Configuration > RPCN > Create Account. Confirm the email it sends.',
+            'Add friends there too (Configuration > RPCN > Friends) by their RPCN name.',
+            'Play: start the game from RetroBat as usual and use the game''s own online menu.') 'The RPCN page lists which games play online.' })
+    }
+    if ($fwS.State -eq 'failed' -or $fwS.State -eq 'none') { $psB += (New-NetButton 'Get the PS3 firmware' { Start-Ps3FirmwareFetch -Force; Start-Sleep -Milliseconds 600; Render-Netplay }) }
+    $psB += (New-NetButton 'Games that work online' { Open-NetplayLink 'https://rpcs3.net/rpcn' })
+    [void]$panel.Children.Add((New-NetCard 'PS3 online' $(if ($rx -eq '') { 'NOT SET UP YET' } else { 'GOOD - real online' }) $(if ($rx -eq '') { '#FF555560' } else { $ColOnline }) $psL $psB (New-NetGameList @('ps3'))))
 
+    # Steam: only where Steam is connected here (they will know Steam already)
+    $steamOn = $false
+    if ($script:steamOk) { try { $steamOn = [bool](Get-SteamProfileState -Root $Root).Connected } catch { } }
+    if ($steamOn) {
+        [void]$panel.Children.Add((New-NetCard 'Steam games' 'REMOTE PLAY TOGETHER' $ColOnline @(
+            'In a Steam game: Shift+Tab, right-click a friend, Remote Play Together. Friends do not need to own the game.') @()))
+    }
+
+    # Parsec: found, or installed for them
     $pex = ''
     try { $pex = Get-ParsecExe } catch { }
-    $pb = $(if ($pex -ne '') { New-NetButton 'Open Parsec' { Open-NetplayProgram (Get-ParsecExe) 'Parsec' } }
-            else { New-NetButton 'Get Parsec (free)' { Open-NetplayLink 'https://parsec.app/downloads' } })
-    [void]$panel.Children.Add((New-NetCard 'Game Boy, GBA, DS, Wii U and anything else' 'PARSEC - share a screen' $ColPlaying @(
-        'One person runs the game, friends see their screen and use their own controllers. Works with any game, with a bit more lag than real netplay.',
-        'Everyone installs Parsec and makes a free account. The host shares a link from Parsec; friends click it.') @($pb)))
+    $pbs = @()
+    if ($pex -ne '') {
+        $pbs += (New-NetButton 'Open Parsec' { Open-NetplayProgram (Get-ParsecExe) 'Parsec' })
+        $pbs += (New-NetButton 'How to play' { Show-NetSteps 'Parsec' @(
+            'Once: open Parsec and make a free account (or sign in).',
+            'Host: start the game from RetroBat. In Parsec, press Share (the arrow at the top), then Copy Link, and send the link to your friend.',
+            'Friend: click the link. Parsec opens on their computer showing your screen; their controller works as player 2.',
+            'Host: accept them when Parsec asks. Play.') 'Works with any game; a little more lag than real netplay.' })
+        $pl0 = 'Parsec is installed here.'
+    } else {
+        $pbs += (New-NetButton 'Install Parsec for me' { Install-ParsecForMe })
+        $pl0 = 'Parsec is not on this computer yet. One button installs it (free, about a minute).'
+    }
+    [void]$panel.Children.Add((New-NetCard 'PS2, Xbox, Xbox 360, Wii U, Dreamcast and anything else' 'PARSEC - share a screen' $ColPlaying @(
+        'One person runs the game, friends see their screen and use their own controllers.', $pl0) $pbs (New-NetGameList @('ps2', 'xbox', 'xbox360', 'wiiu', 'dreamcast'))))
 
+    $wuHave = Test-WiiUConsoleFiles
+    $wuN = New-NetButton $(if ($wuHave) { 'Wii U NAND files added' } else { 'Wii U NAND files still needed' }) { Show-NandWindow }
     $pr = New-NetButton 'About Pretendo' { Open-NetplayLink 'https://pretendo.network' }
-    [void]$panel.Children.Add((New-NetCard 'Wii U online' 'EXPERIMENTAL' $ColAway @(
-        'Mario Kart 8, Splatoon and a few others can go online again through Pretendo, a fan-made stand-in for Nintendo''s old servers.',
-        'It needs files from a real Wii U and a Pretendo account, so it is not set up here yet. Parsec works today.') @($pr)))
+    [void]$panel.Children.Add((New-NetCard 'Wii U online' $(if ($wuHave) { 'PRETENDO' } else { 'WII U NAND FILES STILL NEEDED' }) $(if ($wuHave) { $ColOnline } else { $ColAway }) @(
+        'Mario Kart 8, Splatoon and more online again through Pretendo, in Cemu. Needs two files from your own Wii U and a free Pretendo account. Without them, use Parsec above.') @($wuN, $pr) (New-NetGameList @('wiiu') 'Wii U games for two or more')))
 }
 
 # ===========================================================================
@@ -7238,6 +7894,103 @@ function New-SocialButton([string]$Text, [scriptblock]$OnClick, $Tag = '') {
     $b.VerticalAlignment = 'Center'; $b.Tag = $Tag
     $b.Add_Click($OnClick)
     return $b
+}
+
+# ---------------------------------------------------------------------------
+#  Messages from an admin (2026-11-30, v2). Steven: "give them the opportunity
+#  to thumbs up or respond to me ... messages to be something that the PLAY
+#  button will stall at ... a notification icon so they will think to go look."
+# ---------------------------------------------------------------------------
+function Get-UnreadAdminMessages {
+    try {
+        if (-not $script:socialOk) { return @() }
+        $prof = Read-SocialProfile $Ws
+        if ($null -eq $prof -or $prof.Guest) { return @() }
+        return @(Get-SocialMessagesFor $prof (Get-SocialCachedExtras $Ws) | Where-Object { -not (Test-SocialMessageSeen $Ws $_.Id 'read') })
+    } catch { return @() }
+}
+# Returns 'play' or 'cancel' at PLAY, '' otherwise.
+function Show-MessagesWindow([bool]$AtPlay = $false) {
+    $msgs = @(Get-UnreadAdminMessages)
+    if ($msgs.Count -eq 0) { return $(if ($AtPlay) { 'play' } else { '' }) }
+    $prof = Read-SocialProfile $Ws
+    $players = @(); try { $players = @(Get-SocialPlayersNow) } catch { }
+    $w = New-Object System.Windows.Window
+    Start-PadForDialogs
+    $w.Title = 'Messages'; $w.Width = 620; $w.SizeToContent = 'Height'; $w.MaxHeight = 760
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
+    try { Set-WizardIcon $w } catch { }
+    $script:msgAnswer = 'cancel'
+    $outer = New-Object System.Windows.Controls.StackPanel; $outer.Margin = '22'
+    $hdr = New-Object System.Windows.Controls.StackPanel; $hdr.Orientation = 'Horizontal'; $hdr.Margin = '0,0,0,12'
+    $bg = New-Glyph 'E7ED' 20 '#FFE5B83B'; $bg.Margin = '0,0,10,0'; [void]$hdr.Children.Add($bg)
+    [void]$hdr.Children.Add((New-Text $(if ($msgs.Count -eq 1) { 'A message for you' } else { "$($msgs.Count) messages for you" }) $ColText 18 $true))
+    [void]$outer.Children.Add($hdr)
+    $list = New-Object System.Windows.Controls.StackPanel
+    foreach ($m in $msgs) {
+        $fromP = @($players | Where-Object { $null -ne $_ -and $_.Id -eq $m.From }) | Select-Object -First 1
+        $card = New-Object System.Windows.Controls.Border
+        $card.Background = (New-Brush '#FF2E2A1E'); $card.BorderBrush = (New-Brush '#FFE5B83B'); $card.BorderThickness = '1'; $card.CornerRadius = '6'; $card.Padding = '14,10'; $card.Margin = '0,0,0,10'
+        $sp = New-Object System.Windows.Controls.StackPanel
+        $top = New-Object System.Windows.Controls.StackPanel; $top.Orientation = 'Horizontal'
+        if ($null -ne $fromP) { try { [void]$top.Children.Add((New-SocialAvatar $fromP 26)) } catch { } }
+        $when = $(if ($null -ne $m.When) { '   ' + $m.When.ToLocalTime().ToString('MMM d, h:mm tt') } else { '' })
+        [void]$top.Children.Add((New-Text ('From ' + $(if ($null -ne $fromP) { $fromP.Username } else { 'an admin' }) + $when) '#FFE5B83B' 13 $true))
+        [void]$sp.Children.Add($top)
+        $tx = New-Text ([string]$m.Text) $ColText 15; $tx.TextWrapping = 'Wrap'; $tx.Margin = '0,6,0,8'
+        [void]$sp.Children.Add($tx)
+        $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'
+        $note = New-Text '' $ColDim 12; $note.VerticalAlignment = 'Center'; $note.Margin = '10,0,0,0'
+        $mk = { param($label, $kind) $b = New-SocialButton $label { param($s2, $e2)
+                $t = $s2.Tag; $txt = ''
+                if ($t.Kind -eq 'text') { $txt = (Show-TextInput 'Answer' 'Your answer (a few words):' '').Trim(); if ($txt -eq '') { return } }
+                if ($t.Kind -ne 'read') {
+                    Enter-Working 'sending your answer'
+                    $ok = $false; try { $ok = Send-SocialMessageReply $Ws (Read-SocialProfile $Ws) ([string]$t.Msg.Id) $t.Kind $txt } catch { } finally { Exit-Working }
+                    if (-not $ok) { $t.Note.Text = 'Could not send it. Try again in a minute.'; return }
+                }
+                Add-SocialMessageSeen $Ws ([string]$t.Msg.Id) 'read'
+                $t.Note.Text = $(if ($t.Kind -eq 'up') { 'Sent ' + [char]::ConvertFromUtf32(0x1F44D) } elseif ($t.Kind -eq 'text') { 'Answer sent.' } else { 'Done.' })
+                foreach ($c in $t.Row.Children) { if ($c -is [System.Windows.Controls.Button]) { $c.IsEnabled = $false } }
+                Update-MessageBell
+            } ([pscustomobject]@{ Kind = $kind; Msg = $m; Note = $note; Row = $row })
+            $b.Margin = '0,0,8,0'; return $b }
+        [void]$row.Children.Add((& $mk ([char]::ConvertFromUtf32(0x1F44D)) 'up'))
+        [void]$row.Children.Add((& $mk 'Answer...' 'text'))
+        [void]$row.Children.Add($note)
+        [void]$sp.Children.Add($row)
+        $card.Child = $sp
+        [void]$list.Children.Add($card)
+    }
+    $sv = New-Object System.Windows.Controls.ScrollViewer; $sv.VerticalScrollBarVisibility = 'Auto'; $sv.MaxHeight = 560; $sv.Content = $list
+    [void]$outer.Children.Add($sv)
+    $btns = New-Object System.Windows.Controls.StackPanel; $btns.Orientation = 'Horizontal'; $btns.HorizontalAlignment = 'Right'; $btns.Margin = '0,6,0,0'
+    if ($AtPlay) {
+        $pb = New-SocialButton 'PLAY' { $script:msgAnswer = 'play'; $script:msgWin.Close() }; $pb.FontWeight = 'Bold'; $pb.Padding = '20,6'
+        $lb = New-SocialButton 'Read later, PLAY' { $script:msgAnswer = 'play'; $script:msgWin.Close() }
+        $cb = New-SocialButton 'Cancel' { $script:msgAnswer = 'cancel'; $script:msgWin.Close() }
+        foreach ($x in @($lb, $cb, $pb)) { [void]$btns.Children.Add($x) }
+    } else {
+        $cb = New-SocialButton 'Close' { $script:msgWin.Close() }; $cb.Padding = '18,6'
+        [void]$btns.Children.Add($cb)
+    }
+    [void]$outer.Children.Add($btns)
+    $w.Content = $outer
+    $script:msgWin = $w
+    [void]$w.ShowDialog()
+    Update-MessageBell
+    try { if ($null -ne $script:socialPanel) { Render-Social } } catch { }
+    return $(if ($AtPlay) { $script:msgAnswer } else { '' })
+}
+# The bell in the title bar: shows only when something is waiting, with how many.
+function Update-MessageBell {
+    try {
+        if ($null -eq $script:tbBell) { return }
+        $n = @(Get-UnreadAdminMessages).Count
+        $script:tbBellCount.Text = $(if ($n -gt 9) { '9+' } else { [string]$n })
+        $script:tbBell.Visibility = $(if ($n -gt 0) { 'Visible' } else { 'Collapsed' })
+        $script:tbBell.ToolTip = $(if ($n -eq 1) { 'A message for you' } else { "$n messages for you" })
+    } catch { }
 }
 
 # A person's picture: a pixel icon from wizard\profile-<name>.png, or their
@@ -7330,6 +8083,9 @@ function Invoke-SocialFetchTick {
             try { $n = Update-SocialFromOnline $Ws $script:socialFetched $ex } catch { Log "profile: online sync - $_" }
             if ($n -ne '') { $script:socialNote = $n; Log ("profile: " + $n) }
             Sync-AdminTab $ex
+            # (2026-11-30) a fresh list: the bell, and the Admin page (Restore shows up straight away)
+            Update-MessageBell
+            try { if ($null -ne $script:adminPanel -and $script:adminPanel.IsVisible) { Render-Admin } } catch { }
         }
         else { $script:socialNote = $(if ($out) { $out } else { 'Could not reach GitHub.' }) + ' Showing the last list.' }
         Render-Social
@@ -7406,6 +8162,19 @@ function Start-SocialHelper {
         Set-SocialAlive
         $helper = Join-Path $ScriptsDir 'Social-Helper.ps1'
         if (-not (Test-Path -LiteralPath $helper)) { return }
+        # (2026-11-30) A helper started before the social code was updated keeps the
+        # old code (and wrote the players list without messages or deleted profiles).
+        # Older than the code: it is stopped here, and the new one below takes over.
+        try {
+            $newest = @($helper, (Join-Path $ScriptsDir 'SocialEngine.ps1') | ForEach-Object { (Get-Item -LiteralPath $_).LastWriteTime } | Sort-Object -Descending)[0]
+            foreach ($hp in @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { [string]$_.CommandLine -like '*Social-Helper.ps1*' })) {
+                if ($null -ne $hp.CreationDate -and $hp.CreationDate -lt $newest) {
+                    Stop-Process -Id $hp.ProcessId -Force -ErrorAction SilentlyContinue
+                    Log ('profile: stopped an out-of-date helper (started {0})' -f $hp.CreationDate)
+                    Start-Sleep -Milliseconds 500
+                }
+            }
+        } catch { Log ('profile: helper age check - ' + $_.Exception.Message) }
         $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
         $argLine = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $helper
         # Its working folder is NOT on the drive: it may run for hours, and a
@@ -7445,9 +8214,63 @@ function Render-Social {
         return
     }
 
+    # (2026-11-30, Steven) deleted by an admin: say so plainly, with a way to ask why
+    $blocked = $false
+    try { $blocked = (@((Get-SocialCachedExtras $Ws).Removed) -contains [string]$prof.Id) } catch { }
+    if ($blocked) {
+        $bb = New-Object System.Windows.Controls.Border
+        $bb.Background = (New-Brush '#FF3A1E22'); $bb.BorderBrush = (New-Brush '#FFE0524D'); $bb.BorderThickness = '1'; $bb.CornerRadius = '8'; $bb.Padding = '20,16'; $bb.Margin = '0,10,0,0'
+        $bsp = New-Object System.Windows.Controls.StackPanel
+        $bh = New-Object System.Windows.Controls.StackPanel; $bh.Orientation = 'Horizontal'
+        $bg1 = New-Glyph 'E72E' 18 '#FFE0524D'; $bg1.Margin = '0,0,10,0'; [void]$bh.Children.Add($bg1)
+        [void]$bh.Children.Add((New-Text ('Signed in as ' + $prof.Username) $ColText 15 $true))
+        [void]$bsp.Children.Add($bh)
+        $bt = New-Text 'Admin has disabled your social features and blocked your account. Bummer dude.' $ColText 15; $bt.TextWrapping = 'Wrap'; $bt.Margin = '0,10,0,4'
+        [void]$bsp.Children.Add($bt)
+        [void]$bsp.Children.Add((New-Text 'Your games and saves are untouched. If you think it is a mistake, send the admin a message.' $ColDim 13))
+        $brow = New-Object System.Windows.Controls.StackPanel; $brow.Orientation = 'Horizontal'; $brow.Margin = '0,12,0,0'
+        $sm = New-SocialButton 'Send a message' {
+            $txt = (Show-TextInput 'Message the admin' 'What would you like to tell the admin?' '').Trim()
+            if ($txt -eq '') { return }
+            Enter-Working 'sending your message'
+            $ok = $false; try { $ok = Send-SocialMessageReply $Ws (Read-SocialProfile $Ws) 'blockedacc' 'text' $txt } catch { } finally { Exit-Working }
+            [void](Show-Choice $WizardName $(if ($ok) { 'Sent. The admin will see it.' } else { 'It could not be sent. Try again in a minute.' }) @('OK'))
+        }
+        $sm.Margin = '0,0,8,0'; [void]$brow.Children.Add($sm)
+        $so = New-SocialButton 'Sign out' { Invoke-SocialLogout }
+        [void]$brow.Children.Add($so)
+        [void]$bsp.Children.Add($brow)
+        $bb.Child = $bsp
+        [void]$panel.Children.Add($bb)
+        return
+    }
+
     $token = Get-SocialToken $Ws
     $now = Get-SocialNowUtc
     $players = @(Get-SocialPlayersNow)
+
+    # (2026-11-30) messages from an admin wait here until answered with a thumbs up
+    try {
+        $exM = Get-SocialCachedExtras $Ws
+        foreach ($m in @(Get-SocialMessagesFor $prof $exM)) {
+            if (Test-SocialMessageSeen $Ws $m.Id 'read') { continue }
+            $fromP = @($players | Where-Object { $null -ne $_ -and $_.Id -eq $m.From }) | Select-Object -First 1
+            $mb = New-Object System.Windows.Controls.Border
+            $mb.Background = (New-Brush '#FF2E2A1E'); $mb.BorderBrush = (New-Brush '#FFE5B83B'); $mb.BorderThickness = '1'
+            $mb.CornerRadius = '6'; $mb.Padding = '14,10'; $mb.Margin = '0,4,0,8'
+            $dp = New-Object System.Windows.Controls.DockPanel
+            $okB = New-SocialButton 'Take a look' { [void](Show-MessagesWindow $false) }
+            [System.Windows.Controls.DockPanel]::SetDock($okB, 'Right')
+            [void]$dp.Children.Add($okB)
+            $msp = New-Object System.Windows.Controls.StackPanel
+            [void]$msp.Children.Add((New-Text ('Message from ' + $(if ($null -ne $fromP) { $fromP.Username } else { 'an admin' })) '#FFE5B83B' 13 $true))
+            $mtx = New-Text ([string]$m.Text) $ColText 14; $mtx.TextWrapping = 'Wrap'
+            [void]$msp.Children.Add($mtx)
+            [void]$dp.Children.Add($msp)
+            $mb.Child = $dp
+            [void]$panel.Children.Add($mb)
+        }
+    } catch { Log ("profile: messages - " + $_.Exception.Message) }
 
     # ===== THE PROFILE CARD (rebuilt 2026-10-12) ============================
     #  Steven: "revamp the whole tab to look really professional, similar to
@@ -8224,7 +9047,7 @@ function Show-SocialFriendCard([string]$Id) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $pl.Username; $w.Width = 520; $w.Height = 600
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $ok = New-Object System.Windows.Controls.Button
     $ok.Content = 'Close'; $ok.Padding = '18,6'; $ok.FontSize = 14; $ok.HorizontalAlignment = 'Right'; $ok.Margin = '0,12,0,0'
@@ -8758,7 +9581,7 @@ function Show-PasswordDialog([string]$Title, [string]$Message, [bool]$Confirm) {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 440; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     $m = New-Text $Message $ColText 14; $m.Margin = '0,0,0,12'
     [void]$sp.Children.Add($m)
@@ -8945,7 +9768,7 @@ function Show-PictureCrop([string]$File, [int]$SrcW, [int]$SrcH) {
     $bi.BeginInit(); $bi.UriSource = New-Object System.Uri($File); $bi.CacheOption = 'OnLoad'; $bi.EndInit()
     $w = New-Object System.Windows.Window
     $w.Title = $WizardName; $w.SizeToContent = 'WidthAndHeight'; $w.ResizeMode = 'NoResize'
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     [void]$sp.Children.Add((New-Text 'Fit your picture' $ColText 17 $true))
     $h = New-Text 'Drag it to move it. Zoom with the slider or the mouse wheel. The square is what friends see.' $ColDim 13
@@ -9064,7 +9887,7 @@ function Show-SocialEditor([string]$Title, [string]$Name, [string]$Avatar, [bool
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 560; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     $n1 = New-Text 'Your name' $ColText 15 $true
     $n2 = New-Text 'What friends search for. 3 to 20 letters, numbers, spaces, dots and dashes.' $ColDim 12
@@ -9320,6 +10143,9 @@ function Invoke-SoftCrash($Ex) {
         $msg = [string]$inner.Message
         $stack = ''
         try { if ($inner.ErrorRecord) { $stack = [string]$inner.ErrorRecord.ScriptStackTrace + "`n" + [string]$inner.ErrorRecord.InvocationInfo.PositionMessage } } catch { }
+        # (2026-12-02) the outer error often carries the script line when the inner one does not
+        try { if (-not $stack.Trim() -and $Ex.ErrorRecord) { $stack = [string]$Ex.ErrorRecord.ScriptStackTrace + "`n" + [string]$Ex.ErrorRecord.InvocationInfo.PositionMessage } } catch { }
+        try { if (-not $stack.Trim()) { $stack = [string]$inner.StackTrace } } catch { }
         Log ("CAUGHT (window kept open): {0}" -f $msg)
         if ($stack) { Log $stack }
         $buttons = @('Keep going', 'Close the wizard')
@@ -9379,7 +10205,7 @@ function Show-BugDialog([string]$Kind = 'bug') {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = 'Report a bug or suggest something'; $w.Width = 560; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     $kb = New-Object System.Windows.Controls.ComboBox
     $kb.FontSize = 13; $kb.Width = 260; $kb.HorizontalAlignment = 'Left'; $kb.Margin = '0,0,0,14'
@@ -9441,7 +10267,7 @@ function Show-BugPreview([string]$Body) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = 'Exactly what is sent'; $w.Width = 720; $w.Height = 520
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $tb = New-Object System.Windows.Controls.TextBox
     $tb.Text = $Body; $tb.IsReadOnly = $true; $tb.FontFamily = 'Consolas'; $tb.FontSize = 12
     $tb.VerticalScrollBarVisibility = 'Auto'; $tb.HorizontalScrollBarVisibility = 'Auto'; $tb.Margin = '10'
@@ -9632,12 +10458,12 @@ function Add-MissingGamesCard {
     $card = New-Object System.Windows.Controls.Border
     $card.Background = (New-Brush $ColPanel); $card.CornerRadius = '6'; $card.Padding = '14,10'; $card.Margin = '0,0,0,10'
     $inner = New-Object System.Windows.Controls.StackPanel
-    [void]$inner.Children.Add((New-Text 'Missing games' $ColText 14 $true))
-    $t = New-Text 'A game that is on this setup but not in RetroBat: in the wrong console folder, a file type that console does not read, or hidden. This looks through every console folder and says why, with a fix where one is safe.' $ColDim 13
+    [void]$inner.Children.Add((New-Text 'Orphaned games' $ColText 14 $true))
+    $t = New-Text 'A game that is on this setup but not in RetroBat: in the wrong console folder, a file type that console does not read, or hidden. This looks through every console folder and says why, with a fix where one is safe. Files that belong to a game beside them are left out, and anything you mark Not orphaned stays out.' $ColDim 13
     $t.Margin = '0,3,0,0'; $t.TextWrapping = 'Wrap'
     [void]$inner.Children.Add($t)
     $b = New-Object System.Windows.Controls.Button
-    $b.Content = 'Look for missing games'; $b.Padding = '12,5'; $b.FontSize = 13; $b.Margin = '0,8,0,2'; $b.HorizontalAlignment = 'Left'
+    $b.Content = 'Check for orphaned games'; $b.Padding = '12,5'; $b.FontSize = 13; $b.Margin = '0,8,0,2'; $b.HorizontalAlignment = 'Left'
     $b.Add_Click({ Invoke-MissingGames })
     [void]$inner.Children.Add($b)
     $card.Child = $inner
@@ -9645,7 +10471,7 @@ function Add-MissingGamesCard {
 }
 
 function Invoke-MissingGames {
-    $r = Invoke-EngineWork 'looking for missing games' @('GameLibrary.ps1', 'MissingGames.ps1') 'Find-MissingGames $args[0] $args[1]' @($Root, $Ws)
+    $r = Invoke-EngineWork 'looking for orphaned games' @('GameLibrary.ps1', 'MissingGames.ps1') 'Find-MissingGames $args[0] $args[1]' @($Root, $Ws)
     if ($null -eq $r) { [void](Show-Choice $WizardName 'That did not finish. Details are in wizard.log.' @('OK')); return }
     Log ("missing games: {0}" -f $r.Message)
     if (@($r.Items).Count -eq 0) { [void](Show-Choice $WizardName ([string]$r.Message) @('OK')); return }
@@ -9657,9 +10483,9 @@ function Show-MissingGames($Found) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 760; $w.Height = 600
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
-    $hd = New-Text ([string]$Found.Message + ' Fixes move a file into the right console folder or show a hidden game again; nothing is ever deleted or replaced. Close RetroBat before fixing.') $ColText 14
+    $hd = New-Text ([string]$Found.Message + ' Fixes move a file into the right console folder or show a hidden game again; nothing is ever deleted or replaced. Not orphaned hides one from this list for good (Settings\orphans-ignore.txt).') $ColText 14
     $hd.Margin = '0,0,0,10'; $hd.TextWrapping = 'Wrap'
     [System.Windows.Controls.DockPanel]::SetDock($hd, 'Top'); [void]$dp.Children.Add($hd)
     $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.HorizontalAlignment = 'Right'; $row.Margin = '0,12,0,0'
@@ -9687,6 +10513,17 @@ function Show-MissingGames($Found) {
         $why = New-Text ([string]$it.Reason) $ColDim 12; $why.TextWrapping = 'Wrap'
         [void]$info.Children.Add($why)
         $fb = $null
+        # (2026-11-30) "it's not actually orphaned": leave it out of this list from now on
+        $nb = New-Object System.Windows.Controls.Button; $nb.Padding = '10,3'; $nb.FontSize = 12; $nb.VerticalAlignment = 'Center'; $nb.Margin = '10,0,0,0'
+        $nb.Content = 'Not orphaned'; $nb.ToolTip = 'It belongs here: leave it out of this check from now on'
+        $nb.Tag = [pscustomobject]@{ Show = [string]$it.Show; Box = $bd }
+        $nb.Add_Click({ param($s2, $e2)
+            try {
+                if (-not (Get-Command Add-MgIgnore -ErrorAction SilentlyContinue)) { . (Join-Path $ScriptsDir 'GameLibrary.ps1'); . (Join-Path $ScriptsDir 'MissingGames.ps1') }
+                Add-MgIgnore $Ws $s2.Tag.Show; $s2.Tag.Box.Visibility = 'Collapsed'; Log ('orphaned games: not orphaned - ' + $s2.Tag.Show)
+            } catch { Log ('orphaned games: ignore - ' + $_.Exception.Message) }
+        })
+        [System.Windows.Controls.DockPanel]::SetDock($nb, 'Right'); [void]$rp.Children.Add($nb)
         if ([string]$it.Fix -ne '') {
             $fb = New-Object System.Windows.Controls.Button; $fb.Padding = '10,3'; $fb.FontSize = 12; $fb.VerticalAlignment = 'Center'; $fb.Margin = '10,0,0,0'
             $fb.Content = $(if ($it.Fix -eq 'move') { 'Move to ' + [string]$it.To } else { 'Show it again' })
@@ -10025,7 +10862,7 @@ function Render-Profiles {
 
     # --- machine tier -------------------------------------------------------
     [void]$panel.Children.Add((New-SectionHeader 'How hard this computer is pushed'))
-    [void]$panel.Children.Add((New-Text 'Low favours smoothness, High favours picture quality. This is the starting point for all six consoles.' $ColDim 13))
+    [void]$panel.Children.Add((New-Text ('Low favours smoothness, High favours picture quality. This is the starting point for all {0} consoles below.' -f @($script:consoles).Count) $ColDim 13))
     $tierRow = New-Object System.Windows.Controls.StackPanel
     $tierRow.Orientation = 'Horizontal'; $tierRow.Margin = '0,10,0,0'
     foreach ($t in $script:TierNames) {
@@ -10321,6 +11158,18 @@ function Add-SteamSection($panel) {
             $db.Padding = '14,6'; $db.FontSize = 14
             $db.Add_Click({ Invoke-DisconnectSteamFromWizard })
             [void]$row.Children.Add($db)
+
+            # (2026-11-27) the trailer picker was only in Buttons; now it's here too
+            $tb = New-Object System.Windows.Controls.Button
+            $tb.Content = 'Pick trailers'
+            $tb.Padding = '14,6'; $tb.FontSize = 14; $tb.Margin = '8,0,0,0'
+            $tb.ToolTip = 'Watch a short preview of every video on a game''s Steam page and choose the one its tile plays.'
+            $tb.Add_Click({
+                param($sender, $e)
+                try { Start-ScriptWindow (Join-Path $Root '_Wizard\Program\scripts\Show-TrailerPicker.ps1') 'Pick Steam Trailers' $sender }
+                catch { Log ('steam: trailer picker failed - ' + $_.Exception.Message) }
+            })
+            [void]$row.Children.Add($tb)
         }
 
         [void]$panel.Children.Add($row)
@@ -10502,7 +11351,7 @@ function Show-ProfileEditor([string]$Title, [string]$Name, [string]$Icon) {
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 560; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
 
     $sp = New-Object System.Windows.Controls.StackPanel
     $sp.Margin = '22'
@@ -10950,7 +11799,7 @@ function Show-KeyLayoutPicker {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 760; $w.Height = 640
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '22'
     $hd = New-Object System.Windows.Controls.StackPanel; [System.Windows.Controls.DockPanel]::SetDock($hd, 'Top')
     [void]$hd.Children.Add((New-Text 'Controller keys for keyboard games' $ColText 18 $true))
@@ -11047,7 +11896,7 @@ function Show-FamilyPick([string]$Message, [bool]$Allow) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 520; $w.Height = 520
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $msg = New-Text $Message $ColText 14; $msg.Margin = '0,0,0,10'
     [System.Windows.Controls.DockPanel]::SetDock($msg, 'Top'); [void]$dp.Children.Add($msg)
@@ -11115,7 +11964,7 @@ function Show-FamilyList {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 620; $w.Height = 640
-    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $dp = New-Object System.Windows.Controls.DockPanel; $dp.Margin = '20'
     $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.HorizontalAlignment = 'Right'; $row.Margin = '0,12,0,0'
     [System.Windows.Controls.DockPanel]::SetDock($row, 'Bottom')
@@ -11175,7 +12024,7 @@ function Show-KeyLayoutEditor($Game) {
     $w = New-Object System.Windows.Window
     Start-PadForDialogs
     $w.Title = $WizardName; $w.Width = 560; $w.SizeToContent = 'Height'
-    $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'; $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     [void]$sp.Children.Add((New-Text ($Game.Name) $ColText 18 $true))
     $h = New-Text 'Which key each controller button presses in this game. Leave a button on (nothing) to keep it free.' $ColDim 13; $h.Margin = '0,4,0,12'
@@ -11229,7 +12078,7 @@ function Show-KeyLayoutEditor($Game) {
     $row = New-Object System.Windows.Controls.StackPanel; $row.Orientation = 'Horizontal'; $row.HorizontalAlignment = 'Right'; $row.Margin = '0,18,0,0'
     $script:keyWin = $w; $script:keyResult = ''
     $btns = @(@('Clear all', 'clear'), @('Cancel', ''), @('Save', 'save'))
-    if ($lay.From -eq 'mine') { $btns = @(@('Use the default', 'mine-off')) + $btns }
+    if ($lay.From -eq 'mine') { $btns = @(,@('Use the default', 'mine-off')) + $btns }
     foreach ($pair in $btns) {
         $bt = New-Object System.Windows.Controls.Button; $bt.Content = $pair[0]; $bt.Tag = $pair[1]; $bt.Padding = '16,7'; $bt.FontSize = 14; $bt.Margin = '8,0,0,0'
         $bt.Add_Click({ param($s2, $e2) $script:keyResult = [string]$s2.Tag; $script:keyWin.Close() })
@@ -11288,11 +12137,14 @@ function Add-WiiMenuCard($panel) {
     $b2.ToolTip = 'A backup made on a real Wii with BootMii'
     $b2.Add_Click({ Invoke-WiiMenuNandBin })
     [void]$row.Children.Add($b2)
+    $b3 = New-Object System.Windows.Controls.Button; $b3.Content = 'What is a NAND?'; $b3.Padding = '12,4'; $b3.FontSize = 13; $b3.Margin = '8,0,0,0'
+    $b3.Add_Click({ Show-NandWindow })
+    [void]$row.Children.Add($b3)
     [void]$panel.Children.Add($row)
 }
 
 function Invoke-WiiMenuImport([string]$Folder = '') {
-    if (Test-RetroBatRunning) { [void](Show-Choice $WizardName 'RetroBat is open. Close it first, then try again.' @('OK')); return }
+    if (Test-ProgramRunning @('Dolphin')) { [void](Show-Choice $WizardName 'Dolphin is open. Close the GameCube or Wii game first, then try again.' @('OK')); return }
     if ($Folder -eq '') {
         try {
             Add-Type -AssemblyName System.Windows.Forms
@@ -11317,7 +12169,7 @@ function Invoke-WiiMenuImport([string]$Folder = '') {
 # BootMii saved beside it). This opens RetroBat's Dolphin and says where to
 # click; afterwards the wizard picks the files up from Dolphin's own folder.
 function Invoke-WiiMenuNandBin {
-    if (Test-RetroBatRunning) { [void](Show-Choice $WizardName 'RetroBat is open. Close it first, then try again.' @('OK')); return }
+    if (Test-ProgramRunning @('Dolphin')) { [void](Show-Choice $WizardName 'Dolphin is open. Close the GameCube or Wii game first, then try again.' @('OK')); return }
     $exe = Join-Path $Root 'emulators\dolphin-emu\Dolphin.exe'
     if (-not (Test-Path -LiteralPath $exe)) { [void](Show-Choice $WizardName 'RetroBat''s Dolphin is not on this setup yet. Open a Wii or GameCube game once in RetroBat, then try again.' @('OK')); return }
     $pick = Show-Choice $WizardName "Dolphin reads nand.bin itself.`n`n1. Dolphin opens now.`n2. In Dolphin: Tools > Manage NAND > Import BootMii NAND Backup.`n3. Pick your nand.bin (keys.bin must be in the same folder).`n4. When it says it is done, close Dolphin and press Check here." @('Open Dolphin', 'Cancel')
@@ -11446,11 +12298,31 @@ function Render-Features {
         $fb1.Add_Click({ Invoke-FamilyAdd $false })
         $fb2 = New-Object System.Windows.Controls.Button; $fb2.Content = 'Let a game through...'; $fb2.Padding = '12,4'; $fb2.FontSize = 13; $fb2.Margin = '0,0,8,0'
         $fb2.Add_Click({ Invoke-FamilyAdd $true })
-        $fb3 = New-Object System.Windows.Controls.Button; $fb3.Content = 'Show the list'; $fb3.Padding = '12,4'; $fb3.FontSize = 13
-        $fb3.Add_Click({ Show-FamilyList })
+        $fb3 = New-Object System.Windows.Controls.Button; $fb3.Content = 'See and choose games...'; $fb3.Padding = '12,4'; $fb3.FontSize = 13; $fb3.FontWeight = 'Bold'
+        $fb3.ToolTip = 'Every game with its picture: what is hidden and why, suggestions, and hide or let through several at once.'
+        $fb3.Add_Click({
+            param($sender, $e)
+            try { Start-ScriptWindow (Join-Path $ScriptsDir 'Show-FamilyManager.ps1') 'Family filter' $sender }
+            catch { Log ('family filter window: ' + $_.Exception.Message); Show-FamilyList }
+        })
         foreach ($x in @($fb1, $fb2, $fb3)) { [void]$frow.Children.Add($x) }
         [void]$panel.Children.Add($frow)
     }
+
+    # --- logo outlines (2026-11-28) ------------------------------------------
+    [void]$panel.Children.Add((New-SectionHeader 'Logo outlines'))
+    $lgt = New-Text 'A thin white outline on dark words in game logos that vanish on the black background (like "Touched!" or "for Nintendo 3DS"). Only clear cases get it by themselves. Choose the rest, the style, and which words, in the picker.' $ColDim 13
+    $lgt.TextWrapping = 'Wrap'
+    [void]$panel.Children.Add($lgt)
+    $lgb = New-Object System.Windows.Controls.Button
+    $lgb.Content = 'Choose logos...'; $lgb.Padding = '12,4'; $lgb.FontSize = 13; $lgb.FontWeight = 'Bold'; $lgb.Margin = '0,8,0,0'; $lgb.HorizontalAlignment = 'Left'
+    $lgb.ToolTip = 'Every logo on black: switch the outline on or off, outline or glow, thickness, brightness, and click words to add or take away.'
+    $lgb.Add_Click({
+        param($sender, $e)
+        try { Start-ScriptWindow (Join-Path $ScriptsDir 'Show-LogoGlow.ps1') 'Logo outlines' $sender }
+        catch { Log ('logo outlines window: ' + $_.Exception.Message) }
+    })
+    [void]$panel.Children.Add($lgb)
 
     # --- controller keys for keyboard games (2026-10-17) --------------------
     [void]$panel.Children.Add((New-SectionHeader 'Controller keys for keyboard games'))
@@ -11596,6 +12468,13 @@ function Get-ConsoleEmulator([string]$Console) {
         '3ds'      = @('azahar',   '')
         'nds'      = @('melonds',  '')
         'n64'      = @('libretro', 'mupen64plus_next')
+        # (2026-11-30) the rest of the drive's heavy consoles
+        'ps2'       = @('pcsx2',        '')
+        'psx'       = @('libretro',     'mednafen_psx_hw')
+        'ps3'       = @('rpcs3',        '')
+        'xbox'      = @('xemu',         '')
+        'xbox360'   = @('xenia-canary', '')
+        'dreamcast' = @('libretro',     'flycast')
     }
     $emu = ''; $core = ''
     if ($defaults.ContainsKey($Console)) { $emu = $defaults[$Console][0]; $core = $defaults[$Console][1] }
@@ -11697,7 +12576,7 @@ function Build-AdvancedEditor {
         $bh = New-Text 'Breath of the Wild, on a slower computer' $ColText 15 $true
         $bh.Margin = '0,0,0,4'
         [void]$panel.Children.Add($bh)
-        [void]$panel.Children.Add((New-Text 'Switches on the graphic packs that are already in this setup for it (720p, lighter shadows, and the two Nvidia smoke and cloud fixes), and sets the game itself to Vulkan with background shader building, the two settings that help it most. It only ever adds packs, it backs up Cemu''s settings first, and it is safe to press twice. Close RetroBat first.' $ColDim 13))
+        [void]$panel.Children.Add((New-Text 'Switches on the graphic packs that are already in this setup for it (720p, lighter shadows, and the two Nvidia smoke and cloud fixes), and sets the game itself to Vulkan with background shader building, the two settings that help it most. It only ever adds packs, it backs up Cemu''s settings first, and it is safe to press twice. Works with RetroBat open, as long as no Wii U game is running.' $ColDim 13))
         $bwhy = New-Text 'This is NOT the same thing as "One game at a time" further down, and it cannot be folded into it. Everything down there is a RetroBat setting. These are Cemu''s own graphic packs, which RetroBat has no setting for at all - including the resolution, which is the one that actually matters on a Wii U game. So this button has to stay.' $ColDim 12
         $bwhy.Margin = '0,6,0,0'; $bwhy.TextWrapping = 'Wrap'; $bwhy.MaxWidth = 560
         [void]$panel.Children.Add($bwhy)
@@ -11706,13 +12585,21 @@ function Build-AdvancedEditor {
         $gpBtn.Padding = '14,6'; $gpBtn.FontSize = 14
         $gpBtn.Margin = '0,9,0,18'; $gpBtn.HorizontalAlignment = 'Left'
         $gpBtn.Add_Click({
-            if (Test-RetroBatRunning) {
-                [void](Show-Choice $WizardName 'RetroBat is open. Close it completely first - Cemu rewrites this file when it closes, so anything changed now would be thrown away.' @('OK'))
+            # (2026-11-30) The graphic packs are Cemu's own file: only Cemu has to be closed.
+            # The Vulkan part is a RetroBat setting, so it waits while RetroBat is open.
+            if (Test-ProgramRunning @('Cemu')) {
+                [void](Show-Choice $WizardName 'Cemu is open. Close the Wii U game first - Cemu rewrites this file when it closes, so anything changed now would be thrown away.' @('OK'))
                 return
             }
+            $rbOpen = Test-RetroBatRunning
             $code = Invoke-Step 'Apply-GraphicPacks.ps1' 'Cemu graphic packs' @{ Quiet = $true }
             # (3.2) Vulkan and async shaders for the game itself, whatever
             # the console is set to (Steven's flag), then applied.
+            if ($rbOpen) {
+                if ($code -eq 0) { [void](Show-Choice $WizardName "Graphic packs done.`n`nThe Vulkan and shader part is a RetroBat setting, so press this once more after RetroBat is closed." @('OK')) }
+                else { [void](Show-Choice $WizardName "That did not finish, and nothing was left half-done. Details are in wizard.log." @('OK')) }
+                return
+            }
             $bw = Set-BotwGameSettings
             if ($bw -gt 0) { [void](Invoke-Step 'Apply-Settings.ps1' 'applying the Breath of the Wild settings') }
             if ($code -eq 0) {
@@ -11851,7 +12738,7 @@ function Build-AdvancedEditor {
 #  EmulationStation matches on - the same thing that made Twilight Princess
 #  HD scrape as Wind Waker when both were called Zelda.rpx.
 # ---------------------------------------------------------------------------
-$script:GameSettingConsoles = @('wii', 'wiiu', 'nds', '3ds')
+$script:GameSettingConsoles = @('wii', 'wiiu', 'nds', '3ds')   # no longer used: the list comes from the tier files (2026-11-30)
 $script:gameListCache = @{}
 $script:gsConsole = ''
 $script:gsGame    = ''
@@ -11969,7 +12856,8 @@ function Build-GameSettingsSection($panel) {
     $cc = New-Object System.Windows.Controls.ComboBox
     $cc.Width = 110; $cc.FontSize = 13; $cc.Margin = '8,0,0,0'
     [void]$cc.Items.Add('pick one')
-    foreach ($c in $script:GameSettingConsoles) {
+    # (2026-11-30) every console the tier files know, not only the Nintendo four
+    foreach ($c in @($script:consoles)) {
         if (Test-Path -LiteralPath (Join-Path $Root ("roms\" + $c))) { [void]$cc.Items.Add($c) }
     }
     $cc.SelectedIndex = 0
@@ -12432,7 +13320,7 @@ function Show-TextInput([string]$Title, [string]$Message, [string]$Default = '')
     Start-PadForDialogs   # a controller works in this box even with no main window open
     $w.Title = $Title; $w.Width = 460; $w.SizeToContent = 'Height'
     $w.WindowStartupLocation = 'CenterScreen'; $w.ResizeMode = 'NoResize'
-    $w.Background = (New-Brush $ColBg); $w.Topmost = $true
+    $w.Background = (New-Brush $ColBg); $w.Topmost = $true; Set-DialogOwner $w
     $sp = New-Object System.Windows.Controls.StackPanel; $sp.Margin = '22'
     $msg = New-Text $Message $ColText 14; $msg.Margin = '0,0,0,12'
     [void]$sp.Children.Add($msg)
@@ -12476,7 +13364,7 @@ function Initialize-SaveTransfer {
     if ($null -ne $im) { $im.Add_Click({ Invoke-SaveImport }) }
 }
 function Invoke-SaveExport {
-    if (Test-RetroBatRunning) { [void](Show-Choice $WizardName 'RetroBat is open. Close it first, so every game has finished saving.' @('OK')); return }
+    if (Test-GameRunning) { [void](Show-Choice $WizardName 'A game is running. Close it first, so it has finished saving.' @('OK')); return }
     try {
         $dlg = New-Object Microsoft.Win32.SaveFileDialog
         $dlg.Title = 'Where should the saves file go?'
@@ -12494,7 +13382,7 @@ function Invoke-SaveExport {
     [void](Show-Choice $WizardName $msg @('OK'))
 }
 function Invoke-SaveImport {
-    if (Test-RetroBatRunning) { [void](Show-Choice $WizardName 'RetroBat is open. Close it first, then try again.' @('OK')); return }
+    if (Test-GameRunning) { [void](Show-Choice $WizardName 'A game is running. Close it first, then try again.' @('OK')); return }
     try {
         $dlg = New-Object Microsoft.Win32.OpenFileDialog
         $dlg.Title = 'Pick a saves file made with Export saves'
@@ -12971,9 +13859,9 @@ function Invoke-SaveRestore([string]$Stamp) {
 
     # A running game writes its own save on exit, straight over anything put
     # back now. Same reason settings changes refuse while RetroBat is open.
-    if (Test-RetroBatRunning) {
+    if (Test-GameRunning) {
         [void](Show-Choice 'Setup Wizard' `
-            "RetroBat is open.`n`nClose it first. A game that is running will write its own save over anything put back now." `
+            "A game is running.`n`nClose it first: it will write its own save over anything put back now." `
             @('OK'))
         return
     }

@@ -21,6 +21,12 @@
          "Jump in here" can start the game from it. Switch: 'autosavetimer'
          in features.ini (the Features tab).
 
+    4. SAVES DURING PLAY (2026-11-30, the save audit): every 15 minutes of play
+         the save backup (Backup-RetroBatSaves.ps1) runs hidden, so a crash,
+         a power cut or a game left running all night loses at most a quarter
+         of an hour instead of the whole session. Unchanged saves cost nothing
+         (its index skips them), and a save being written right then is
+         copied only once it holds still.
     3. WHICH GAME (2026-10-12): every game it sees start is written to
          Backups\Saves\last-game.txt. A "Jump in here" waits for that one game,
          and the game-end sweep reads this to know if it was the one. While
@@ -96,6 +102,8 @@ $gameKey   = ''
 $gameStart = $null
 $saved     = 0
 $lastSweep = [datetime]::MinValue
+$lastSaveBackup = Get-Date
+$backupScript = Join-Path $ScriptDir 'Backup-RetroBatSaves.ps1'
 
 while (Running 'emulationstation') {
     $g = Get-SsRunningGame
@@ -105,7 +113,7 @@ while (Running 'emulationstation') {
     if ($running) {
         $id = $(if ($g.Path) { $g.Path } else { 'unknown game' })
         if ($id -ne $gameKey) {
-            $gameKey = $id; $gameStart = Get-Date; $saved = 0
+            $gameKey = $id; $gameStart = Get-Date; $saved = 0; $lastSaveBackup = Get-Date
             if ($g.Path) { Set-SsLastGame $Root $g.Path }
             Write-WatchLog ('game started: ' + $id)
         }
@@ -118,6 +126,14 @@ while (Running 'emulationstation') {
             $lastSweep = Get-Date
         }
 
+        # every 15 minutes of play: the saves themselves, versioned
+        if (((Get-Date) - $lastSaveBackup).TotalMinutes -ge 15 -and (Test-Path -LiteralPath $backupScript)) {
+            $lastSaveBackup = Get-Date
+            try {
+                Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + $backupScript + '"'), '-Quiet', '-DuringPlay') -WindowStyle Hidden
+                Write-WatchLog 'save backup during play started'
+            } catch { Write-WatchLog ('save backup during play: ' + $_.Exception.Message) }
+        }
         $timerOn = $true
         if (Get-Command Test-Feature -ErrorAction SilentlyContinue) { try { $timerOn = Test-Feature $Root 'autosavetimer' } catch { $timerOn = $true } }
         if ($timerOn -and $null -ne $gameStart) {

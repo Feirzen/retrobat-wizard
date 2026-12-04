@@ -61,6 +61,10 @@ COMMON JOBS
   Wrong tier picked for a new PC ........ same fix - change the tier line
   A machine you no longer use ........... just delete its file in machines\
 
-Only these six consoles are managed here: GameCube, Wii, Wii U, 3DS, DS, N64.
-Everything older runs at full speed on any computer, so those systems are
-deliberately left alone.
+These consoles are managed here: GameCube, Wii, Wii U, 3DS, DS, N64, and
+(since 2026-11-30) PS1, PS2, PS3, Xbox, Xbox 360 and Dreamcast. Everything
+older runs at full speed on any computer, so those systems are deliberately
+left alone. Browser and Flash games have no picture settings to scale.
+A console is managed as soon as it has a section in the tier files: the
+Wizard's Machine tab (console tiers, and one game at a different tier under
+Advanced) lists whatever the tier files list.

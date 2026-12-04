@@ -2,6 +2,31 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.4.0 (2026-12-04) - saves you can trust, and a proper start
+
+**Your saves**
+- More of every save is kept: Wii and Wii U saves that keep pictures inside them, the Wii's SD card, arcade machine memory and high scores (MAME, Sega Model 3), the Xbox hard drive and PS2 memory cards, Sonic 3 A.I.R. and the Atari Jaguar.
+- Saves are backed up every 15 minutes while you play, not only when you quit, so a crash or a power cut loses at most 15 minutes.
+- A save is only kept if it held still while it was copied, and putting one back never leaves a half-written file.
+- Restore and Export / Import saves bring back the PC ports' saves too, to the right folder under the right name, and refuse while a game is running.
+
+**Starting RetroBat**
+- PLAY says Loading... and the wizard waits until the start video is on screen.
+- The start video plays while RetroBat loads behind it, then shows Ready: press A to go in. No more RetroBat flashing in front, and its music fades in instead of blasting.
+- More start videos and console loading videos, all levelled to the same volume (the health check now checks the loading videos too).
+- The PS3 firmware downloads by itself from Sony when you set up PS3.
+
+**Online play**
+- A new Online page: games in dropdown lists with their logos, tags for games with their own online, Parsec found or installed for you, help for when a friend can't connect, and a page saying what needs console files (Wii U).
+- Admins: messages with replies and thumbs up, a message bell, profiles with pictures, and a clear blocked page.
+
+**Smaller things**
+- Logo outlines: a click picks one letter, Shift+click the whole word.
+- Check for orphaned games finds games in your folders that RetroBat isn't showing, and you can mark ones that are fine.
+- The wizard sleeps while RetroBat is open, says "RetroBat is open", and has its own taskbar icon. Settings that are safe to change while RetroBat runs stay unlocked.
+- Pop-ups stay with the wizard instead of on top of everything, and big windows always fit the screen.
+- Updates are tougher: a power cut in the middle of one is put back by itself, and a damaged download is fetched again.
+
 ## 3.3.1 (2026-11-04) - box art is your choice
 
 - Box art for games with none is now off until you tick it on the Features page. RetroBat's own scraper (START, Scraper) is still the way to get box art, videos and descriptions; the tick box is there for whoever would rather not.

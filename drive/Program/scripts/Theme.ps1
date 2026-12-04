@@ -66,7 +66,7 @@ function Resolve-WizTheme {
 
 $script:WizTheme = Resolve-WizTheme
 
-$script:WizAccents = [ordered]@{ gold = 44; blue = 212; violet = 268; rose = 334 }
+$script:WizAccents = [ordered]@{ gold = 44; orange = 24; red = 4; rose = 334; pink = 314; violet = 268; indigo = 240; blue = 212; sky = 196; teal = 176; mint = 156; green = 128 }   # 2026-11-27: twelve colours
 function Get-WizAccentFile { return (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'Settings\accent.txt') }
 function Get-WizAccent {
     try {

@@ -348,6 +348,7 @@ function Sync-Collections {
                     Entry = ('./roms/{0}/{1}' -f $gl.Console, $path.Replace('\', '/'))
                     Plain = (ConvertTo-GiPlain ($name + ' | ' + $path))
                     Leaf  = (Split-Path $path -Leaf).ToLowerInvariant()
+                    Console = ([string]$gl.Console).ToLowerInvariant()
                 }))
             }
         }
@@ -358,13 +359,14 @@ function Sync-Collections {
         $cfg = Join-Path $colDir ('custom-' + $sec + '.cfg')
         if (-not (Test-Path -LiteralPath $cfg)) { $notes += ("no collection called {0} in RetroBat" -f $sec); continue }
         try {
-            $terms = @(); $never = @{}
+            $terms = @(); $never = @{}; $consoles = @()
             foreach ($line in $ini[$sec]) {
                 $eq = $line.IndexOf('=')
                 if ($eq -lt 1) { continue }
                 $k = $line.Substring(0, $eq).Trim().ToLowerInvariant()
                 $v = $line.Substring($eq + 1).Trim()
                 if ($k -eq 'match') { foreach ($w in $v.Split(',')) { $p = ConvertTo-GiPlain $w.Trim(); if ($p -ne '') { $terms += $p } } }
+                elseif ($k -eq 'consoles' -or $k -eq 'console') { foreach ($w in $v.Split(',')) { $c = $w.Trim().ToLowerInvariant(); if ($c -ne '') { $consoles += $c } } }
                 elseif ($k -eq 'never' -and $v -ne '') { $never[(Split-Path $v.Replace('/', '\') -Leaf).ToLowerInvariant()] = $true }
             }
 
@@ -389,8 +391,9 @@ function Sync-Collections {
             foreach ($g in $all) {
                 $k = $g.Entry.ToLowerInvariant()
                 if ($seen.ContainsKey($k) -or $never.ContainsKey($g.Leaf)) { continue }
-                $hit = $false
-                foreach ($t in $terms) { if ($g.Plain.Contains($t)) { $hit = $true; break } }
+                # 2026-11-25: "consoles = windows" takes every game on that shelf.
+                $hit = ($consoles -contains $g.Console)
+                if (-not $hit) { foreach ($t in $terms) { if ($g.Plain.Contains($t)) { $hit = $true; break } } }
                 if (-not $hit) { continue }
                 $full = Join-Path $Root $g.Entry.Substring(2).Replace('/', '\')
                 if (-not (Test-Path -LiteralPath $full)) { continue }

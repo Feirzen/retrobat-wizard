@@ -76,7 +76,13 @@ if ($steamRoot -eq '') {
 # is at their place, and the Jackbox packs that steam-hidden.txt keeps out are
 # never fetched for nothing. On a computer where Steam is not set up, fall
 # back to every game on the drive, which is what this always did.
-$games = @(Get-SteamWantedGames -Root $Root)
+# 2026-11-25: one list for every Steam game that gets pictures, wherever its
+# tile is (Get-SteamArtworkTargets in SteamEngine.ps1): the Steam shelf AND
+# the shelves of their own, like Jackbox. Each game keeps which shelf it is
+# on, so its pictures land in that shelf's folder.
+$shelfOf = @{}
+$games = @()
+foreach ($t in @(Get-SteamArtworkTargets -Root $Root)) { $games += $t.Game; $shelfOf[[string]$t.Game.AppId] = $t.System }
 if ($games.Count -eq 0) {
     $patterns = @(Get-SteamHiddenPatterns -Root $Root)
     $games = @(Get-SteamGamesOnDrive -Root $Root |
@@ -121,7 +127,9 @@ foreach ($g in $games) {
 
     Write-Host ('  [{0}/{1}] {2}' -f $n, $games.Count, $g.Name) -ForegroundColor White
 
-    $r = Get-SaGameArtwork -Root $Root -SteamRoot $steamRoot -AppId $g.AppId -TileName $tile -Force:$Force -NoVideo:$NoVideo
+    $shelfName = 'steam'
+    if ($shelfOf.ContainsKey([string]$g.AppId)) { $shelfName = $shelfOf[[string]$g.AppId] }
+    $r = Get-SaGameArtwork -Root $Root -SteamRoot $steamRoot -AppId $g.AppId -TileName $tile -Force:$Force -NoVideo:$NoVideo -System $shelfName
     $results += $r
 
     if (@($r.Got).Count -gt 0)     { Write-Host ('          got:     ' + (($r.Got) -join ', ')) -ForegroundColor Green }
@@ -142,9 +150,13 @@ foreach ($g in $games) {
 
 Write-Host ''
 Write-Host '  Writing the game list...' -ForegroundColor Gray
-$u = Update-SaGameList -Root $Root -Results $results -Force:$Force
-if ($u.Ok) { Write-Host ('  ' + $u.Message) -ForegroundColor Green }
-else       { Write-Host ('  ' + $u.Message) -ForegroundColor Yellow }
+foreach ($shelfName in @($results | ForEach-Object { [string]$_.System } | Sort-Object -Unique)) {
+    if ($shelfName -eq '') { continue }
+    $part = @($results | Where-Object { [string]$_.System -eq $shelfName })
+    $u = Update-SaGameList -Root $Root -Results $part -Force:$Force -System $shelfName
+    if ($u.Ok) { Write-Host ('  ' + $shelfName + ': ' + $u.Message) -ForegroundColor Green }
+    else       { Write-Host ('  ' + $shelfName + ': ' + $u.Message) -ForegroundColor Yellow }
+}
 
 $totalGot = 0
 foreach ($r in $results) { $totalGot += @($r.Got).Count }

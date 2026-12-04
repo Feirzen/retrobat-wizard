@@ -148,7 +148,24 @@ function Test-UpdWorkshop([string]$Ws) {
         try { [System.IO.File]::WriteAllLines($f, [string[]]$new) } catch { }
         return $true
     }
-    return ($want -eq $here)
+    if ($want -eq $here) {
+        # 2026-12-02: also remember the computer and the folder, so moving the
+        # workshop to a new drive (same computer, same folder) keeps it a
+        # workshop. A copy on another drive or computer still updates.
+        if (-not ($lines -match '^\s*computer\s*=')) {
+            try { [System.IO.File]::AppendAllText($f, ("computer = " + $env:COMPUTERNAME + "`r`n" + "folder = " + $Ws + "`r`n")) } catch { }
+        }
+        return $true
+    }
+    $wantPc = ''; $wantDir = ''
+    foreach ($l in $lines) {
+        if ($l -match '^\s*computer\s*=\s*(.+?)\s*$') { $wantPc = $Matches[1] }
+        if ($l -match '^\s*folder\s*=\s*(.+?)\s*$') { $wantDir = $Matches[1] }
+    }
+    if ($wantPc -ne '' -and $wantDir -ne '' -and $wantPc -ieq $env:COMPUTERNAME -and $wantDir.TrimEnd('\') -ieq $Ws.TrimEnd('\')) {
+        return $true
+    }
+    return $false
 }
 
 $script:UpdWorkshopMessage = 'This is the workshop drive, where the wizard is built, so it is always newer than GitHub. Updates are switched off here. Test updates on a copy of the drive.'
@@ -389,8 +406,19 @@ function Invoke-UpdFetch([string]$Url, [string]$OutFile) {
     $oldPref = $ProgressPreference
     $ProgressPreference = 'SilentlyContinue'
     try {
-        Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing -TimeoutSec 60 `
-            -Headers @{ 'Cache-Control' = 'no-cache' } -ErrorAction Stop
+        # 2026-12-02: three tries with a short pause, so one hiccup on slow
+        # Wi-Fi does not stop a download of many files.
+        for ($try = 1; $try -le 3; $try++) {
+            try {
+                Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing -TimeoutSec 120 `
+                    -Headers @{ 'Cache-Control' = 'no-cache' } -ErrorAction Stop
+                break
+            }
+            catch {
+                if ($try -ge 3) { throw }
+                Start-Sleep -Seconds (2 * $try)
+            }
+        }
     }
     finally { $ProgressPreference = $oldPref }
 }
@@ -551,6 +579,40 @@ function Copy-UpdFile([string]$From, [string]$To) {
     [System.IO.File]::Copy($From, $To, $true)
 }
 
+# 2026-12-02: the copy goes next to the file first and is then swapped in,
+# so a power cut mid-copy never leaves a half-written script in place.
+function Copy-UpdFileSwap([string]$From, [string]$To) {
+    New-UpdDir (Split-Path -Parent $To)
+    $tmp = $To + '.updnew'
+    [System.IO.File]::Copy($From, $tmp, $true)
+    if (Test-Path -LiteralPath $To -PathType Leaf) {
+        try { [System.IO.File]::Replace($tmp, $To, $null) }
+        catch { [System.IO.File]::Delete($To); [System.IO.File]::Move($tmp, $To) }
+    }
+    else { [System.IO.File]::Move($tmp, $To) }
+}
+
+# 2026-12-02: an install that was cut short (power cut, crash) is put back.
+# Only installs by this engine or newer write the "started" and "done"
+# lines, so an older journal is never touched.
+function Repair-UpdInterrupted([string]$Ws) {
+    $P = Get-UpdPaths $Ws
+    $journal = Join-UpdPath $P.Previous 'changes.txt'
+    if (-not (Test-Path -LiteralPath $journal)) { return $false }
+    try {
+        $age = ((Get-Date) - (Get-Item -LiteralPath $journal).LastWriteTime).TotalMinutes
+        if ($age -lt 10) { return $false }
+        $lines = @([System.IO.File]::ReadAllLines($journal) | Where-Object { $_ -ne '' })
+        if ($lines.Count -eq 0 -or -not $lines[0].StartsWith("started`t")) { return $false }
+        if (@($lines | Where-Object { $_.StartsWith("done`t") }).Count -gt 0) { return $false }
+        Write-UpdLog $Ws 'repair: the last install was cut short - putting everything back'
+        $n = Undo-UpdJournal $Ws 'interrupted'
+        Write-UpdLog $Ws ("repair: {0} file(s) put back" -f $n)
+        return $true
+    }
+    catch { Write-UpdLog $Ws ("repair: could not put back the cut-short install - " + $_.Exception.Message); return $false }
+}
+
 # ===========================================================================
 #  1. CHECK
 # ===========================================================================
@@ -571,6 +633,7 @@ function Invoke-UpdateCheck {
             Write-UpdLog $Ws 'check: workshop drive, updates are off here'
             return $st
         }
+        if (Repair-UpdInterrupted $Ws) { $local = Get-UpdLocalVersion $Ws }
         Write-UpdStatus $Ws @{ state = 'checking'; current = $local }
         $cfg = Get-UpdConfig $Ws
         New-UpdDir $P.Dir
@@ -590,7 +653,7 @@ function Invoke-UpdateCheck {
         $remote = [string]$latest['version']
         $tag    = [string]$latest['tag']
         $notes  = [string]$latest['notes']
-        if ($remote -eq '' -or $tag -eq '') {
+        if ($remote -notmatch '^[0-9A-Za-z.\-]{1,40}$' -or $tag -notmatch '^[0-9a-fA-F]{7,40}$') {
             $st = @{ state = 'error'; current = $local; message = ($cfg.Latest + ' on GitHub is missing its version or tag.') }
             Write-UpdStatus $Ws $st; Write-UpdLog $Ws 'check: latest.ini unreadable'
             return $st
@@ -777,6 +840,7 @@ function Invoke-UpdateInstall {
     if (Test-UpdRetroBatRunning) { $res.Message = 'RetroBat is open. Close it completely, then try again.'; return $res }
     if (-not (Enter-UpdLock $Ws)) { $res.Message = 'An update check is still running. Try again in a minute.'; return $res }
 
+    [void](Repair-UpdInterrupted $Ws)
     $inDir = Join-UpdPath $P.Incoming $dirName
     $man = Read-UpdManifest (Join-UpdPath $inDir 'manifest.txt')
     if (-not $man.Ok) {
@@ -817,7 +881,7 @@ function Invoke-UpdateInstall {
             Copy-UpdFile $P.Installed (Join-UpdPath $prevDir 'installed-manifest.txt')
         }
         if (Test-Path -LiteralPath $instIni) { Copy-UpdFile $instIni (Join-UpdPath $prevDir 'installed.ini') }
-        [System.IO.File]::WriteAllText($journal, '')
+        [System.IO.File]::WriteAllText($journal, ("started`t" + $ver + "`r`n"))
 
         # --- one-time renames, before any file lands -------------------------
         $migLib = Join-UpdPath $Ws 'Program\scripts\Migrations.ps1'
@@ -853,15 +917,17 @@ function Invoke-UpdateInstall {
             if ((Get-UpdHash $src) -ne $e.Hash) { throw "the download of $($e.Path) is damaged - run Check for updates again" }
 
             if ($n % 10 -eq 0) { & $updSay ("Installing ({0} of {1})" -f $n, $man.Entries.Count) }
+            # The journal line goes in BEFORE the file changes (2026-12-02), so
+            # a cut at any moment can still be put back.
             if ($exists) {
                 Copy-UpdFile $dest (Join-UpdPath (Join-UpdPath $prevDir 'files') $e.Path)
-                Copy-UpdFile $src $dest
                 [System.IO.File]::AppendAllText($journal, ("changed`t" + $e.Path + "`r`n"))
+                Copy-UpdFileSwap $src $dest
                 $res.Changed++
             }
             else {
-                Copy-UpdFile $src $dest
                 [System.IO.File]::AppendAllText($journal, ("added`t" + $e.Path + "`r`n"))
+                Copy-UpdFileSwap $src $dest
                 $res.Added++
             }
         }
@@ -870,6 +936,7 @@ function Invoke-UpdateInstall {
         #  Only CODE files, and only when they are exactly what the last
         #  update put there. A file somebody has changed is theirs now.
         $old = Read-UpdManifest $P.Installed
+        if (-not $old.Ok) { Write-UpdLog $Ws ('install: the old file list could not be read, so no old files were tidied away (' + $old.Problem + ')') }
         if ($old.Ok) {
             foreach ($e in $old.Entries) {
                 if ($e.Kind -ne 'code') { continue }
@@ -892,9 +959,12 @@ function Invoke-UpdateInstall {
                 ('version = ' + $ver), ('tag = ' + [string]$target['tag']),
                 ('channel = ' + $(if ([string]$target['channel'] -eq 'dev') { 'dev' } else { 'stable' }))))
         }
+        [System.IO.File]::AppendAllText($journal, ("done`t" + $ver + "`r`n"))
     }
     catch {
         $why = $_.Exception.Message
+        # The download is checked again next time instead of trusted (2026-12-02).
+        try { $rf = Join-UpdPath $inDir 'READY.txt'; if (Test-Path -LiteralPath $rf) { Remove-Item -LiteralPath $rf -Force } } catch { }
         Write-UpdLog $Ws ("install: FAILED partway - " + $why + " - putting everything back")
         try { [void](Undo-UpdJournal $Ws 'rollback') } catch { Write-UpdLog $Ws ("install: rollback hit an error too - " + $_.Exception.Message) }
         Exit-UpdLock $Ws
@@ -916,8 +986,9 @@ function Invoke-UpdateInstall {
         if (Test-Path -LiteralPath $journal) { $lines = @([System.IO.File]::ReadAllLines($journal)) }
         $touchedRestore = @($lines | Where-Object { $_ -match "`tProgram/restore(-off)?/" }).Count -gt 0
         $touchedTiers   = @($lines | Where-Object { $_ -match "`tProgram/machine/(tiers|rules)/" }).Count -gt 0
-        if ($touchedRestore) { & $updSay 'Putting protected files in place'; Invoke-UpdPostStep $Ws 'Restore-ProtectedFiles.ps1' }
-        if ($touchedTiers)   { & $updSay 'Re-applying settings';             Invoke-UpdPostStep $Ws 'Apply-Settings.ps1' }
+        $warn = @()
+        if ($touchedRestore) { & $updSay 'Putting protected files in place'; if (-not (Invoke-UpdPostStep $Ws 'Restore-ProtectedFiles.ps1')) { $warn += 'some protected files could not be put in place' } }
+        if ($touchedTiers)   { & $updSay 'Re-applying settings';             if (-not (Invoke-UpdPostStep $Ws 'Apply-Settings.ps1')) { $warn += 'settings could not be re-applied' } }
     }
 
     # --- the admin tools, for a setup that has them --------------------------
@@ -931,19 +1002,25 @@ function Invoke-UpdateInstall {
 
     $res.Ok = $true
     $res.Message = "Updated to $ver."
+    if (-not $NoPostSteps -and @($warn).Count -gt 0) { $res.Message += ' But ' + ($warn -join ' and ') + ' (details in update\update.log). Run Check health to fix it.' }
     Write-UpdStatus $Ws @{ state = 'installed'; version = $ver; current = $ver; message = $res.Message }
     return $res
 }
 
+# Returns $true when it went fine (2026-12-02: exit codes are read now; a
+# script that ends with "exit 2" means it had problems).
 function Invoke-UpdPostStep([string]$Ws, [string]$Script) {
     $p = Join-UpdPath $Ws ('Program\scripts\' + $Script)
-    if (-not (Test-Path -LiteralPath $p)) { return }
+    if (-not (Test-Path -LiteralPath $p)) { return $true }
     try {
+        $global:LASTEXITCODE = 0
         $out = & $p *>&1 | Out-String
-        Write-UpdLog $Ws ("post-step {0}: done" -f $Script)
+        $code = $global:LASTEXITCODE
+        Write-UpdLog $Ws ("post-step {0}: done, exit code {1}" -f $Script, $code)
         if ($out) { Write-UpdLog $Ws $out.TrimEnd() }
+        return ($code -eq 0 -or $null -eq $code)
     }
-    catch { Write-UpdLog $Ws ("post-step {0} failed: {1}" -f $Script, $_.Exception.Message) }
+    catch { Write-UpdLog $Ws ("post-step {0} failed: {1}" -f $Script, $_.Exception.Message); return $false }
 }
 
 # Walks update\previous\changes.txt backwards, then the migrations journal.

@@ -37,6 +37,21 @@
     Such a game starts in its keyboard layout; L3 swaps to the mouse and back.
         SELECT + START   still RetroBat's own "quit the game"
 
+    THE KEYBOARD (2026-11-22). Press START on its own for an on-screen
+    keyboard (PadKeyboard.cs, the same one Ruby's Doghouse uses). D-pad or
+    a flick of the left stick moves over the keys, A types, X deletes, Y is
+    space, LB / RB move the text cursor, LT is Shift, START again is Enter
+    and closes it, B closes it. It types into the game without taking the
+    focus away. Only while the mouse or a keyboard layout is on.
+
+    STEAM AND JACKBOX (2026-11-22). 'steam' and 'jackbox' in couch-mouse.txt
+    give those shelves a couch mouse too, switched with BOTH sticks pushed in
+    (L3 + R3), because real games use L3. Jackbox starts ON (the Megapicker
+    needs a mouse), Steam starts OFF until both sticks are pushed. When Ruby's
+    Doghouse is running it already has a couch mouse for these, so this one
+    steps aside and the two never fight. (2026-11-30: that now goes for
+    every game except keyboard-layout and Wii U GamePad games.)
+
     It stops by itself when the game ends (RetroBat says nothing is running)
     or when RetroBat closes. One copy only. Written for Steven, 2026-10-11:
     "play the point and click games with a controller, still on the couch".
@@ -178,6 +193,7 @@ function Get-CmRunningSystem {
 # a half, then it fades. If anything about it fails, the couch mouse carries
 # on without it.
 $script:Toast = $null; $script:ToastShownAt = [DateTime]::MinValue
+$script:CmBothSticks = $false
 function Initialize-CmToast {
     try {
         Add-Type -AssemblyName System.Windows.Forms
@@ -277,6 +293,11 @@ public class RBToast : Form
             return [System.Drawing.Image]::FromStream((New-Object System.IO.MemoryStream(,[System.IO.File]::ReadAllBytes($f))))
         }
         $script:ToastMouse = Get-CmPic 'cm-mouse.png'
+        # 2026-11-27: with Ruby's Doghouse running, the couch mouse wears the Doghouse paw so both look the same
+        try {
+            $dh = @(Get-Process -Name 'HomeBox' -ErrorAction SilentlyContinue | Where-Object { $_.Path }) | Select-Object -First 1
+            if ($dh) { $pp = Join-Path (Split-Path $dh.Path) 'ui\paw.png'; if (Test-Path -LiteralPath $pp) { $script:ToastMouse = [System.Drawing.Image]::FromStream((New-Object System.IO.MemoryStream(,[System.IO.File]::ReadAllBytes($pp)))) } }
+        } catch { }
         if ($null -eq $script:ToastMouse) { $script:ToastMouse = [RBToast]::MouseIcon() }
         $script:ToastPad = Get-CmPic 'cm-pad.png'
         if ($null -eq $script:ToastPad) { $script:ToastPad = Get-CmPic 'controllers.png' }
@@ -287,10 +308,10 @@ function Show-CmToast([string]$Layout) {
     if ($null -eq $script:Toast) { return }
     try {
         switch ($Layout) {
-            'mouse' { $script:Toast.Set($script:ToastMouse, 'Mouse ON', 'Push in the left stick to switch off') }
+            'mouse' { $script:Toast.Set($script:ToastMouse, 'Mouse ON', $(if ($script:CmBothSticks) { 'Push in both sticks to switch off' } else { 'Push in the left stick to switch off' })) }
             'touch' { $script:Toast.Set($script:ToastMouse, 'Mouse ON', 'Right stick moves, push it in to tap') }
             'keys'  { $script:Toast.Set($script:ToastPad, 'Controller', 'Push in the left stick for the mouse') }
-            default { $script:Toast.Set($script:ToastPad, 'Controller', 'Push in the left stick for the mouse') }
+            default { $script:Toast.Set($script:ToastPad, 'Controller', $(if ($script:CmBothSticks) { 'Push in both sticks for the mouse' } else { 'Push in the left stick for the mouse' })) }
         }
         $script:Toast.Opacity = 0.95
         if (-not $script:Toast.Visible) { $script:Toast.Show() }
@@ -324,6 +345,30 @@ try {
     if ($sys -eq '') { exit 0 }
     $standby = ($sys -eq 'wiiu' -and $want -contains 'wiiu-touch' -and (Test-CmWiiuTouch $script:CmGamePath))
     if ($want -notcontains $sys -and -not $standby -and -not (Test-CmGameWants $script:CmGamePath)) { exit 0 }
+    # Steam-type shelves: real controller games, so both sticks switch it, and
+    # Ruby's Doghouse (HomeBox.exe) does this job itself when it is running.
+    $steamish = (@('steam', 'jackbox') -contains $sys)
+    # 2026-11-30: ONE couch mouse at a time. When Ruby's Doghouse (HomeBox.exe)
+    # is running, its couch mouse does the job for every game, and this one
+    # only stays for what the Doghouse can't do: a game's own keyboard layout
+    # (keys = in flash-games.ini / browser-games.ini) and the Wii U GamePad
+    # games (right stick + R3). For a game that starts with the mouse ON, this
+    # holds 'Local\HomeBoxCouchWanted' while the game runs, and the Doghouse
+    # switches its own couch mouse on, then off again when the game ends.
+    $dogUp = (@(Get-Process -Name 'HomeBox' -ErrorAction SilentlyContinue).Count -gt 0)
+    if ($dogUp -and -not $standby -and $null -eq (Get-CmKeymap $script:CmGamePath)) {
+        try { $mutex.ReleaseMutex(); $mutex.Dispose() } catch { }
+        $mutex = $null
+        if ($sys -eq 'steam') { Write-CmLog 'left to Ruby''s Doghouse for steam (both sticks switch it on)'; exit 0 }
+        $wanted = New-Object System.Threading.Mutex($true, 'Local\HomeBoxCouchWanted')
+        Write-CmLog ('left to Ruby''s Doghouse for ' + $sys + ': its couch mouse is on')
+        try {
+            while ((Get-CmRunningSystem) -ne '' -and @(Get-Process -Name 'HomeBox' -ErrorAction SilentlyContinue).Count -gt 0) { Start-Sleep -Seconds 2 }
+        } finally { try { $wanted.ReleaseMutex(); $wanted.Dispose() } catch { } }
+        Write-CmLog 'game over, Doghouse couch mouse handed back'
+        exit 0
+    }
+    $script:CmBothSticks = $steamish
 
     . (Join-Path $PSScriptRoot 'PadInput.ps1')
     $dll = Join-Path $Root 'emulationstation\SDL2.dll'
@@ -398,8 +443,10 @@ public static class RBCouch
     $touchHolds = @(@{ Bit = $B.R3; Kind = 'mouse'; Right = $false })
     if ($standby) { $layout = 'off'; $other = 'touch' }
     elseif ($null -ne $km) { $layout = 'keys'; $other = 'mouse' }
+    elseif ($sys -eq 'steam') { $layout = 'off'; $other = 'mouse' }
     else { $layout = 'mouse'; $other = 'off' }
     if ($standby) { Write-CmLog ('standby for ' + $sys + ' (GamePad screen game): L3 switches it on, right stick + R3') }
+    elseif ($layout -eq 'off') { Write-CmLog ('standby for ' + $sys + ': both sticks switch it on') }
     else { Write-CmLog ("on for " + $sys + ", " + $layout); Show-CmToast $layout }
     # button bit -> what it holds down. Each is pressed when the button goes
     # down and released when it comes up, so holding works like a real mouse
@@ -419,6 +466,26 @@ public static class RBCouch
     function Clear-CmHolds([string]$l, [int]$was) {
         foreach ($h in @(Get-CmHolds $l)) { if (($was -band $h.Bit) -ne 0) { if ($h.Kind -eq 'mouse') { [RBCouch]::Button($h.Right, $false) } else { [RBCouch]::Key([byte]$h.Vk, $false) } } }
     }
+    # --- the on-screen keyboard (loaded the first time START opens it) ---
+    $script:Kb = $null
+    function Get-CmKeyboard {
+        if ($null -ne $script:Kb) { return $script:Kb }
+        try {
+            if (-not ([System.Management.Automation.PSTypeName]'PadKeyboard').Type) {
+                $src = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'PadKeyboard.cs'))
+                Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition $src
+            }
+            $script:Kb = New-Object PadKeyboard
+        }
+        catch { Write-CmLog ('keyboard unavailable: ' + $_.Exception.Message); $script:Kb = $null }
+        return $script:Kb
+    }
+    function Test-CmKbOpen { return ($null -ne $script:Kb -and $script:Kb.IsOpen) }
+    # Held buttons repeat on the keyboard, like a real one: first after 380 ms, then every 90.
+    $kbNav = @(@($B.Up, 0, -1), @($B.Down, 0, 1), @($B.Left, -1, 0), @($B.Right, 1, 0),
+               @($B.StickUp, 0, -1), @($B.StickDown, 0, 1), @($B.StickLeft, -1, 0), @($B.StickRight, 1, 0))
+    $kbNext = @{}
+    $startPending = $false
     $prev = 0; $tick = 0; $wheelWait = 0
     $scale = 1.0
     try { Add-Type -AssemblyName System.Windows.Forms; $scale = [math]::Max(1.0, [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width / 1920.0) } catch { }
@@ -429,7 +496,53 @@ public static class RBCouch
         $gone = $prev -band (-bnot $s)
         # SELECT + START is RetroBat's quit: never send anything for it.
         $quit = (($s -band $B.Back) -ne 0) -and (($s -band $B.Start) -ne 0)
-        if (($new -band $B.L3) -ne 0) {
+        $kbOpen = Test-CmKbOpen
+        if ($script:CmBothSticks) {
+            $sticks = $B.L3 -bor $B.R3
+            $toggle = ((($s -band $sticks) -eq $sticks) -and (($new -band $sticks) -ne 0))
+        } else { $toggle = (($new -band $B.L3) -ne 0) }
+
+        # START on its own opens or closes the keyboard. SELECT + START is
+        # RetroBat's quit, so START only counts if it comes up with SELECT
+        # never pressed in between.
+        if (($new -band $B.Start) -ne 0) { $startPending = (($s -band $B.Back) -eq 0) }
+        if (($s -band $B.Back) -ne 0) { $startPending = $false }
+        if ((($gone -band $B.Start) -ne 0) -and $startPending) {
+            $startPending = $false
+            if ($kbOpen) { $script:Kb.TypeEnter(); $script:Kb.Dismiss(); Write-CmLog 'keyboard: enter, closed' }
+            elseif (@('mouse', 'keys') -contains $layout) {
+                $k = Get-CmKeyboard
+                if ($null -ne $k) { Clear-CmHolds $layout $prev; $k.Open(); Write-CmLog 'keyboard: open' }
+            }
+            $kbOpen = Test-CmKbOpen
+        }
+
+        if ($kbOpen) {
+            $now = [DateTime]::UtcNow
+            foreach ($nv in $kbNav) {
+                $bit = $nv[0]
+                if (($new -band $bit) -ne 0) { $script:Kb.Nav($nv[1], $nv[2]); $kbNext[$bit] = $now.AddMilliseconds(380) }
+                elseif ((($s -band $bit) -ne 0) -and $kbNext.ContainsKey($bit) -and $now -ge $kbNext[$bit]) { $script:Kb.Nav($nv[1], $nv[2]); $kbNext[$bit] = $now.AddMilliseconds(90) }
+            }
+            if (($new -band $B.X) -ne 0) { $script:Kb.Backspace(); $kbNext[$B.X] = $now.AddMilliseconds(380) }
+            elseif ((($s -band $B.X) -ne 0) -and $kbNext.ContainsKey($B.X) -and $now -ge $kbNext[$B.X]) { $script:Kb.Backspace(); $kbNext[$B.X] = $now.AddMilliseconds(90) }
+            if (($new -band $B.A) -ne 0)  { $script:Kb.Press() }
+            if (($new -band $B.Y) -ne 0)  { $script:Kb.Space() }
+            if (($new -band $B.LB) -ne 0) { $script:Kb.CursorLeft() }
+            if (($new -band $B.RB) -ne 0) { $script:Kb.CursorRight() }
+            if (($new -band $B.LT) -ne 0) { $script:Kb.TogglePage() }   # Xbox keyboard: LT = &123 (2026-11-30)
+            if (($new -band $B.B) -ne 0)  { $script:Kb.Dismiss(); Write-CmLog 'keyboard: closed' }
+            $script:Kb.Tick()
+            [System.Windows.Forms.Application]::DoEvents()
+            $prev = $s
+            Update-CmToast
+            $tick++
+            if ($tick % 125 -eq 0) { if ((Get-CmRunningSystem) -eq '') { break } }
+            continue
+        }
+        if ($null -ne $script:Kb -and $script:Kb.Visible) { $script:Kb.Tick(); [System.Windows.Forms.Application]::DoEvents() }
+
+        if ($toggle) {
             Clear-CmHolds $layout $prev
             $t = $layout; $layout = $other; $other = $t
             Write-CmLog ('L3: ' + $layout)
@@ -467,5 +580,6 @@ catch { Write-CmLog ("stopped: " + $_.Exception.Message) }
 finally {
     try { [RBPad]::Quit() } catch { }
     try { if ($null -ne $script:Toast) { $script:Toast.Close() } } catch { }
+    try { if ($null -ne $script:Kb) { $script:Kb.Close() } } catch { }
     try { if ($null -ne $mutex) { $mutex.ReleaseMutex(); $mutex.Dispose() } } catch { }
 }

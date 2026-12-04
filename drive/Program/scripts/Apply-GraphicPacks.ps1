@@ -148,7 +148,9 @@ if (-not (Test-Path -LiteralPath $SettingsPath)) {
 # Cemu rewrites settings.xml when it closes and RetroBat edits it on every
 # launch. Writing underneath either of them means the change is thrown away a
 # minute later, silently, which is the worst way for this to fail.
-foreach ($p in @('cemu', 'emulationstation', 'retrobat')) {
+# (2026-11-30) RetroBat only writes this file as a Wii U game starts (emulatorLauncher),
+# so with RetroBat open but no Wii U game running it is safe.
+foreach ($p in @('cemu', 'emulatorLauncher')) {
     if (@(Get-Process -Name $p -ErrorAction SilentlyContinue).Count -gt 0) {
         Say ("  {0} is running. Close it first." -f $p) 'Yellow'
         Say  "  Cemu and RetroBat both rewrite this file, so anything written" 'Gray'

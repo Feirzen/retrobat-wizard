@@ -23,7 +23,9 @@
 param(
     [string] $Name    = 'cemu',
     [int]    $Seconds = 90,
-    [string] $Log     = ''
+    [string] $Log     = '',
+    [int]    $Tries   = 3,     # 2026-11-22: how many checks after it opens
+    [int]    $Gap     = 3      # and how many seconds between them
 )
 
 Set-StrictMode -Off
@@ -84,11 +86,11 @@ if ($null -eq $w) { Write-FgLog ("no {0} window within {1}s" -f $Name, $Seconds)
 
 Start-Sleep -Milliseconds 700
 $pushed = 0
-for ($i = 0; $i -lt 3; $i++) {
+for ($i = 0; $i -lt $Tries; $i++) {
     $w2 = Find-Window
     if ($null -ne $w2) { $w = $w2 }
     if (-not (Test-InFront $w)) { Push-Front $w; $pushed++ }
-    Start-Sleep -Seconds 3
+    if ($i -lt $Tries - 1) { Start-Sleep -Seconds $Gap }
 }
 Write-FgLog ("{0}: {1}" -f $Name, $(if ($pushed -gt 0) { "brought to the front ($pushed)" } else { 'already in front' }))
 exit 0

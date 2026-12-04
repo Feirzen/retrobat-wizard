@@ -369,8 +369,67 @@ function Save-SaStoreDebug {
 }
 
 $script:SaStoreError = ''
+# ---------------------------------------------------------------------------
+#  WHICH TRAILER (2026-11-25). Steven: the scraper kept taking the FIRST
+#  video on a store page, and the real trailer is usually the LAST one in
+#  that row. So the store's videos are now tried last-first. And a trailer
+#  picked by hand in Pick Steam Trailers is remembered in
+#  _Wizard\Settings\steam\steam-trailers.txt (app = video number), and always
+#  wins, including when the pictures are fetched again later.
+# ---------------------------------------------------------------------------
+$script:SaTrailerPicksFile = '_Wizard\Settings\steam\steam-trailers.txt'
+
+function Get-SaTrailerPick {
+    param([string]$Root, [string]$AppId)
+    try {
+        $f = Join-Path $Root $script:SaTrailerPicksFile
+        if (-not (Test-Path -LiteralPath $f)) { return '' }
+        foreach ($raw in @([System.IO.File]::ReadAllLines($f))) {
+            $t = $raw.Trim()
+            if ($t -match ('^' + [regex]::Escape($AppId) + '\s*=\s*(\d+)')) { return $Matches[1] }
+        }
+    } catch { }
+    return ''
+}
+
+function Set-SaTrailerPick {
+    param([string]$Root, [string]$AppId, [string]$MovieId, [string]$Note = '')
+    try {
+        $f = Join-Path $Root $script:SaTrailerPicksFile
+        $lines = @()
+        if (Test-Path -LiteralPath $f) { $lines = @([System.IO.File]::ReadAllLines($f)) }
+        else {
+            $lines = @('; Trailers picked by hand in Pick Steam Trailers, one per game:',
+                       ';   steam app number = store video number   ; the game',
+                       '; Get Steam Artwork always uses these. Delete a line to go back to',
+                       '; the automatic choice (the last video on the store page).', '')
+        }
+        $lines = @($lines | Where-Object { $_.Trim() -notmatch ('^' + [regex]::Escape($AppId) + '\s*=') })
+        $line = $AppId + ' = ' + $MovieId
+        if ($Note -ne '') { $line += '   ; ' + ($Note -replace '[^\x20-\x7E]', '') }
+        $lines += $line
+        [System.IO.File]::WriteAllLines($f, $lines, (New-Object System.Text.ASCIIEncoding))
+        return $true
+    } catch { return $false }
+}
+
+# The store's videos in the order to try them: a hand pick first, then the
+# rest LAST-first (the real trailer is usually the last one in the row).
+function Get-SaOrderedMovies {
+    param($Movies, [string]$PreferMovie = '')
+    $list = @()
+    try { foreach ($m in @($Movies)) { if ($null -ne $m) { $list += ,$m } } } catch { }
+    [array]::Reverse($list)
+    if ($PreferMovie -ne '') {
+        $first = @($list | Where-Object { [string]$_.id -eq $PreferMovie })
+        $rest  = @($list | Where-Object { [string]$_.id -ne $PreferMovie })
+        $list = @($first) + @($rest)
+    }
+    return ,$list
+}
+
 function Get-SaStoreInfo {
-    param([string]$AppId)
+    param([string]$AppId, [string]$PreferMovie = '')
     $script:SaStoreError = ''
     try {
         $url = ($script:SaStoreApi -f $AppId)
@@ -422,9 +481,10 @@ function Get-SaStoreInfo {
         #
         # The store still hands these out as http addresses; forcing https
         # avoids a redirect that Windows PowerShell handles inconsistently.
+        $ordered = Get-SaOrderedMovies -Movies $d.movies -PreferMovie $PreferMovie
         $videos = @()
         try {
-            foreach ($m in @($d.movies)) {
+            foreach ($m in $ordered) {
                 foreach ($pick in @($m.mp4.'480', $m.mp4.max, $m.webm.'480', $m.webm.max)) {
                     $u = [string]$pick
                     if ($u -eq '') { continue }
@@ -446,7 +506,7 @@ function Get-SaStoreInfo {
         # Get-SaStreamVideo.
         $streams = @()
         try {
-            foreach ($m in @($d.movies)) {
+            foreach ($m in $ordered) {
                 foreach ($pick in @($m.hls_h264, $m.dash_h264)) {
                     $u = [string]$pick
                     if ($u -ne '' -and $streams -notcontains $u) { $streams += $u }
@@ -501,7 +561,19 @@ function Get-SaStoreInfo {
         $ctrl = 'none'
         try { if ([string]$d.controller_support -ne '') { $ctrl = ([string]$d.controller_support).ToLower() } } catch { }
 
+        # Every video in the store's own order, for Pick Steam Trailers.
+        $movies = @()
+        try {
+            foreach ($m in @($d.movies)) {
+                if ($null -eq $m) { continue }
+                $mp4 = ''; foreach ($c in @($m.mp4.'480', $m.mp4.max, $m.webm.'480', $m.webm.max)) { if ([string]$c -ne '') { $mp4 = [string]$c; break } }
+                $hls = ''; foreach ($c in @($m.hls_h264, $m.dash_h264)) { if ([string]$c -ne '') { $hls = [string]$c; break } }
+                $movies += [pscustomobject]@{ Id = [string]$m.id; Name = [string]$m.name; Thumb = [string]$m.thumbnail; Mp4 = $mp4; Stream = $hls }
+            }
+        } catch { }
+
         return [pscustomobject]@{
+            Movies      = $movies
             Type        = $type
             Categories  = $cats
             Controller  = $ctrl
@@ -562,9 +634,9 @@ function Update-SaGameInfoCache {
 # to offer fetching artwork at the end of Steam setup. The logo does not
 # count on its own, because some games simply have none on Steam.
 function Test-SaArtworkMissing {
-    param([string]$Root, [string]$TileName)
+    param([string]$Root, [string]$TileName, [string]$System = 'steam')
     try {
-        $romsDir = Join-Path $Root 'roms\steam'
+        $romsDir = Join-Path $Root ('roms\' + $System)
         foreach ($f in @(('images\' + $TileName + '-thumb.jpg'), ('images\' + $TileName + '-image.jpg'), ('videos\' + $TileName + '-video.mp4'))) {
             if (-not (Test-Path -LiteralPath (Join-Path $romsDir $f))) { return $true }
         }
@@ -584,7 +656,8 @@ function Get-SaGameArtwork {
         [string]$AppId,
         [string]$TileName,
         [switch]$Force,
-        [switch]$NoVideo
+        [switch]$NoVideo,
+        [string]$System = 'steam'
     )
 
     $got     = @()
@@ -592,12 +665,12 @@ function Get-SaGameArtwork {
     $failed  = @()
     $notes   = @()
 
-    $romsDir   = Join-Path $Root 'roms\steam'
+    $romsDir   = Join-Path $Root ('roms\' + $System)
     $imagesDir = Join-Path $romsDir 'images'
     $videosDir = Join-Path $romsDir 'videos'
 
     $info = $null
-    try { $info = Get-SaStoreInfo -AppId $AppId } catch { $script:SaStoreError = $_.Exception.Message }
+    try { $info = Get-SaStoreInfo -AppId $AppId -PreferMovie (Get-SaTrailerPick -Root $Root -AppId $AppId) } catch { $script:SaStoreError = $_.Exception.Message }
     if ($null -eq $info -and $script:SaStoreError -ne '') { $notes += ('store: ' + $script:SaStoreError) }
 
     $assets = @{}
@@ -701,6 +774,7 @@ function Get-SaGameArtwork {
         Failed  = $failed
         Notes   = $notes
         Info    = $info
+        System  = $System
     }
 }
 
@@ -719,13 +793,14 @@ function Update-SaGameList {
     param(
         [string]$Root,
         [object[]]$Results,
-        [switch]$Force
+        [switch]$Force,
+        [string]$System = 'steam'
     )
 
     $summary = [pscustomobject]@{ Ok = $false; Updated = 0; Message = '' }
 
     try {
-        $romsDir = Join-Path $Root 'roms\steam'
+        $romsDir = Join-Path $Root ('roms\' + $System)
         if (-not (Test-Path -LiteralPath $romsDir)) {
             $summary.Message = 'There is no Steam shelf folder yet.'
             return $summary
@@ -756,7 +831,7 @@ function Update-SaGameList {
         # holding every scrape this shelf has ever had.
         if (Test-Path -LiteralPath $listPath) {
             try {
-                $bdir = Join-Path $Root ('_Wizard\Backups\Archive\steam-gamelist_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss'))
+                $bdir = Join-Path $Root ('_Wizard\Backups\Archive\' + $System + '-gamelist_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss'))
                 New-Item -ItemType Directory -Path $bdir -Force | Out-Null
                 Copy-Item -LiteralPath $listPath -Destination (Join-Path $bdir 'gamelist.xml') -Force
             }

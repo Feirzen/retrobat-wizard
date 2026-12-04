@@ -1064,7 +1064,7 @@ function Set-SteamDriveOwner {
 # redistributable or a DLC, never anything steam-hidden.txt keeps out.
 # Returns the same objects as Get-SteamGamesInLibrary.
 function Get-SteamCandidateGames {
-    param([string]$Root, [string]$Mode = 'owner')
+    param([string]$Root, [string]$Mode = 'owner', [switch]$IgnoreHidden)
     $out = @()
     try {
         $libs = @()
@@ -1077,7 +1077,8 @@ function Get-SteamCandidateGames {
             }
         }
 
-        $hidden = @(Get-SteamHiddenPatterns -Root $Root) + $script:SteamNeverTiles
+        if ($IgnoreHidden) { $hidden = @($script:SteamNeverTiles) }
+        else { $hidden = @(Get-SteamHiddenPatterns -Root $Root) + $script:SteamNeverTiles }
         $info = Get-SteamGameInfo -Root $Root
         $seen = @{}
         foreach ($l in $libs) {
@@ -1313,6 +1314,228 @@ function Move-SteamShortcutsFromOldSystem {
 }
 
 # ---------------------------------------------------------------------------
+#  SHELVES OF THEIR OWN (2026-11-22)
+#
+#  Some Steam games read better on a shelf of their own than mixed in with
+#  everything else on the Steam shelf. Steven's Jackbox games are the first:
+#  the ten Party Packs and the Megapicker live on a "Jackbox" shelf, and the
+#  Steam shelf stays free of them.
+#
+#  _Wizard\Settings\steam\steam-shelves.txt says which, one line each:
+#        The Jackbox* = jackbox
+#  A * matches anything. The right side is the RetroBat system the games go
+#  to. A shelf is only used when RetroBat really has that system (an
+#  es_systems_<name>.cfg next to es_systems.cfg, or one of RetroBat's own
+#  systems in es_systems.cfg, like windows), so a
+#  typo or a missing file can never make games disappear: they simply stay on
+#  the Steam shelf. No file at all means no shelves, which is how every other
+#  drive starts.
+#
+#  steam-hidden.txt still decides what stays off the STEAM shelf. A shelf
+#  takes its games from everything installed, hidden or not, so "The Jackbox
+#  Party Pack*" can be hidden from Steam and still show on the Jackbox shelf.
+# ---------------------------------------------------------------------------
+$script:SteamShelvesFile = '_Wizard\Settings\steam\steam-shelves.txt'
+
+function Get-SteamShelves {
+    param([string]$Root)
+    $out = @()
+    try {
+        $f = Join-Path $Root $script:SteamShelvesFile
+        if (-not (Test-Path -LiteralPath $f)) { return @() }
+        $esDir = Join-Path $Root 'emulationstation\.emulationstation'
+        # RetroBat's own systems count too (the Windows shelf, say), read once.
+        $stock = ''
+        try { $stock = [System.IO.File]::ReadAllText((Join-Path $esDir 'es_systems.cfg')) } catch { }
+        foreach ($raw in @([System.IO.File]::ReadAllLines($f))) {
+            $t = $raw.Trim()
+            if ($t -eq '' -or $t.StartsWith(';') -or $t.StartsWith('#')) { continue }
+            $eq = $t.LastIndexOf('=')
+            if ($eq -lt 1) { continue }
+            $pat = $t.Substring(0, $eq).Trim()
+            $sys = $t.Substring($eq + 1).Trim().ToLower()
+            if ($pat -eq '' -or $sys -notmatch '^[a-z0-9_\-]{1,30}$' -or $sys -eq 'steam') { continue }
+            $known = (Test-Path -LiteralPath (Join-Path $esDir ('es_systems_' + $sys + '.cfg'))) -or
+                     ($stock -match ('(?i)<name>\s*' + [regex]::Escape($sys) + '\s*</name>'))
+            if (-not $known) { continue }
+            $dir = Join-Path $Root ('roms\' + $sys)
+            if (-not (Test-Path -LiteralPath $dir)) {
+                try { New-Item -ItemType Directory -Path $dir -Force -ErrorAction Stop | Out-Null } catch { continue }
+            }
+            $out += [pscustomobject]@{ Pattern = $pat; System = $sys; Dir = $dir }
+        }
+    }
+    catch { }
+    return $out
+}
+
+function Get-SteamShelfFor {
+    param([string]$Name, $Shelves)
+    try {
+        foreach ($sf in @($Shelves)) { if ($Name -like $sf.Pattern) { return $sf } }
+    } catch { }
+    return $null
+}
+
+# The first time a game moves from the Steam shelf to its own shelf, bring its
+# pictures, trailer, .gameexe and game-list entry (play count included) along,
+# so nothing has to be fetched again. Copies only; the Steam shelf's copies
+# stay where they are. Never throws.
+function Copy-SteamShelfExtras {
+    param([string]$Root, [string]$Dir, [string]$Tile)
+    try {
+        $src = Join-Path $Root $script:SteamRomsDir
+        $ge = Join-Path $src ($Tile + '.gameexe')
+        $geTo = Join-Path $Dir ($Tile + '.gameexe')
+        if ((Test-Path -LiteralPath $ge) -and -not (Test-Path -LiteralPath $geTo)) { Copy-Item -LiteralPath $ge -Destination $geTo -Force }
+        foreach ($sub in @('images', 'videos')) {
+            $from = Join-Path $src $sub
+            if (-not (Test-Path -LiteralPath $from)) { continue }
+            $to = Join-Path $Dir $sub
+            foreach ($f in @(Get-ChildItem -LiteralPath $from -File -ErrorAction SilentlyContinue | Where-Object { $_.Name.StartsWith($Tile + '-') })) {
+                if (-not (Test-Path -LiteralPath $to)) { New-Item -ItemType Directory -Path $to -Force | Out-Null }
+                $dest = Join-Path $to $f.Name
+                if (-not (Test-Path -LiteralPath $dest)) { Copy-Item -LiteralPath $f.FullName -Destination $dest -Force }
+            }
+        }
+        $srcList = Join-Path $src 'gamelist.xml'
+        if (-not (Test-Path -LiteralPath $srcList)) { return }
+        $want = './' + $Tile + '.url'
+        $sx = New-Object System.Xml.XmlDocument
+        $sx.Load($srcList)
+        $node = $null
+        foreach ($g in @($sx.SelectNodes('/gameList/game'))) {
+            $pn = $g.SelectSingleNode('path')
+            if ($null -ne $pn -and $pn.InnerText -eq $want) { $node = $g; break }
+        }
+        if ($null -eq $node) { return }
+        $dstList = Join-Path $Dir 'gamelist.xml'
+        $dx = New-Object System.Xml.XmlDocument
+        if (Test-Path -LiteralPath $dstList) { $dx.Load($dstList) }
+        else { [void]$dx.AppendChild($dx.CreateXmlDeclaration('1.0', $null, $null)); [void]$dx.AppendChild($dx.CreateElement('gameList')) }
+        foreach ($g in @($dx.SelectNodes('/gameList/game'))) {
+            $pn = $g.SelectSingleNode('path')
+            if ($null -ne $pn -and $pn.InnerText -eq $want) { return }
+        }
+        [void]$dx.DocumentElement.AppendChild($dx.ImportNode($node, $true))
+        $ws = New-Object System.Xml.XmlWriterSettings
+        $ws.Indent = $true; $ws.IndentChars = "`t"; $ws.Encoding = New-Object System.Text.UTF8Encoding($false)
+        $w = [System.Xml.XmlWriter]::Create($dstList, $ws)
+        try { $dx.Save($w) } finally { $w.Close() }
+    }
+    catch { }
+}
+
+# Puts each shelf's games on it. Returns a few words for the log, or ''.
+function Sync-SteamShelves {
+    param([string]$Root, $Shelves, [string]$Mode = '', [string[]]$Unpicked = @())
+    $words = @()
+    try {
+        $cands = @(Get-SteamCandidateGames -Root $Root -Mode $Mode -IgnoreHidden)
+        # One pass per shelf, even when several lines point at the same one
+        # (three lines say "= windows").
+        $seenSys = @{}
+        foreach ($sf in @($Shelves)) {
+            if ($seenSys.ContainsKey($sf.System)) { continue }
+            $seenSys[$sf.System] = $true
+            $wanted = @()
+            foreach ($g in $cands) {
+                if (@($Unpicked) -contains $g.AppId) { continue }
+                if ($null -eq (Get-SteamShelfFor -Name $g.Name -Shelves $Shelves)) { continue }
+                if ((Get-SteamShelfFor -Name $g.Name -Shelves $Shelves).System -ne $sf.System) { continue }
+                $tile = ConvertTo-SafeShortcutName -Name $g.Name
+                $wanted += ($tile + '.url')
+                $full = Join-Path $sf.Dir ($tile + '.url')
+                $ok = $false
+                if (Test-Path -LiteralPath $full) {
+                    try { $ok = ([System.IO.File]::ReadAllText($full) -match ('(?i)steam://rungameid/' + [regex]::Escape($g.AppId) + '(\D|$)')) } catch { }
+                }
+                if (-not $ok) { [void](Write-SteamShortcutFile -Path $full -AppId $g.AppId) }
+                Copy-SteamShelfExtras -Root $Root -Dir $sf.Dir -Tile $tile
+            }
+            foreach ($e in @(Get-ChildItem -LiteralPath $sf.Dir -Filter '*.url' -File -ErrorAction SilentlyContinue)) {
+                if ($wanted -contains $e.Name) { continue }
+                if (Test-OurSteamShortcut -Path $e.FullName) { [void](Move-SteamShortcutToParked -Root $Root -Path $e.FullName) }
+            }
+            $words += ('{0} on the {1} shelf.' -f $wanted.Count, $sf.System)
+        }
+    }
+    catch { $words += ('shelves: ' + $_.Exception.Message) }
+    return ($words -join ' ')
+}
+
+# Every Steam game that should get pictures, and the shelf each sits on:
+# the Steam shelf's games (Get-SteamWantedGames) plus every game a shelf of
+# its own takes (the Jackbox packs). Get Steam Artwork, Connect Steam's
+# picture page and Pick Steam Trailers all use this one list (2026-11-25).
+# Returns objects: Game (AppId, Name), System ('steam', 'jackbox', ...).
+function Get-SteamArtworkTargets {
+    param([string]$Root)
+    $out = @()
+    try {
+        $shelves = @(Get-SteamShelves -Root $Root)
+        $seen = @{}
+        foreach ($g in @(Get-SteamWantedGames -Root $Root)) {
+            if ($null -ne (Get-SteamShelfFor -Name $g.Name -Shelves $shelves)) { continue }
+            $seen[[string]$g.AppId] = $true
+            $out += [pscustomobject]@{ Game = $g; System = 'steam' }
+        }
+        if ($shelves.Count -gt 0) {
+            $st = Get-SteamProfileState -Root $Root
+            if ($st.Connected) {
+                foreach ($g in @(Get-SteamCandidateGames -Root $Root -Mode $st.Mode -IgnoreHidden)) {
+                    if ($seen.ContainsKey([string]$g.AppId) -or @($st.Unpicked) -contains $g.AppId) { continue }
+                    $sf = Get-SteamShelfFor -Name $g.Name -Shelves $shelves
+                    if ($null -eq $sf) { continue }
+                    $seen[[string]$g.AppId] = $true
+                    $out += [pscustomobject]@{ Game = $g; System = $sf.System }
+                }
+            }
+        }
+    }
+    catch { }
+    return $out
+}
+
+# ---------------------------------------------------------------------------
+#  STEAM WAITING QUIETLY IN THE BACKGROUND (2026-11-22)
+#
+#  When a Steam game is picked and Steam is NOT running, Steam has to start
+#  from cold: sign-in check, update check, news window, all mouse-only. And
+#  because RetroBat started it, RetroBat also KILLS it the moment the game
+#  closes (emulatorLauncher.log: "Steam will be killed if not running
+#  before"), often before Steam has finished uploading the save. That is the
+#  "cloud sync error" flag (fmvv9xqib).
+#
+#  So PLAY starts Steam ahead of time, silently (-silent: straight to the
+#  tray, no window). By the time a game is picked Steam is ready, nothing
+#  pops up, and RetroBat leaves it running when the game ends, so cloud saves
+#  always finish. Only on a computer where Steam is connected, only when it
+#  is not already running, and never waits: the launch is not slowed at all.
+#  Turn it off for one computer with "warm = no" in its [steam] section.
+# ---------------------------------------------------------------------------
+function Start-SteamQuietly {
+    param([string]$Root)
+    try {
+        $state = Get-SteamProfileState -Root $Root
+        if (-not $state.Connected) { return 'not connected here' }
+        $f = Get-SteamProfileFile -Root $Root
+        if ($f -ne '') {
+            $in = $false
+            foreach ($raw in @([System.IO.File]::ReadAllLines($f))) {
+                $l = $raw.Trim()
+                if ($l.StartsWith('[')) { $in = ($l -ieq '[steam]'); continue }
+                if ($in -and $l -imatch '^warm\s*=\s*(no|off|false|0)\b') { return 'switched off for this computer' }
+            }
+        }
+        if (Test-SteamRunning) { return 'already running' }
+        if (Start-SteamClient -Root $Root -Arguments @('-silent')) { return 'started quietly' }
+        return 'Steam not found'
+    }
+    catch { return ('failed - ' + $_.Exception.Message) }
+}
+
+# ---------------------------------------------------------------------------
 #  THE ONE THAT RUNS EVERY LAUNCH.
 #
 #  Makes roms\windows match this computer's [steam] setting:
@@ -1361,6 +1584,13 @@ function Sync-SteamSystem {
                     if (Move-SteamShortcutToParked -Root $Root -Path $e.FullName) { $summary.Parked++ }
                 }
             }
+            foreach ($sf in @(Get-SteamShelves -Root $Root)) {
+                foreach ($e in @(Get-ChildItem -LiteralPath $sf.Dir -Filter '*.url' -File -ErrorAction SilentlyContinue)) {
+                    if (Test-OurSteamShortcut -Path $e.FullName) {
+                        if (Move-SteamShortcutToParked -Root $Root -Path $e.FullName) { $summary.Parked++ }
+                    }
+                }
+            }
             [void](Set-SteamShortcutIndex -Root $Root -Names @())
             $summary.Message = 'Steam is not connected on this computer, so no Steam games are shown.'
             return $summary
@@ -1370,6 +1600,13 @@ function Sync-SteamSystem {
         # so this, the setup window and the artwork fetcher never disagree.
         $games  = @(Get-SteamWantedGames -Root $Root)
         $summary.Hidden = @(Get-SteamCandidateGames -Root $Root -Mode $state.Mode).Count - $games.Count
+
+        # Games with a shelf of their own (steam-shelves.txt) never get a
+        # Steam-shelf tile; Sync-SteamShelves below gives them theirs.
+        $shelves = @(Get-SteamShelves -Root $Root)
+        if ($shelves.Count -gt 0) {
+            $games = @($games | Where-Object { $null -eq (Get-SteamShelfFor -Name $_.Name -Shelves $shelves) })
+        }
 
         # Work out every file we want BEFORE touching anything, so the parked
         # folder can be emptied first. Writing first would make every un-park a
@@ -1424,6 +1661,10 @@ function Sync-SteamSystem {
         [void](Set-SteamShortcutIndex -Root $Root -Names $wantedFiles)
         $summary.Shown = $wantedFiles.Count
         $summary.Message = ('{0} Steam game(s) showing in RetroBat.' -f $wantedFiles.Count)
+        if ($shelves.Count -gt 0) {
+            $sh = Sync-SteamShelves -Root $Root -Shelves $shelves -Mode $state.Mode -Unpicked @($state.Unpicked)
+            if ($sh -ne '') { $summary.Message += (' ' + $sh) }
+        }
         if ($summary.Hidden -gt 0) {
             $summary.Message += (' {0} more downloaded but not chosen for this computer.' -f $summary.Hidden)
         }

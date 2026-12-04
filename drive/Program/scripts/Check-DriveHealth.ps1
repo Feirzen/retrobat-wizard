@@ -629,6 +629,14 @@ try {
             }
         }
 
+        # console loading videos (2026-11-30): system\loadingscreens, levelled like the intros
+        $loadDir = Join-Path $Root 'system\loadingscreens'
+        if (Test-Path $loadDir) {
+            foreach ($v in @(Get-ChildItem -Path $loadDir -File -Include *.mp4,*.webm,*.mkv -Recurse -ErrorAction SilentlyContinue)) {
+                if (-not $checkedSet.ContainsKey((Get-VolKey $v $tIntro))) { $unlevelled += "loading  $($v.Name)"; $unlevelledCount++ }
+            }
+        }
+
         # menu videos: re-validate every theme entry already on the list
         $staleMenu = 0
         foreach ($key in $checkedSet.Keys) {

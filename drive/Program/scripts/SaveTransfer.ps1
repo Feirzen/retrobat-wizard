@@ -35,6 +35,30 @@ $script:StSkipRe = @(
 
 function Get-StSavesDir([string]$Root) { return [System.IO.Path]::Combine($Root, 'saves') }
 
+# (2026-12-02, second save audit) PC ports and a few emulators keep their saves
+# beside the program, not in saves\. They travel too, as ports/<folder>/...
+# Same list as SaveIndex.ps1's SaveExtraRoots (this file runs on its own).
+$script:StPortDirs = @('emulators\soh\Save', 'emulators\2ship\Save', 'emulators\2ship\saves', 'emulators\starship\Save',
+    'emulators\ghostship\Save', 'emulators\sonic3air\savedata', 'emulators\supermodel\NVRAM', 'emulators\bigpemu\userdata')
+
+# Writes one zip entry to $To, but only inside $Base, and never half-written:
+# into a file beside it first, then swapped in.
+function Write-StEntry($Entry, [string]$To, [string]$Base) {
+    $full = [System.IO.Path]::GetFullPath($To)
+    $b = [System.IO.Path]::GetFullPath($Base).TrimEnd('\') + '\'
+    if (-not $full.StartsWith($b, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+    $dir = [System.IO.Path]::GetDirectoryName($full)
+    if (-not (Test-Path -LiteralPath $dir)) { [void](New-Item -ItemType Directory -Path $dir -Force) }
+    $tmp = $full + '.importing'
+    $in = $Entry.Open()
+    try { $out = [System.IO.File]::Create($tmp); try { $in.CopyTo($out) } finally { $out.Close() } } finally { $in.Close() }
+    if ((Get-Item -LiteralPath $tmp).Length -ne $Entry.Length) { Remove-Item -LiteralPath $tmp -Force; throw ('the copy of ' + $Entry.FullName + ' was incomplete') }
+    if (Test-Path -LiteralPath $full) { [System.IO.File]::Delete($full) }
+    [System.IO.File]::Move($tmp, $full)
+    try { [System.IO.File]::SetLastWriteTime($full, $Entry.LastWriteTime.DateTime) } catch { }
+    return $true
+}
+
 function Test-StSkip([string]$Rel) {
     $r = $Rel.Replace('/', '\')
     foreach ($re in $script:StSkipRe) { if ($r -match $re) { return $true } }
@@ -62,12 +86,22 @@ function Export-RetroBatSaves([string]$Root, [string]$OutFile, [string]$Note = '
                 $rel = $f.FullName.Substring($base.Length).TrimStart('\', '/')
                 if (-not (Test-StSkip $rel)) { [void]$todo.Add(@($f, $rel)) }
             }
+            foreach ($pd in $script:StPortDirs) {
+                $pfull = [System.IO.Path]::Combine($Root, $pd)
+                if (-not (Test-Path -LiteralPath $pfull)) { continue }
+                foreach ($f in @(Get-ChildItem -LiteralPath $pfull -Recurse -File -Force -ErrorAction SilentlyContinue)) {
+                    $prel = $f.FullName.Substring($pfull.TrimEnd('\').Length).TrimStart('\')
+                    [void]$todo.Add(@($f, ('PORT|' + $pd + '|' + $prel)))
+                }
+            }
             foreach ($pair in $todo) {
                 $f = $pair[0]; $rel = $pair[1]
                 if ($null -ne $Progress -and ($n % 25 -eq 0)) { try { & $Progress $n $todo.Count } catch { } }
                 # Fastest: saves are small and mostly already packed; the
                 # slower setting saved almost no space for a lot more time.
-                $entry = $zip.CreateEntry(('saves/' + $rel.Replace('\', '/')), [System.IO.Compression.CompressionLevel]::Fastest)
+                if ($rel.StartsWith('PORT|')) { $pp = $rel.Split('|'); $ename = 'ports/' + $pp[1].Replace('\', '/') + '/' + $pp[2].Replace('\', '/') }
+                else { $ename = 'saves/' + $rel.Replace('\', '/') }
+                $entry = $zip.CreateEntry($ename, [System.IO.Compression.CompressionLevel]::Fastest)
                 $entry.LastWriteTime = $f.LastWriteTime
                 $es = $entry.Open()
                 try { $in = [System.IO.File]::Open($f.FullName, 'Open', 'Read', 'ReadWrite'); try { $in.CopyTo($es) } finally { $in.Close() } } finally { $es.Close() }
@@ -110,17 +144,25 @@ function Import-RetroBatSaves([string]$Root, [string]$Ws, [string]$ZipFile) {
         $n = 0
         foreach ($e in $zip.Entries) {
             $name = [string]$e.FullName
-            if (-not $name.StartsWith('saves/') -or $name.EndsWith('/')) { continue }
-            $rel = $name.Substring(6)
-            if ($rel -match '(^|/)\.\.(/|$)' -or $rel -match '^[A-Za-z]:' -or $rel.StartsWith('/')) { continue }   # never outside saves
-            if (Test-StSkip $rel) { continue }
-            $to = [System.IO.Path]::Combine($dest, $rel.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
-            $dir = [System.IO.Path]::GetDirectoryName($to)
-            if (-not (Test-Path -LiteralPath $dir)) { [void](New-Item -ItemType Directory -Path $dir -Force) }
-            $in = $e.Open()
-            try { $out = [System.IO.File]::Create($to); try { $in.CopyTo($out) } finally { $out.Close() } } finally { $in.Close() }
-            try { [System.IO.File]::SetLastWriteTime($to, $e.LastWriteTime.DateTime) } catch { }
-            $n++
+            if ($name.EndsWith('/')) { continue }
+            if ($name.Contains('\') -or $name -match '(^|/)\.\.(/|$)' -or $name -match ':') { continue }   # never outside its folder
+            if ($name.StartsWith('saves/')) {
+                $rel = $name.Substring(6)
+                if ($rel.StartsWith('/')) { continue }
+                if (Test-StSkip $rel) { continue }
+                $to = [System.IO.Path]::Combine($dest, $rel.Replace('/', '\'))
+                if (Write-StEntry $e $to $dest) { $n++ }
+            }
+            elseif ($name.StartsWith('ports/')) {
+                foreach ($pd in $script:StPortDirs) {
+                    $pre = 'ports/' + $pd.Replace('\', '/') + '/'
+                    if (-not $name.StartsWith($pre, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+                    $pbase = [System.IO.Path]::Combine($Root, $pd)
+                    $to = [System.IO.Path]::Combine($pbase, $name.Substring($pre.Length).Replace('/', '\'))
+                    if (Write-StEntry $e $to $pbase) { $n++ }
+                    break
+                }
+            }
         }
         $msg = ("Done: {0} save file(s) put in place." -f $n)
         if ($undo -ne '') { $msg += (" The saves that were here before are kept in _Wizard\Backups\Archive\{0}; importing that file puts them back." -f [System.IO.Path]::GetFileName($undo)) }

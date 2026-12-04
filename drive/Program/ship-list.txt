@@ -34,6 +34,8 @@ admin Program/scripts/AdminEngine.ps1
 admin Program/scripts/AdminUI.ps1
 code  Program/scripts/*.ps1
 code  Program/scripts/*.vbs
+; (2026-11-30) the C# the scripts compile at run time: the logo outlines and the couch keyboard
+code  Program/scripts/*.cs
 
 code  Program/wizard/*.ps1
 code  Program/wizard/*.vbs
@@ -71,6 +73,10 @@ seed  Settings/controllers.ini
 seed  Settings/couch-mouse.txt
 seed  Settings/game-settings.ini
 seed  Settings/maximize-windows.txt
+; (2026-11-30, Steven: friends' setups as close to his as possible) his choices as a
+; starting point, only where a setup has none of its own yet
+seed  Settings/logo-glow.txt
+seed  Settings/family-suggest.txt
 
 ; THE BRIDGE (3.2). A drive updating from 3.1 still has every launcher
 ; (PLAY, the wizard button, desktop icons) pointing at

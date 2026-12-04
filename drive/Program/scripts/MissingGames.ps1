@@ -23,7 +23,8 @@
 # console itself reads that type.
 $script:MgNotGames = @('.txt', '.xml', '.nfo', '.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.mkv', '.avi', '.pdf',
     '.srm', '.sav', '.state', '.cfg', '.ini', '.dat', '.db', '.bak', '.log', '.url', '.lnk', '.md', '.json', '.old', '.tmp',
-    '.sfv', '.md5', '.sha1', '.ds_store', '.ips', '.bps', '.ups', '.xdelta', '.cht', '.dll', '.exe', '.bat', '.vbs', '.ps1')
+    '.sfv', '.md5', '.sha1', '.ds_store', '.ips', '.bps', '.ups', '.xdelta', '.cht', '.dll', '.exe', '.bat', '.vbs', '.ps1',
+    '.webm', '.mov', '.svg', '.ico', '.ttf', '.otf', '.gameexe')
 # Folders RetroBat keeps beside the games (art, videos ...): never looked in.
 $script:MgSkipDirs = @('images', 'videos', 'manuals', 'media', 'downloaded_images', 'downloaded_videos', 'marquees', 'thumbnails',
     'screenshots', 'saves', 'snap', 'snaps', 'boxart', 'covers', 'fanart', 'wheel', 'titles', 'maps', 'music', 'bezels')
@@ -39,6 +40,52 @@ function Get-MgReferenced([string]$Folder) {
         } catch { }
     }
     return $ref
+}
+
+# (2026-11-30, Steven: "make it ignore some of these ... they're not actually
+# orphaned, it just doesn't realize") Things that belong to a game beside them:
+#   - named inside a small launcher file in the same console folder (an .m3u
+#     pointing into an Xbox 360 XBLA folder, a .game, .bat, .libretro, .url)
+#   - sharing a name with a game file beside it (xrick\ beside xrick.libretro)
+#   - a console's own data folders (Half-Life's game folders and .pak files,
+#     Singe's Framework folders)
+# and anything you marked "Not orphaned" (Settings\orphans-ignore.txt).
+$script:MgOwnData = @{
+    'halflife' = @{ Dirs = '.*'; Exts = @('.pak', '.pk3', '.wad', '.bsp') }
+    'singe'    = @{ Dirs = '^framework'; Exts = @() }
+}
+function Get-MgSideText([string]$Folder) {
+    $sb = New-Object System.Text.StringBuilder
+    foreach ($f in @(Get-ChildItem -LiteralPath $Folder -File -Force -ErrorAction SilentlyContinue)) {
+        if ($f.Length -gt 65536) { continue }
+        if (@('.m3u', '.game', '.bat', '.cmd', '.libretro', '.url', '.gameexe', '.scummvm', '.xbox360', '.ps3', '.txt', '.json', '.cfg', '.ini') -notcontains $f.Extension.ToLower()) { continue }
+        try { [void]$sb.Append([System.IO.File]::ReadAllText($f.FullName).ToLower()).Append("`n") } catch { }
+    }
+    return $sb.ToString()
+}
+function Test-MgBelongs([string]$Path, [string]$ConsoleFolder, [string]$Sys, [string]$SideText, $Exts) {
+    $name = [System.IO.Path]::GetFileName($Path.TrimEnd([char]92, [char]47))
+    $isDir = Test-Path -LiteralPath $Path -PathType Container
+    $stem = $(if ($isDir) { $name } else { [System.IO.Path]::GetFileNameWithoutExtension($name) })
+    if ($SideText -ne '' -and $SideText.Contains($name.ToLower())) { return $true }
+    $parent = Split-Path $Path -Parent
+    foreach ($sib in @(Get-ChildItem -LiteralPath $parent -File -Force -ErrorAction SilentlyContinue)) {
+        # only a sibling RetroBat lists (a game or launcher file), not a picture or a note
+        $sx = $sib.Extension.ToLower()
+        if ($sib.FullName -ne $Path -and [System.IO.Path]::GetFileNameWithoutExtension($sib.Name) -eq $stem -and (@($Exts) -contains $sx -or @('.m3u', '.game', '.libretro', '.url', '.bat', '.lnk') -contains $sx)) { return $true }
+    }
+    $own = $script:MgOwnData[$Sys.ToLower()]
+    if ($null -ne $own) {
+        if ($isDir -and $name -match $own.Dirs) { return $true }
+        if (-not $isDir -and $own.Exts -contains [System.IO.Path]::GetExtension($name).ToLower()) { return $true }
+    }
+    return $false
+}
+function Get-MgIgnoreFile([string]$Ws) { return (Join-LibPath $Ws 'Settings\orphans-ignore.txt') }
+function Add-MgIgnore([string]$Ws, [string]$Show) {
+    $f = Get-MgIgnoreFile $Ws
+    if (-not (Test-Path -LiteralPath $f)) { [System.IO.File]::WriteAllText($f, "; Things the orphaned games check leaves out (marked Not orphaned). One path from roms\ per line. Delete a line to see it again.`r`n") }
+    [System.IO.File]::AppendAllText($f, ($Show + "`r`n"))
 }
 
 # Every game file under a folder, skipping RetroBat's art folders and the
@@ -83,7 +130,7 @@ function Get-MgHiddenPaths([string]$GameList) {
 #   @{ Path; Show (the path from roms\); Console; Kind; Reason; Fix; To }
 #   Fix is '' (nothing to press), 'move' (To = the console folder) or 'unhide'.
 function Find-MissingGames([string]$Root, [string]$Ws) {
-    $res = @{ Items = @(); Consoles = 0; Message = ''; Family = 0 }
+    $res = @{ Items = @(); Consoles = 0; Message = ''; Family = 0; Belong = 0; Ignored = 0 }
     $roms = Join-LibPath $Root 'roms'
     if (-not (Test-Path -LiteralPath $roms)) { $res.Message = 'There is no roms folder.'; return $res }
     $systems = @(Get-LibSystems $Root)
@@ -119,7 +166,7 @@ function Find-MissingGames([string]$Root, [string]$Ws) {
         if ($d.Name.StartsWith('.')) { continue }
         $sys = $byFolder[$d.FullName.TrimEnd('\', '/').ToLower()]
         if ($null -eq $sys) {
-            $n = @(Get-ChildItem -LiteralPath $d.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $script:MgNotGames -notcontains $_.Extension.ToLower() }).Count
+            $n = @(Get-ChildItem -LiteralPath $d.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $script:MgNotGames -notcontains $_.Extension.ToLower() -and $_.FullName -notmatch '[\\/](images|videos|manuals|media|marquees|thumbnails)[\\/]' }).Count
             if ($n -gt 0) {
                 [void]$items.Add(@{ Path = $d.FullName; Show = ($d.Name + '\'); Console = ''; Kind = 'nofolder'
                     Reason = ("No console in RetroBat uses a folder called '{0}', so its {1} file(s) never show. Check the name (for example gc should be gamecube), or move the games by hand." -f $d.Name, $n); Fix = ''; To = ''; ToFolder = '' })
@@ -131,7 +178,9 @@ function Find-MissingGames([string]$Root, [string]$Ws) {
         $ref = Get-MgReferenced $d.FullName
         $hidden = Get-MgHiddenPaths (Join-Path $d.FullName 'gamelist.xml')
         $cand = Get-MgCandidates $d.FullName $exts
+        $side = Get-MgSideText $d.FullName
         foreach ($fd in @($cand.Folders)) {
+            if (Test-MgBelongs $fd.Dir.FullName $d.FullName $sys.Name $side $exts) { $res.Belong++; continue }
             [void]$items.Add(@{ Path = $fd.Dir.FullName; Show = ((& $show $fd.Dir.FullName) + '\'); Console = $sys.Name; Kind = 'nogame'
                 Reason = ('A folder with {0} file(s), none of a type {1} reads ({2}).' -f $fd.Count, $sys.FullName, (($exts | Select-Object -First 8) -join ' ')); Fix = ''; To = ''; ToFolder = '' })
         }
@@ -153,6 +202,7 @@ function Find-MissingGames([string]$Root, [string]$Ws) {
                 continue
             }
             if ($script:MgNotGames -contains $ext) { continue }
+            if (Test-MgBelongs $f.FullName $d.FullName $sys.Name $side $exts) { $res.Belong++; continue }
             if ($sys.Name -eq 'scummvm' -and @('.iso', '.bin', '.cue') -contains $ext) {
                 [void]$items.Add(@{ Path = $f.FullName; Show = (& $show $f.FullName); Console = $sys.Name; Kind = 'scummvm'
                     Reason = 'A ScummVM disc needs a small .scummvm file beside it saying which game it is. Drag the disc onto _Wizard\Buttons\Add-ScummVM-Disc.bat and it makes one.'; Fix = ''; To = ''; ToFolder = '' })
@@ -165,9 +215,18 @@ function Find-MissingGames([string]$Root, [string]$Ws) {
                 Fix = $(if ($null -ne $to) { 'move' } else { '' }); To = $(if ($null -ne $to) { [string]$to.Name } else { '' }); ToFolder = $(if ($null -ne $to) { [string]$to.Folder } else { '' }) })
         }
     }
-    $res.Items = @($items)
-    $fam = $(if ($res.Family -gt 0) { (' ({0} more hidden by family-friendly on purpose, not listed.)' -f $res.Family) } else { '' })
-    $res.Message = $(if ($items.Count -eq 0) { ('Every game in {0} console folders shows in RetroBat.{1}' -f $res.Consoles, $fam) } else { ('{0} thing(s) RetroBat is not showing.{1}' -f $items.Count, $fam) })
+    $ign = @{}
+    $igf = Get-MgIgnoreFile $Ws
+    if (Test-Path -LiteralPath $igf) { foreach ($l in [System.IO.File]::ReadAllLines($igf)) { $t = $l.Trim(); if ($t -ne '' -and -not $t.StartsWith(';')) { $ign[$t.ToLower()] = $true } } }
+    $kept = @($items | Where-Object { -not $ign.ContainsKey(([string]$_.Show).ToLower()) })
+    $res.Ignored = $items.Count - $kept.Count
+    $res.Items = $kept
+    $extra = @()
+    if ($res.Family -gt 0) { $extra += ('{0} hidden by family-friendly on purpose' -f $res.Family) }
+    if ($res.Belong -gt 0) { $extra += ('{0} that belong to a game beside them' -f $res.Belong) }
+    if ($res.Ignored -gt 0) { $extra += ('{0} you marked Not orphaned' -f $res.Ignored) }
+    $fam = $(if ($extra.Count -gt 0) { ' (Not listed: ' + ($extra -join ', ') + '.)' } else { '' })
+    $res.Message = $(if ($kept.Count -eq 0) { ('No orphaned games: everything in {0} console folders shows in RetroBat.{1}' -f $res.Consoles, $fam) } else { ('{0} orphaned thing(s): on the drive, but RetroBat is not showing them.{1}' -f $kept.Count, $fam) })
     return $res
 }
 

@@ -1,4 +1,4 @@
 # retrobat-wizard ADMIN TOOLS. Built by publish.py from ship-list.txt.
-version	3.3.1
-code	2c2c48d5d9b852dd891dfd42242038dd2239e66f51f1556f1a4fd305d0c2228b	60768	Program/scripts/AdminEngine.ps1
-code	59891833f92245f385a13603d3cb5fbdcae457ccf8088957f309db0664678662	59128	Program/scripts/AdminUI.ps1
+version	3.4.0
+code	61648745cc477f7bf46ac67df2024a5b2bb48f9be0fb3c0d8bfee2aa2e92d0f6	63904	Program/scripts/AdminEngine.ps1
+code	7b9fb8b04ccb69c2624fd84ecb3027191fbea621d1aed6d47ca6f566118d159c	71310	Program/scripts/AdminUI.ps1

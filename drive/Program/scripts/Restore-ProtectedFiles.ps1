@@ -71,7 +71,7 @@ function Say([string]$msg, [string]$colour = 'Gray') {
 # This script lives in <RetroBat>\_Wizard\Program\scripts\
 $Root = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
 
-if (-not (Test-Path (Join-Path $Root 'retrobat.ini'))) {
+if (-not (Test-Path -LiteralPath (Join-Path $Root 'retrobat.ini'))) {
     Write-Host "ERROR: could not find retrobat.ini above this script." -ForegroundColor Red
     Write-Host "       Expected RetroBat at: $Root" -ForegroundColor Red
     Write-Host "       This script must stay in <RetroBat>\_Wizard\Program\scripts\." -ForegroundColor Red
@@ -133,7 +133,7 @@ if (Test-Path -LiteralPath $featuresLib) {
 }
 
 
-if (-not (Test-Path $MasterDir)) {
+if (-not (Test-Path -LiteralPath $MasterDir)) {
     Write-Host "ERROR: no master folder at _Wizard\Program\restore\." -ForegroundColor Red
     Write-Host "       Nothing to restore from." -ForegroundColor Red
     exit 1
@@ -328,7 +328,7 @@ Say ("  put back        : {0}" -f $restored) $(if ($restored) { 'Green' } else {
 Say ("  problems        : {0}" -f $problems) $(if ($problems) { 'Yellow' } else { 'Gray' })
 Say "---------------------------------------------------------------------------" 'DarkGray'
 
-if ($restored -gt 0 -and (Test-Path $backupDir)) {
+if ($restored -gt 0 -and (Test-Path -LiteralPath $backupDir)) {
     Say ""
     Say "What was replaced is kept in:" 'DarkGray'
     Say ("  _Wizard\Backups\Archive\protected-files_{0}\" -f $stamp) 'DarkGray'

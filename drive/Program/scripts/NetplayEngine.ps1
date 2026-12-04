@@ -199,3 +199,32 @@ function Set-EsStringSetting([string]$Root, [string]$Name, [string]$Value) {
     try { $x.Save($w) } finally { $w.Close() }
     return $true
 }
+
+# --- PS3 online (2026-11-30): RPCS3's own service, RPCN ----------------------
+# RetroBat has no setting for RPCS3's network, and leaves these lines of
+# config.yml alone, so they are written here once. A copy of config.yml goes
+# into _Wizard\Backups\Archive first.
+function Get-Rpcs3Exe([string]$Root) {
+    $p = [System.IO.Path]::Combine([System.IO.Path]::Combine([System.IO.Path]::Combine($Root, 'emulators'), 'rpcs3'), 'rpcs3.exe')
+    if (Test-Path -LiteralPath $p) { return $p }
+    return ''
+}
+function Get-Rpcs3Online([string]$Root) {
+    $cfg = [System.IO.Path]::Combine([System.IO.Path]::Combine([System.IO.Path]::Combine([System.IO.Path]::Combine($Root, 'emulators'), 'rpcs3'), 'config'), 'config.yml')
+    if (-not (Test-Path -LiteralPath $cfg)) { return $false }
+    $t = [System.IO.File]::ReadAllText($cfg)
+    return ($t -match '(?m)^\s+Internet enabled:\s*Connected\s*$' -and $t -match '(?m)^\s+PSN status:\s*RPCN\s*$')
+}
+function Set-Rpcs3Online([string]$Root, [string]$Ws) {
+    $cfg = [System.IO.Path]::Combine([System.IO.Path]::Combine([System.IO.Path]::Combine([System.IO.Path]::Combine($Root, 'emulators'), 'rpcs3'), 'config'), 'config.yml')
+    if (-not (Test-Path -LiteralPath $cfg)) { return 'RPCS3 has no config.yml yet. Start any PS3 game once, then try again.' }
+    $t = [System.IO.File]::ReadAllText($cfg)
+    $arch = [System.IO.Path]::Combine([System.IO.Path]::Combine($Ws, 'Backups'), 'Archive')
+    if (-not (Test-Path -LiteralPath $arch)) { New-Item -ItemType Directory -Path $arch -Force | Out-Null }
+    Copy-Item -LiteralPath $cfg -Destination ([System.IO.Path]::Combine($arch, ('rpcs3-config_{0}.yml' -f (Get-Date -Format 'yyyy-MM-dd_HHmmss')))) -Force
+    $t = [regex]::Replace($t, '(?m)^(\s+Internet enabled:)\s*\S+\s*$', '$1 Connected')
+    $t = [regex]::Replace($t, '(?m)^(\s+PSN status:)\s*\S+\s*$', '$1 RPCN')
+    $t = [regex]::Replace($t, '(?m)^(\s+UPNP Enabled:)\s*\S+\s*$', '$1 true')
+    [System.IO.File]::WriteAllText($cfg, $t)
+    return 'RPCS3 now goes online through RPCN. Make your free RPCN account inside RPCS3: Configuration > RPCN.'
+}

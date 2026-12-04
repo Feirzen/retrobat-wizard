@@ -13,6 +13,10 @@ Everything under `tools/` is for whoever publishes. Drives never read it.
 7. `python3 tools/publish.py latest . <version> <commit id> "note | note | note"`
    Commit and push. Drives see the new version from this moment.
 
+**Always bump the version for a fix** (3.4.1, never a second 3.4.0): a drive that went back from a version skips it, and only a strictly newer one is offered again. Keep the manifest format readable by the oldest engine still out there: no new kinds, paths ASCII and 200 characters at most.
+
+Videos (.mp4 .webm .mkv) never go in `package/wizard-package.zip` (they would push it past GitHub's 100 MB limit); the engine fetches them one at a time.
+
 `latest.ini` names a COMMIT, not a branch, so a drive can never download half
 of one version and half of another. Tags are not used.
 

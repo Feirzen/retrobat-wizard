@@ -132,6 +132,51 @@ function Set-AdminNameAnswer([string]$Ws, [string]$Id, [string]$Name, [bool]$App
     return (Set-AdminRepoFile $Ws "names/$Id.txt" ($word + ':' + (Get-SocialClean $Name 20)) "name $word for $Id")
 }
 
+# ---------------------------------------------------------------------------
+#  Everyone (2026-11-30, Steven: "see all profiles, edit/delete profiles, send
+#  messages to profiles"). A person's own drive rewrites players\<id>.json
+#  every few minutes, so an admin never edits that file. Instead:
+#    admin\messages.txt   id|when|from|to|text, to = a player id or "all".
+#                         Their helper pops it up once, their Social page
+#                         keeps it until they press Got it. Last 60 kept.
+#    admin\removed.txt    ids taken off everybody's lists (reversible; their
+#                         drive keeps its profile, games and saves)
+#    names\<id>.txt       "renamed:<name>": the name changes at their next
+#                         check-in, the same road as an approved name request
+# ---------------------------------------------------------------------------
+function Get-AdminRepoText([string]$Ws, [string]$Path) {
+    $repo = Get-SocialRepo $Ws
+    $r = Invoke-SocialApi $Ws 'GET' "https://api.github.com/repos/$repo/contents/$Path" '' 'application/vnd.github.raw'
+    if ($r.Status -eq 200) { return [string]$r.Body }
+    if ($r.Status -eq 404) { return '' }
+    return $null
+}
+function Send-AdminMessage([string]$Ws, [string]$FromId, [string]$To, [string]$Text) {
+    if ($To -ne 'all' -and $To -notmatch '^[a-z0-9]{10}$') { return $false }
+    $t = Get-SocialClean (($Text -replace '[\r\n|]+', ' ')) 300
+    if ($t -eq '') { return $false }
+    $cur = Get-AdminRepoText $Ws 'admin/messages.txt'
+    if ($null -eq $cur) { return $false }
+    $lines = @($cur -split "`r?`n" | Where-Object { $_.Trim() -ne '' -and -not $_.TrimStart().StartsWith(';') })
+    $lines += ('{0}|{1}|{2}|{3}|{4}' -f (New-SocialId), (Format-SocialTime (Get-SocialNowUtc)), $FromId, $To, $t)
+    if ($lines.Count -gt 60) { $lines = $lines[($lines.Count - 60)..($lines.Count - 1)] }
+    $head = '; Messages from the admins (Admin tab). id|when (UTC)|from|to (a player id, or all)|text'
+    return (Set-AdminRepoFile $Ws 'admin/messages.txt' ($head + "`n" + ($lines -join "`n") + "`n") 'admin message')
+}
+function Set-AdminRemoved([string]$Ws, [string]$Id, [bool]$Remove) {
+    if ($Id -notmatch '^[a-z0-9]{10}$') { return $false }
+    $cur = Get-AdminRepoText $Ws 'admin/removed.txt'
+    if ($null -eq $cur) { return $false }
+    $ids = @($cur -split '[\r\n, ]+' | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '^[a-z0-9]{10}$' } | Select-Object -Unique)
+    if ($Remove) { $ids = @($ids + $Id | Select-Object -Unique) } else { $ids = @($ids | Where-Object { $_ -ne $Id }) }
+    $head = '; Profiles an admin took off everybody''s friends lists (Admin tab). One id per line. Delete a line to bring them back.'
+    return (Set-AdminRepoFile $Ws 'admin/removed.txt' ($head + "`n" + ($ids -join "`n") + "`n") $(if ($Remove) { "removed $Id" } else { "brought back $Id" }))
+}
+function Set-AdminRename([string]$Ws, [string]$Id, [string]$Name) {
+    if ($Id -notmatch '^[a-z0-9]{10}$') { return $false }
+    return (Set-AdminRepoFile $Ws "names/$Id.txt" ('renamed:' + (Get-SocialClean $Name 20)) "admin renamed $Id")
+}
+
 # A password reset (2026-10-25): they can log in once without it and are
 # asked for a new one. Their wizard picks it up the next time it looks.
 function Set-AdminPwReset([string]$Ws, [string]$Id) {

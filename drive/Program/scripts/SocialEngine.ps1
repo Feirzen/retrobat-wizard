@@ -529,7 +529,7 @@ function Get-SocialPlayers([string]$Ws) {
     $owner, $name = $repo.Split('/')
     # One request for everything: players\ (the people), names\ (the admins'
     # answers to name requests) and admin\admins.txt (who the admins are).
-    $q = 'query { repository(owner: \"' + $owner + '\", name: \"' + $name + '\") { object(expression: \"HEAD:players\") { ... on Tree { entries { name object { ... on Blob { oid text byteSize } } } } } names: object(expression: \"HEAD:names\") { ... on Tree { entries { name object { ... on Blob { text byteSize } } } } } admins: object(expression: \"HEAD:admin/admins.txt\") { ... on Blob { text } } } }'
+    $q = 'query { repository(owner: \"' + $owner + '\", name: \"' + $name + '\") { object(expression: \"HEAD:players\") { ... on Tree { entries { name object { ... on Blob { oid text byteSize } } } } } names: object(expression: \"HEAD:names\") { ... on Tree { entries { name object { ... on Blob { text byteSize } } } } } admins: object(expression: \"HEAD:admin/admins.txt\") { ... on Blob { text } } messages: object(expression: \"HEAD:admin/messages.txt\") { ... on Blob { text } } removed: object(expression: \"HEAD:admin/removed.txt\") { ... on Blob { text } } } }'
     $r = Invoke-SocialApi $Ws 'POST' 'https://api.github.com/graphql' ('{"query":"' + $q + '"}')
     if ($r.Status -ne 200) {
         $res.Message = $(if ($r.Status -eq 0) { 'Could not reach GitHub.' } else { "GitHub said $($r.Status)." })
@@ -538,7 +538,9 @@ function Get-SocialPlayers([string]$Ws) {
     }
     try { $d = $r.Body | ConvertFrom-Json } catch { $res.Message = 'GitHub sent something unreadable.'; return $res }
     if ($d.errors) { $res.Message = 'GitHub refused the question.'; Write-SocialLog $Ws ("players: " + ($d.errors | ConvertTo-Json -Compress)); return $res }
+    $x = ConvertFrom-SocialExtras $d
     $list = New-Object System.Collections.ArrayList
+    $gone = New-Object System.Collections.ArrayList
     $obj = $null
     try { $obj = $d.data.repository.object } catch { }
     if ($null -ne $obj) {
@@ -546,19 +548,38 @@ function Get-SocialPlayers([string]$Ws) {
             if ([string]$e.name -notmatch '^[a-z0-9]{10}\.json$') { continue }
             if ($null -eq $e.object -or [int]$e.object.byteSize -gt 8192) { continue }
             $rec = ConvertFrom-SocialRecord ([string]$e.object.text) ([string]$e.object.oid)
-            if ($null -ne $rec -and ($rec.Id + '.json') -eq [string]$e.name) { [void]$list.Add($rec) }
+            if ($null -ne $rec -and ($rec.Id + '.json') -eq [string]$e.name) {
+                # taken off the lists by an admin (2026-11-30): kept apart, for the Admin page
+                if (@($x.Removed) -contains $rec.Id) { [void]$gone.Add($rec) } else { [void]$list.Add($rec) }
+            }
         }
     }
     $res.Ok = $true
     $res.Players = $list.ToArray()
-    $x = ConvertFrom-SocialExtras $d
-    $res.Names = $x.Names; $res.Admins = $x.Admins; $res.Resets = $x.Resets
+    $res.RemovedPlayers = $gone.ToArray()
+    $res.Names = $x.Names; $res.Admins = $x.Admins; $res.Resets = $x.Resets; $res.Messages = $x.Messages; $res.Removed = $x.Removed
     try {
         $P = Get-SocialPaths $Ws
         New-SocialDir $P.Cache
         [System.IO.File]::WriteAllText($P.Players, ([string]$r.Body))
     } catch { }
     return $res
+}
+
+# The profiles an admin took off the lists, from the cache (the Admin page).
+function Get-SocialCachedRemovedPlayers([string]$Ws) {
+    $P = Get-SocialPaths $Ws
+    if (-not (Test-Path -LiteralPath $P.Players)) { return @() }
+    try {
+        $d = [System.IO.File]::ReadAllText($P.Players) | ConvertFrom-Json
+        $rm = @((ConvertFrom-SocialExtras $d).Removed)
+        $out = @()
+        foreach ($e in @($d.data.repository.object.entries)) {
+            $rec = ConvertFrom-SocialRecord ([string]$e.object.text) ([string]$e.object.oid)
+            if ($null -ne $rec -and $rm -contains $rec.Id) { $out += $rec }
+        }
+        return $out
+    } catch { return @() }
 }
 
 # The last list that arrived, from the cache, for drawing before the network
@@ -568,10 +589,11 @@ function Get-SocialCachedPlayers([string]$Ws) {
     if (-not (Test-Path -LiteralPath $P.Players)) { return @() }
     try {
         $d = [System.IO.File]::ReadAllText($P.Players) | ConvertFrom-Json
+        $rm = @((ConvertFrom-SocialExtras $d).Removed)
         $out = @()
         foreach ($e in @($d.data.repository.object.entries)) {
             $rec = ConvertFrom-SocialRecord ([string]$e.object.text) ([string]$e.object.oid)
-            if ($null -ne $rec) { $out += $rec }
+            if ($null -ne $rec -and $rm -notcontains $rec.Id) { $out += $rec }
         }
         return $out
     } catch { return @() }
@@ -755,7 +777,7 @@ function Test-SocialNameTaken($Players, [string]$Name, [string]$MyId) {
 #  names\<id>-pw.txt (2026-10-25): "reset:<time>", an admin's password reset.
 #  Until that person sets a new password, they can log in without one.
 function ConvertFrom-SocialExtras($Data) {
-    $out = @{ Names = @{}; Admins = @(); Resets = @{} }
+    $out = @{ Names = @{}; Admins = @(); Resets = @{}; Messages = @(); Removed = @() }
     try {
         foreach ($e in @($Data.data.repository.names.entries)) {
             if ([string]$e.name -match '^([a-z0-9]{10})-pw\.txt$') {
@@ -767,21 +789,59 @@ function ConvertFrom-SocialExtras($Data) {
             $id = $Matches[1]
             if ($null -eq $e.object -or [int]$e.object.byteSize -gt 200) { continue }
             $t = Get-SocialClean ([string]$e.object.text) 40
-            if ($t -match '^(approved|declined):(.+)$') { $out.Names[$id] = @{ Answer = $Matches[1]; Name = $Matches[2].Trim() } }
+            # renamed: an admin changed the name outright (2026-11-30)
+            if ($t -match '^(approved|declined|renamed):(.+)$') { $out.Names[$id] = @{ Answer = $Matches[1]; Name = $Matches[2].Trim() } }
         }
     } catch { }
     try {
         $txt = [string]$Data.data.repository.admins.text
         $out.Admins = @($txt -split '[\r\n, ]+' | ForEach-Object { $_.Trim() } | Where-Object { $_ -match $script:SocialIdPattern } | Select-Object -Unique)
     } catch { }
+    # (2026-11-30) admin\messages.txt: id|when (UTC)|from|to (a player id, or all)|text
+    try {
+        $sep = New-Object System.Text.RegularExpressions.Regex('\|')
+        foreach ($l in ([string]$Data.data.repository.messages.text -split "`r?`n")) {
+            $l = $l.Trim()
+            if ($l -eq '' -or $l.StartsWith(';')) { continue }
+            $p = $sep.Split($l, 5)
+            if ($p.Count -lt 5 -or $p[0] -notmatch $script:SocialIdPattern) { continue }
+            $to = $p[3].Trim()
+            if ($to -ne 'all' -and $to -notmatch $script:SocialIdPattern) { continue }
+            $out.Messages += [pscustomobject]@{ Id = $p[0]; When = (ConvertFrom-SocialTime $p[1].Trim()); From = $p[2].Trim(); To = $to; Text = (Get-SocialClean $p[4] 300) }
+        }
+    } catch { }
+    # (2026-11-30) admin\removed.txt: profiles an admin took off everybody's lists
+    try {
+        $rt = [string]$Data.data.repository.removed.text
+        $out.Removed = @($rt -split '[\r\n, ]+' | ForEach-Object { $_.Trim() } | Where-Object { $_ -match $script:SocialIdPattern } | Select-Object -Unique)
+    } catch { }
     return $out
+}
+
+# Messages from an admin meant for this person (or for everyone), from the
+# last two weeks, oldest first.
+function Get-SocialMessagesFor($Prof, $Extras) {
+    if ($null -eq $Prof -or $Prof.Guest -or $null -eq $Extras -or $null -eq $Extras.Messages) { return @() }
+    $since = (Get-SocialNowUtc).AddDays(-14)
+    return @(@($Extras.Messages) | Where-Object { ($_.To -eq 'all' -or $_.To -eq $Prof.Id) -and ($null -eq $_.When -or $_.When -ge $since) })
+}
+# Which messages this drive has already shown. $Kind 'popped' (the helper's
+# popup) or 'read' (dismissed on the Social page).
+function Get-SocialSeenFile([string]$Ws, [string]$Kind) { return (Join-SocialPath (Get-SocialPaths $Ws).Cache ('messages-' + $Kind + '.txt')) }
+function Test-SocialMessageSeen([string]$Ws, [string]$Id, [string]$Kind) {
+    $f = Get-SocialSeenFile $Ws $Kind
+    if (-not (Test-Path -LiteralPath $f)) { return $false }
+    return (@([System.IO.File]::ReadAllLines($f)) -contains $Id)
+}
+function Add-SocialMessageSeen([string]$Ws, [string]$Id, [string]$Kind) {
+    try { New-SocialDir (Get-SocialPaths $Ws).Cache; [System.IO.File]::AppendAllText((Get-SocialSeenFile $Ws $Kind), ($Id + "`r`n")) } catch { }
 }
 
 function Get-SocialCachedExtras([string]$Ws) {
     $P = Get-SocialPaths $Ws
-    if (-not (Test-Path -LiteralPath $P.Players)) { return @{ Names = @{}; Admins = @(); Resets = @{} } }
+    if (-not (Test-Path -LiteralPath $P.Players)) { return @{ Names = @{}; Admins = @(); Resets = @{}; Messages = @(); Removed = @() } }
     try { return (ConvertFrom-SocialExtras ([System.IO.File]::ReadAllText($P.Players) | ConvertFrom-Json)) }
-    catch { return @{ Names = @{}; Admins = @(); Resets = @{} } }
+    catch { return @{ Names = @{}; Admins = @(); Resets = @{}; Messages = @(); Removed = @() } }
 }
 
 function Test-SocialIsAdmin($Prof, $Extras) {
@@ -802,10 +862,20 @@ function Update-SocialFromOnline([string]$Ws, $Players, $Extras) {
     if ($p.NameReq -ne '' -and $Extras.Names.ContainsKey($p.Id)) {
         $a = $Extras.Names[$p.Id]
         if ($a.Name -eq $p.NameReq) {
-            if ($a.Answer -eq 'approved') { $p.Username = $p.NameReq; $note = "Your new name, $($p.NameReq), was approved." }
+            if ($a.Answer -eq 'approved' -or $a.Answer -eq 'renamed') { $p.Username = $p.NameReq; $note = "Your new name, $($p.NameReq), was approved." }
             else { $note = "Your name request ($($p.NameReq)) was not approved." }
             $p.NameReq = ''; $changed = $true
         }
+    }
+    # (2026-11-30) an admin changed the name outright
+    if ($Extras.Names.ContainsKey($p.Id)) {
+        $a = $Extras.Names[$p.Id]
+        if ($a.Answer -eq 'renamed' -and $a.Name -ne '' -and $a.Name -ne $p.Username) {
+            $note = "An admin changed your name to $($a.Name)."; $p.Username = $a.Name; $p.NameReq = ''; $changed = $true
+        }
+    }
+    if ($null -ne $Extras.Removed -and @($Extras.Removed) -contains $p.Id) {
+        $note = 'An admin took your profile off the friends lists. Your games and saves are untouched; ask them if it is a mistake.'
     }
     foreach ($r in @($Players | Where-Object { $null -ne $_ -and $_.Id -eq $p.Id })) {
         if ($r.Pw -ne '' -and $r.Pw -ne $p.Pw -and [string]$r.PwSet -gt [string]$p.PwSet) { $p.Pw = $r.Pw; $p.PwSet = $r.PwSet; $changed = $true }
@@ -1917,4 +1987,127 @@ function Set-SocialAskWho([string]$Ws, [bool]$On) {
     [System.IO.File]::WriteAllLines((Join-SocialPath $P.ProfileDir 'picker.ini'), [string[]]@(
         '; Show "Who''s playing?" when PLAY is pressed. off = go straight in as whoever is logged in.',
         ('ask = ' + $(if ($On) { 'on' } else { 'off' }))))
+}
+
+# ===========================================================================
+#  Answers to admin messages, and the admin's history  (2026-11-30)
+# ===========================================================================
+#  Steven: "give them the opportunity to thumbs up or respond to me ... save a
+#  message history (this includes invitations to play with each other) only
+#  for the admin view ... so I can moderate if something happens."
+#
+#  ANSWERS: each person writes only their own file, replies/<their id>.txt
+#  (when|message id|up or text|text), the last 50.
+#  HISTORY: kept on an ADMIN's drive only, _Wizard\Settings\admin-history.txt
+#  (when|key|kind|from|to|text). Whenever an admin's wizard or helper sees the
+#  players list it adds anything new: admin messages, play invites and their
+#  answers (those otherwise vanish after 15 minutes), and answers to messages.
+#  Nobody else's drive keeps it, and nothing is ever sent anywhere from it.
+function Get-SocialRepoText([string]$Ws, [string]$Path) {
+    $repo = Get-SocialRepo $Ws
+    $r = Invoke-SocialApi $Ws 'GET' "https://api.github.com/repos/$repo/contents/$Path" '' 'application/vnd.github.raw'
+    if ($r.Status -eq 200) { return [string]$r.Body }
+    if ($r.Status -eq 404) { return '' }
+    return $null
+}
+function Set-SocialRepoFile([string]$Ws, [string]$Path, [string]$Text, [string]$Message) {
+    $repo = Get-SocialRepo $Ws
+    $url = "https://api.github.com/repos/$repo/contents/$Path"
+    $sha = ''
+    $g = Invoke-SocialApi $Ws 'GET' $url
+    if ($g.Status -eq 200) { try { $sha = [string](($g.Body | ConvertFrom-Json).sha) } catch { } }
+    $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($Text))
+    $body = '{"message":' + (ConvertTo-SocialJsonString $Message) + ',"content":"' + $b64 + '"'
+    if ($sha -ne '') { $body += ',"sha":"' + $sha + '"' }
+    $body += '}'
+    $r = Invoke-SocialApi $Ws 'PUT' $url $body
+    if ($r.Status -ne 200 -and $r.Status -ne 201) { Write-SocialLog $Ws ("write $Path failed {0}" -f $r.Status); return $false }
+    return $true
+}
+# $Kind 'up' (a thumbs up) or 'text' (a written answer)
+function Send-SocialMessageReply([string]$Ws, $Prof, [string]$MsgId, [string]$Kind, [string]$Text = '') {
+    if ($null -eq $Prof -or $Prof.Guest -or $Prof.Id -notmatch $script:SocialIdPattern) { return $false }
+    if ($MsgId -notmatch $script:SocialIdPattern -or @('up', 'text') -notcontains $Kind) { return $false }
+    $t = Get-SocialClean (([string]$Text -replace '[\r\n|]+', ' ')) 300
+    if ($Kind -eq 'text' -and $t -eq '') { return $false }
+    $path = "replies/$($Prof.Id).txt"
+    $cur = Get-SocialRepoText $Ws $path
+    if ($null -eq $cur) { return $false }
+    $lines = @($cur -split "`r?`n" | Where-Object { $_.Trim() -ne '' -and -not $_.TrimStart().StartsWith(';') })
+    $lines += ('{0}|{1}|{2}|{3}' -f (Format-SocialTime (Get-SocialNowUtc)), $MsgId, $Kind, $t)
+    if ($lines.Count -gt 50) { $lines = $lines[($lines.Count - 50)..($lines.Count - 1)] }
+    $head = '; Answers to admin messages from this person. when (UTC)|message id|up or text|text'
+    return (Set-SocialRepoFile $Ws $path ($head + "`n" + ($lines -join "`n") + "`n") ("answer from " + $Prof.Id))
+}
+# Every answer to admin messages: @(@{ From; When; MsgId; Kind; Text }). Admin only (reads every file).
+function Get-AdminReplies([string]$Ws) {
+    $out = @()
+    $repo = Get-SocialRepo $Ws
+    $r = Invoke-SocialApi $Ws 'GET' "https://api.github.com/repos/$repo/contents/replies"
+    if ($r.Status -ne 200) { return $out }
+    $list = @(); try { $list = @($r.Body | ConvertFrom-Json) } catch { }
+    foreach ($f in $list) {
+        $n = [string]$f.name
+        if ($n -notmatch '^([a-z0-9]{10})\.txt$') { continue }
+        $id = $Matches[1]
+        $txt = Get-SocialRepoText $Ws ('replies/' + $n)
+        if ([string]::IsNullOrEmpty($txt)) { continue }
+        foreach ($l in ($txt -split "`r?`n")) {
+            if ($l.Trim() -eq '' -or $l.TrimStart().StartsWith(';')) { continue }
+            $p = $l.Split('|', 4)
+            if ($p.Count -lt 4) { continue }
+            $out += [pscustomobject]@{ From = $id; When = (ConvertFrom-SocialTime $p[0].Trim()); MsgId = $p[1].Trim(); Kind = $p[2].Trim(); Text = (Get-SocialClean $p[3] 300) }
+        }
+    }
+    return $out
+}
+function Get-AdminHistoryFile([string]$Ws) { return (Join-Path $Ws 'Settings\admin-history.txt') }
+# Adds what is new. $Players from the players list, $Messages = the admin messages, $Replies = Get-AdminReplies (optional).
+function Add-AdminHistory([string]$Ws, $Players, $Messages, $Replies = $null) {
+    $f = Get-AdminHistoryFile $Ws
+    $have = @{}
+    if (Test-Path -LiteralPath $f) { foreach ($l in [System.IO.File]::ReadAllLines($f)) { $p = $l.Split('|'); if ($p.Count -ge 2) { $have[$p[1]] = $true } } }
+    $new = New-Object System.Collections.Generic.List[string]
+    $clean = { param($s) ([string]$s -replace '[\r\n|]+', ' ').Trim() }
+    $stamp = { param($d) if ($null -ne $d) { Format-SocialTime $d } else { Format-SocialTime (Get-SocialNowUtc) } }
+    foreach ($m in @($Messages)) {
+        if ($null -eq $m) { continue }
+        $k = 'm:' + $m.Id
+        if ($have.ContainsKey($k)) { continue }
+        $have[$k] = $true; $new.Add(('{0}|{1}|message|{2}|{3}|{4}' -f (& $stamp $m.When), $k, $m.From, $m.To, (& $clean $m.Text)))
+    }
+    foreach ($p in @($Players)) {
+        if ($null -eq $p) { continue }
+        if ($null -ne $p.Invite) {
+            $k = 'i:' + $p.Id + ':' + $p.Invite.Id
+            if (-not $have.ContainsKey($k)) {
+                $what = (@($p.Invite.Game, $p.Invite.System, $p.Invite.Note) | Where-Object { [string]$_ -ne '' }) -join ' - '
+                $have[$k] = $true; $new.Add(('{0}|{1}|invite|{2}|{3}|{4}' -f (& $stamp $p.Invite.At), $k, $p.Id, ((@($p.Invite.To)) -join ','), (& $clean $what)))
+            }
+        }
+        if ($null -ne $p.Reply) {
+            $k = 'r:' + $p.Id + ':' + $p.Reply.Inv
+            if (-not $have.ContainsKey($k)) { $have[$k] = $true; $new.Add(('{0}|{1}|invite answer|{2}|{3}|{4}' -f (& $stamp $p.Reply.At), $k, $p.Id, $p.Reply.To, $p.Reply.Ans)) }
+        }
+    }
+    foreach ($a in @($Replies)) {
+        if ($null -eq $a) { continue }
+        $k = 'a:' + $a.From + ':' + $a.MsgId + ':' + (& $stamp $a.When)
+        if ($have.ContainsKey($k)) { continue }
+        $have[$k] = $true; $new.Add(('{0}|{1}|{2}|{3}|{4}|{5}' -f (& $stamp $a.When), $k, $(if ($a.MsgId -eq 'blockedacc') { 'appeal' } elseif ($a.Kind -eq 'up') { 'thumbs up' } else { 'answer' }), $a.From, $a.MsgId, (& $clean $a.Text)))
+    }
+    if ($new.Count -gt 0) { try { [System.IO.File]::AppendAllLines($f, [string[]]$new.ToArray()) } catch { Write-SocialLog $Ws ('admin history: ' + $_.Exception.Message) } }
+    return $new.Count
+}
+# The history, newest first: @(@{ When; Kind; From; To; Text })
+function Read-AdminHistory([string]$Ws) {
+    $f = Get-AdminHistoryFile $Ws
+    if (-not (Test-Path -LiteralPath $f)) { return @() }
+    $out = @()
+    foreach ($l in [System.IO.File]::ReadAllLines($f)) {
+        $p = $l.Split('|', 6)
+        if ($p.Count -lt 6) { continue }
+        $out += [pscustomobject]@{ When = (ConvertFrom-SocialTime $p[0]); Kind = $p[2]; From = $p[3]; To = $p[4]; Text = $p[5] }
+    }
+    return @($out | Sort-Object @{ Expression = { if ($null -ne $_.When) { $_.When } else { [DateTime]::MinValue } }; Descending = $true })
 }

@@ -504,9 +504,14 @@ function Render-SuStepArtwork {
     $script:suStepLabel.Text = 'Pictures and trailers'
     $script:suArtTodo = @()
     if (Get-Command -Name 'Test-SaArtworkMissing' -ErrorAction SilentlyContinue) {
-        foreach ($g in @(Get-SteamWantedGames -Root $script:suRoot)) {
+        # 2026-11-25: every game that gets pictures, Jackbox shelf included.
+        foreach ($t in @(Get-SteamArtworkTargets -Root $script:suRoot)) {
+            $g = $t.Game
             $tile = ConvertTo-SafeShortcutName -Name $g.Name
-            if (Test-SaArtworkMissing -Root $script:suRoot -TileName $tile) { $script:suArtTodo += $g }
+            if (Test-SaArtworkMissing -Root $script:suRoot -TileName $tile -System $t.System) {
+                $g | Add-Member -NotePropertyName ArtSystem -NotePropertyValue $t.System -Force
+                $script:suArtTodo += $g
+            }
         }
     }
     if ($script:suArtTodo.Count -eq 0) {
@@ -861,14 +866,18 @@ function Invoke-SuFetchArtwork {
         Update-SuWindow
         try {
             $tile = ConvertTo-SafeShortcutName -Name $g.Name
-            $results += (Get-SaGameArtwork -Root $script:suRoot -SteamRoot $script:suSteamRoot -AppId ([string]$g.AppId) -TileName $tile)
+            $sys = 'steam'; if ([string]$g.ArtSystem -ne '') { $sys = [string]$g.ArtSystem }
+            $results += (Get-SaGameArtwork -Root $script:suRoot -SteamRoot $script:suSteamRoot -AppId ([string]$g.AppId) -TileName $tile -System $sys)
         }
         catch { }
     }
     if ($results.Count -gt 0) {
         $script:suStepLabel.Text = 'Writing the game list...'
         Update-SuWindow
-        try { [void](Update-SaGameList -Root $script:suRoot -Results $results) } catch { }
+        foreach ($sys in @($results | ForEach-Object { [string]$_.System } | Sort-Object -Unique)) {
+            if ($sys -eq '') { continue }
+            try { [void](Update-SaGameList -Root $script:suRoot -Results @($results | Where-Object { [string]$_.System -eq $sys }) -System $sys) } catch { }
+        }
     }
     Clear-SuBusy
 

@@ -25,3 +25,17 @@
 ; ===========================================================================
 flash
 wiiu-touch
+;
+;  STEAM AND JACKBOX (added 2026-11-22) are real controller games, so the
+;  couch mouse there is switched with BOTH sticks pushed in (L3 + R3).
+;  jackbox starts with the mouse ON (the Megapicker needs it), steam starts
+;  OFF. When Ruby's Doghouse is running it handles these itself.
+;
+;  START on its own opens the on-screen keyboard while the mouse is on.
+; ===========================================================================
+jackbox
+steam
+; the Steam MMOs on the Windows shelf, by file name
+wizard101.url
+runescape.url
+old school runescape.url

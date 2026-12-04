@@ -161,11 +161,26 @@ function Start-WizardAgain {
     catch { Write-UpdLog $Ws ("updater: could not reopen the wizard - " + $_.Exception.Message) }
 }
 
+# 2026-12-02: a wizard window that is still open runs a mix of old and new
+# files after an update, so the update waits for it to close.
+function Test-WizardStillOpen {
+    try {
+        $mine = @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction Stop |
+            Where-Object { $_.ProcessId -ne $PID -and [string]$_.CommandLine -match 'SetupWizard\.ps1' })
+        return ($mine.Count -gt 0)
+    } catch { return $false }
+}
+
 # ===========================================================================
 try {
     if ($Mode -eq 'Update') {
         $here = Get-UpdLocalVersion $Ws
         Show-UpdWindow $(if ($Title -ne '') { $Title } else { 'Updating the wizard' })
+        if (Test-WizardStillOpen) {
+            Undo-UpdSwitch
+            Show-UpdResult 'The wizard is still open. Close it first, then try again (its files are about to be replaced).' $false
+            exit 1
+        }
         if (Test-UpdRetroBatRunning) {
             Undo-UpdSwitch
             Show-UpdResult 'RetroBat is open. Close it completely, then press Update now again.' $false
@@ -213,6 +228,10 @@ try {
             Write-Host ''
             Write-Host ("  The last update took this setup from {0} to {1} on {2}." -f $info.From, $info.To, $info.Time)
             if (-not (Ask-Console ("Go back to {0}?" -f $info.From))) { Write-Host '  Left as it is. Nothing changed.'; exit 0 }
+        }
+        if (Test-WizardStillOpen) {
+            Show-UpdResult 'The wizard is still open. Close it first, then try again.' $false
+            exit 1
         }
         Show-UpdWindow 'Going back one update'
         Update-UpdWindow ("Putting back version " + $info.From)
