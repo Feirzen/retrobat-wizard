@@ -1,0 +1,798 @@
+; v4 - logos the outline has looked at (kind|file|contents|choice|score). Delete this file to check them all again.
+skip|2ship/images/Legend of Zelda, The - Majora's Mask (USA)-marquee.png|4675A9273F8AE656896EC73440F6062A6DC35D56|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|3ds/images/0004000000141000 Pokémon Shuffle (CTR-N-KRXA) (v5.6.0) (W).piratelegit-marquee.png|0AE1FD69BD57A6873C477B3999C8B05CA4F4B445|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/000400000017C100 Pokemon Picross (CTR-N-JFJA) (v0.0.0) (W).piratelegit-marquee.png|EFA9F4ADE6F78F1AFA57457F0F5272F1ACE3CC6A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|3ds/images/Animal Crossing - Happy Home Designer (USA) (En,Fr,Es) (Rev 1)-marquee.png|A1C40505D04F0DE5C8D5902FFE02CDBB5F7AD9EA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Animal Crossing - New Leaf (USA) (En,Fr,Es)-marquee.png|E130A3333EFD8CAE3526DB62DE11DF93DFBFFAA6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.026
+skip|3ds/images/Bravely Default (USA) (En,Ja,Fr,De,Es,It)-marquee.png|D1AF2781D8E61F0DE8AE9338CFEFBFE508C995B7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Captain Toad - Treasure Tracker (USA) (En,Fr,Es)-marquee.png|F68809EB2A91EDD1C66474E0A32D05548D42FE2C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Detective Pikachu (USA) (En,Ja,Fr,De,Es,It,Zh)-marquee.png|FA26384D5B979B7D65723FAF8DB2465C2BBD0985|off:mode=outline;size=1;str=0.6;sens=0.5;pts=-0.192,0.731|
+skip|3ds/images/FIFA 15 - Legacy Edition (USA) (En,Fr,Es)-marquee.png|6856A7EF6BE548BB7054C1C99120EF129D7AA576|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Fire Emblem - Awakening (USA)-marquee.png|0181882BD313A9F961170E25F81183CA9F2444CF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Fire Emblem Echoes - Shadows of Valentia (USA) (En,Fr,Es)-marquee.png|1783A9209A85E3AB9A5616E4D847012F794FD8FB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.005
+skip|3ds/images/Fire Emblem Fates - Birthright (USA)-marquee.png|3A031864DCE639FD3219F706DD3D2306478ADDB1|off:mode=glow;size=1.5;str=0.9;sens=0.5|
+skip|3ds/images/Fire Emblem Fates - Conquest (USA)-marquee.png|E6F2B25694CE2C2508734DE8093C3CB2B9080651|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Hyrule Warriors Legends (USA)-marquee.png|EEF8F33037CD22ABB0B1645CC0A3C580735888C8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Kid Icarus - Uprising (USA) (En,Fr,Es) (Rev 1)-marquee.png|BDBD4442A201DD68472143A9E50A0FD84B32F976|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Kirby - Planet Robobot (USA)-marquee.png|8C64FE179A29698C212EC72ECCBA0A920A3B427F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Kirby - Triple Deluxe (USA) (En,Fr,Es)-marquee.png|441301DED4BAA7440AD3CD76F17F50A1E539C6C6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Kirby Battle Royale (USA) (En,Ja,Fr,De,Es,It,Nl,Ko) (Rev 2)-marquee.png|839BCF3E192E3335F0155AC10B553A9E42D59154|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Legend of Zelda, The - A Link Between Worlds (USA) (En,Fr,Es)-marquee.png|88893982A04D40D6842E0C4699A163C4D416007B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|3ds/images/Legend of Zelda, The - Majora's Mask 3D (USA) (En,Fr,Es) (Rev 1)-marquee.png|F207D2F560D02B34EAC067F0982F52130BEA4E55|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|3ds/images/Legend of Zelda, The - Ocarina of Time 3D (USA) (En,Fr,Es) (Rev 1)-marquee.png|DB8B1F29EA5C9BCE7583CC938641343D5C6B6337|on:mode=glow;size=1.5;str=0.7;sens=0.5;fine=1;pts=+p0.476,0.77/+p0.513,0.76/+p0.53,0.758/+p0.499,0.754/+p0.479,0.736/+p0.592,0.751/+p0.646,0.751/+p0.707,0.748/+p0.643,0.769/+p0.557,0.728/+p0.542,0.749/+p0.544,0.749/+p0.489,0.745/+p0.476,0.728/+p0.48,0.772/+p0.623,0.752/+p0.643,0.728/+p0.669,0.745|
+skip|3ds/images/Legend of Zelda, The - Tri Force Heroes (USA) (En,Fr,Es)-marquee.png|778E83C4D4F83E7941CD6A39DADD11B9C50854FF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Luigi's Mansion - Dark Moon (USA) (En,Fr,Es)-marquee.png|029D3E8C8184FDA29D875FFB47600759FB4A12F2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Luigi's Mansion (USA)-marquee.png|54D14011D228707E4753A2B40EC5151D78D38350|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Mario & Luigi - Bowser's Inside Story + Bowser Jr.'s Journey (USA)-marquee.png|FC6D5E8D92EFCFEB44E980DB4D2964386EB6CEEC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Mario & Luigi - Dream Team (USA) (En,Fr,Es) (Rev 1)-marquee.png|4A6359D3FCAE8B73F3CBD52EDD53C7AEE96B79BB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.010
+skip|3ds/images/Mario & Luigi - Superstar Saga + Bowser's Minions (USA) (En,Fr,Es)-marquee.png|8894A2E79F1A62F2FFFA1AECA5CEFCF3416FA442|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Mario Kart 7 (USA) (En,Fr,Es) (Rev 1)-marquee.png|B53F9C5AFADAB975DB1302DDE8B5CCC16D88A0D4|off:mode=outline;size=1.5;str=0.9;sens=1|
+skip|3ds/images/Mario Party - Star Rush (USA) (En,Fr,Es)-marquee.png|FD8729C4F913B75BB532CC7C149EB49022019A4F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Mario Party - The Top 100 (USA)-marquee.png|1567C0D8AF377436621C74EB91C4E70405E0A48C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Metroid - Samus Returns (USA) (En,Fr,Es)-marquee.png|65B4BC2FA8A82A2A0D71E310E3AD0EF2E78B68D6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.005
+skip|3ds/images/Monster Hunter 4 Ultimate (USA)-marquee.png|C5D92681D16FC57B45110888F2905A4C88A5AB1F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/New Super Mario Bros. 2 (USA) (En,Fr,Es)-marquee.png|386E9973431C794B196D2CB12944E0630A6004AE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Oregon Trail, The (USA)-marquee.png|3C9401DDE5A870D96F02F1EB6D75D45A7DCC8592|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Alpha Sapphire (USA) (En,Ja,Fr,De,Es,It,Ko) (Rev 2)-marquee.png|FB365AD04CA593EE45DFECC853065F92A87BA77B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|223FFB3FF0AD561E82EA1EA533EFC7CE9C5E3873|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Mystery Dungeon - Gates to Infinity (USA)-marquee.png|9A730029ED3F9D97CF4DCAA15D898E2C4F8B4A86|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Omega Ruby (USA) (En,Ja,Fr,De,Es,It,Ko) (Rev 2)-marquee.png|164B9CA617D2B58E385D027BFC0FD5076B531BCE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.006
+skip|3ds/images/Pokemon Rumble Blast (USA) (Rev 1)-marquee.png|188A17A6BACFECF7A29EC8F0CB8EEEA6F886B3EC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Rumble World (USA)-marquee.png|7A9219AD675FC92DC0A408AD3892C1B8B3667937|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|CA454FE694B3E7999BB6D1D270655EFC8C291057|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Super Mystery Dungeon (USA)-marquee.png|349AAA196158A06DF6BF525250DC83D71D866AF7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Ultra Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|5DE09260F740B15E8AF3A3E2F33F98B4F08F920C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Pokemon Ultra Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|D6D8575019E694AFAEA2A30A99C3818ACA531B14|off:mode=outline;size=0.5;str=0.9;sens=0.5|
+skip|3ds/images/Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko)-marquee.png|13347AE0799BA78C0471BBE80ACF68953192FEB4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.009
+skip|3ds/images/Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko)-marquee.png|5290953978A89FCC519AEBF6DF9FC28FB3EC61A6|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|3ds/images/Poochy & Yoshi's Woolly World (USA) (En,Fr,Es) (Rev 1)-marquee.png|19F2F58227D52F6E797AD09B66A235DD9506A49F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Professor Layton vs. Phoenix Wright - Ace Attorney (USA) (En,Fr,Es)-marquee.png|29E7973030F5607BBC537D700882B64A32FBB32B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Rhythm Paradise Megamix (Europe) (En,Fr,De,Es,It)-marquee.png|E151A96D41B2A156FE07D3603E9F71CE1895A542|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Scribblenauts Unlimited (USA) (En,Fr,Es,Pt)-marquee.png|134AE4CD1CD0E53C9A9EA1B109B6BB57D4C4D06D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Shovel Knight (USA)-marquee.png|476A73B3A0722D3053C6C0B20889A9A9B75B91FE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|3ds/images/Super Mario 3D Land (USA) (En,Fr,Es) (Rev 1)-marquee.png|D2E34C1B2232077F36D6DD7F0D735A808561DA86|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|3ds/images/Super Mario Maker for Nintendo 3DS (USA) (En,Fr,Es) (Rev 3)-marquee.png|530899E37F2DAA7E029C98FFF9BE71F537A48BA3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.711
+glow|3ds/images/Super Smash Bros. for Nintendo 3DS (USA) (En,Fr,Es) (Rev 7)-marquee.png|AB220AD4E221043FADB96ABD9ABBAF8A864CFF43|on:mode=outline;size=1;str=0.9;sens=0.1|
+skip|3ds/images/Terraria (USA) (Rev 1)-marquee.png|84563914A58D7FB004ED74F4773DFA1D65F6712F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/WarioWare Gold (USA) (Rev 1)-marquee.png|76656DC1C69F4201D666AF4E59ACDC2C7A0D862F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Yo-Kai Watch (USA)-marquee.png|854841AA993CFE6ADBC092CC763D8E27F4C949AD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|3ds/images/Yoshi's New Island (USA) (En,Fr,Es)-marquee.png|3BC13CE4CE70166ED6FEFE8CB2350062B5353211|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/ChuChu Rocket! (USA) (En,Ja,Fr,De,Es)-marquee.png|8E065B4BE1B1C53B7B1198B97332A531E4CB3F0B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/Hydro Thunder (USA) (Rev 1)-marquee.png|38229085DF90F2EA4680FD5AAC98692D2BF4B1CF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/Jet Set Radio (Europe) (En,Fr,De,Es)-marquee.png|82D7022CA81BAD0543FF6FAE4CC2C2EED6DD090F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/Marvel vs. Capcom 2 (USA)-marquee.png|C5A363147F6C7AFB246BDDF3DBBA3816CF3A7CCF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/Power Stone 2 (USA)-marquee.png|717AECBAB0A360E958BD40D665731D25C4768BCF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/Shenmue (USA) (Disc 1)-marquee.png|ACF1FFA36C2AD9FF11AE6F909F4CF13C84204169|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|dreamcast/images/Soulcalibur (USA)-marquee.png|626293062AEEA0DD40C3FEE7912FAF75E4A8D7CC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.009
+skip|dreamcast/images/Space Channel 5 (USA)-marquee.png|57CEA2051E26C6B1781EA092A295142CBCA81E20|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/captcomm-marquee.png|D35042BA91D596963DECE599D353BBEF90827A29|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|fbneo/images/ddsom-marquee.png|8634D066EC9D8C45293AF456B07FFC9451CA99DF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/digdug-marquee.png|395163B901769BFFEDCD6A8E19774D29DCDBCD56|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/dino-marquee.png|EFDBC7C2B1B19C5FD699D1CEFB2D96A776A706FB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/dkong-marquee.png|6F4F17E19F9E72DD231E5D79AEA249FB09009FD8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/ffight-marquee.png|6A839C4C64CE1CFCFA9FD88FD4713E510D0935E3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/frogger-marquee.png|463BCE6A2139FE03FACCCFBEFC1C5D7DD6FD6B2E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/gauntlet2p-marquee.png|5530A1D3EB19DDC4F3B502D57C0ED4DD13F3EDA0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.011
+skip|fbneo/images/knights-marquee.png|53F9E474B0C15BD0C7128BF5570650049DECFDF0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/kod-marquee.png|F8915AAC93E000CD02A529959CE43F848D1119C1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/mario-marquee.png|8573058EC3AE1FFF81C8ED3C5D28AF6AFA5EE8F7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/mslug3-marquee.png|36226E247A9B6FD73357C8DC60CF2650C294EDE9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/mspacman-marquee.png|ECBD4E423D55AB3D7316E2DB8DAE9888B7B51F49|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/mvsc-marquee.png|ADD90606FE07E7C21C290FD4184507AF90996D73|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/punisher-marquee.png|9DA2FED57E4BEB3CDE615021BBFEA72D4F4A62BD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/rampage-marquee.png|4D15649FE9DAC1331222BF7EF7DAA9589F2A5ACC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/simpsons2p-marquee.png|6BF9848A20E7E7756E51CEDAF9F746C6DF80997B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/ssridersubc-marquee.png|17C13EB6E56FB9B82C2765F00A07DF85F86CE19A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/tmnt22pu-marquee.png|3D316A0F2FD8B12058D7379AE7669139DF8D3D8A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/willow-marquee.png|F7C759746807E0F5EDE7F8AE77F22785CAEEFB37|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|fbneo/images/xmen2pa-marquee.png|A0F585E846E7E5AFF22F623C83242DB18D550D5B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Age of War 2-marquee.png|461061B3AB9C452F47CF7A23C2A0AB6636A01491|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Age_of War-marquee.png|2FA9A7DE9A0164160EF793DF25966492FA118377|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Armor Mayhem Chronicles-marquee.png|67E6CEC5632CEF3BAE9D12C46E288DAE458E2179|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.004
+skip|flash/images/Armor Mayhem-marquee.png|30363B7DAE92771A78CA64D9F754D1B9315409FC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Awesome Tanks 2-marquee.png|FCAA127E9442D9A732099A9AB86725F7E8EC81CE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Awesome Tanks-marquee.png|CC5DA14DE8F912799B70BB61B9935A87E56BBF8E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bejeweled 2-marquee.png|62692B1E67B5DF902CFF0C77FCE7DF6E84A1BA60|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bloons Super Monkey-marquee.png|8FF0654B432DDD1394C0C1B366C3B7C4F5B11B18|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bloons TD 2-marquee.png|9A2DF1C5AB91F60115199F51716E5E68C4B1604D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bloons TD 3-marquee.png|36775F52546D9158EC17029CF7E6A1CD8B04D4C5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bloons TD 4-marquee.png|C0AB22BB65CF72422F857D419C30B48BD3A51257|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.004
+skip|flash/images/Bloons TD5-marquee.png|C844FD2876054A66A36D65E8253B20A6266C3F7B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bloons TD-marquee.png|79F5BEE9F771BE3D2A9D041CC8448948B56DF694|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bloxorz-marquee.png|C7C3DB6FC405F42427D4BDAE7A244FEFAB82788F|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|flash/images/Bob the Robber 2-marquee.png|5F0EE778958B2DF62DD4B669D2DC55B6298580AA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bob the Robber-marquee.png|65FE9F57E69B903919190E2965F5AB3049981349|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Bubble Shooter-marquee.png|9CB6C165302F5E680F30685A00AA5FD050F356A6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Burrito Bison Revenge-marquee.png|C5E9C3195BFF1254F0B02F78B75C5B5AF1EEDB2D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Burrito Bison-marquee.png|7948DF322A63BB766EE62EF969E67F016E28FC4D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Cubefield-marquee.png|75B4FADA2B482F95D1D2B5EDD3EBDD1DDA91FE4C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Defend Your Castle-marquee.png|2677C7402D0B2B909D25AD39D1CC0A768098E31C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Duck Life 3 - Evolution-marquee.png|9FD1F4D68516F909D8B97576FD94E08944CA765B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Duck Life 4-marquee.png|623CECA66C8D066E6E1AEEC35036EEC7B14913E8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.010
+skip|flash/images/Duck Life-marquee.png|E52F6A7E2F5524A41A6B9824E63CD0C8BC73B289|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Electricman 2 - The Tournament of Voltagen-marquee.png|B5C7727E63A61D8D60076B2A968C6BE6A12DB8D3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Elephant Quest-marquee.png|210EEEA79F42E6AD921FA238E6EC467FDB4DBE1D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Fireboy and Watergirl 2 - In The Light Temple-marquee.png|B6921534CDED56B7DA6CBEE7975F0BD7F79619B0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Fireboy and Watergirl 3 - In The Ice Temple-marquee.png|5BB52CFC3E66BCE7EC3124A21FEC1DE400B41275|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Fireboy and Watergirl 4 - In The Crystal Temple-marquee.png|9D6581145BF02C44DE903290839763CAF7C76834|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Fireboy and Watergirl in The Forest Temple-marquee.png|69284EDC1955A845FBBA01358E012389C6F4F090|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.020
+skip|flash/images/GemCraft - Chasing Shadows-marquee.png|921ECFFA2606088084BC141D18826E0FE8AFF7FF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/GemCraft - Labyrinth-marquee.png|C355C9B6D7E97FC028EAC07CA91DB627887F7FDC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Gemcraft Chapter Zero-marquee.png|32A32C55C0A899950E5576102C6EBE153A84EEA3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Gravity Guy-marquee.png|489015C733626BF65D88B1CB69C920EC440D7B9C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.009
+skip|flash/images/Hedgehog Launch 2-marquee.png|F80050541A21EAE4B58E4CBE79DB0154990D46AF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|flash/images/Hedgehog Launch-marquee.png|134E4722FF19BA7475DDCAB46EA3273220F591E2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.205
+skip|flash/images/Interactive Buddy-marquee.png|2E9C8D46B001AD00866EB12DFBA54DAFF6790AF4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Jacksmith-marquee.png|BDA9100B2602286EF3512D8E6054DF29CDFC90CB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Kingdom Rush Frontiers-marquee.png|03288BE1603C2B97BA86C99D9C481CDFBF00CA9A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Kingdom Rush-marquee.png|414E73055FA3868CFF1C94508D955931BAE76446|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Learn To Fly 3-marquee.png|371843B75BBD36D535A348F0310051B3C791C58C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Learn to Fly-marquee.png|F519C1B3B3CCE2B2D299689753EED7A49480A4DF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Learn2Fly-marquee.png|241C9CA59E473FB80751F1927BE440A8BCFCEC75|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Line Rider Beta 1-marquee.png|FDBD033BB944FC5328DC35F77DA3628CE5806273|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Line Rider Beta 2-marquee.png|89430184EB16843F3B138AF963028EFBD1FAF1D4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/MotherLoad-marquee.png|6CCDDCFBC4E61194F8972755E8E69F340433E7A5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/N - The Way of the Ninja-marquee.png|0ADE40DFBDEE8C48F5F7B923A55629ECEFC7A53B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Papa's Freezeria-marquee.png|F283550952F33C32C549C9589554A3830B4197D7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Papa's Pizzeria-marquee.png|70C3E5771FC9974BBF7AF20FBC598ECE020F9E9E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Pokemon Tower Defense 2-marquee.png|6C8A22011AD38352F1F3B639AB7A8140FDCF1AA2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Pokemon Tower Defense 3 - Legacy-marquee.png|B15D382142BC4A036C33AECCDB210871870E170E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|flash/images/Portal - The Flash Version-marquee.png|EBB26F1FEEF11536008A1920D95CF3D0BC9B1CEE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Raft Wars-marquee.png|3F23D279F1F6FF99B2DA7A8DAB19070F482747CA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|flash/images/Red Remover Player Pack-marquee.png|2BFC363BB0C361CE2612AEAC351CA74D467FAC94|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.277
+skip|flash/images/Red Remover-marquee.png|4403E26143F35673E3FD8A368F684BCB0FD641E5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Run 2-marquee.png|4CD8CD52B52CB7D1DAAACDF56E136CF997B0033C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Run 3-marquee.png|C0002C49CE816D89D43184E8289EF95B05D8AE65|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/SHIFT-marquee.png|1D67A6764A99459C6B709B808D683A48E99CF132|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Shopping Cart Hero 3-marquee.png|DBBCC73B8097841124AC314FAEDF7DF6A418EC83|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Shopping Cart Hero-marquee.png|ABB3435D1EDDF8419AF56171131D838C344CAE7D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Snail Bob 2-marquee.png|90EFE17057AC6C44CC93078C6E516BE86F08A7DB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Snail Bob 3-marquee.png|61D09360A678FF3670A231ECC0DEF1085D4A032F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Snail Bob-marquee.png|F05E7EEC37FFE0C4A5617825AFB5D736BC8C12DA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Sugar, Sugar 2-marquee.png|16C6E3E4817A57DF3433AC6DFADC17053046CDA9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Sugar, Sugar-marquee.png|6A3FD6F3AD6EAED6F153C0EE9BB6211996606CEA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Super Mario 63-marquee.png|749885FDA756CAADE2259E4D8B1394E023CA4033|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Super Smash Flash 2-marquee.png|A48534A2CB5EC8A22AB400FF3C9918A92EEBB29F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Super Smash Flash-marquee.png|FC8B830DC286903BC1595694106391EC810F82A5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Sushi Cat 2-marquee.png|3FAC428676A2ED137BBD0AB103F019F76F2B8E5C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Sushi Cat-marquee.png|0666BB706F7B9174C86D0CB42285B34E88858DA4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|flash/images/Tanks-marquee.png|EC7178851C1F20F6C73E522B765017392761DE7A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.053
+skip|flash/images/The Cutie Pants Adventures - World 1-marquee.png|6FAB99D6F8A891672FD4F4D94FAA41C8CB0401D8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/The Fancy Pants Adventure World 3-marquee.png|DC15CE49A78D5B7A2E8A22469938D8E84DC62505|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/The Fancy Pants Adventures - World 1-marquee.png|BA4E2B74C62AB5E7AAA55E0BB01F48952D1D896D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/The Fancy Pants Adventures - World 2-marquee.png|0DA69E325E09AD13FFD6A5BE453F3CB9357B0395|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/This is the Only Level TOO-marquee.png|3EB04A1F84CBE46F755A0168F7250916DFB6899F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/This Is The Only Level-marquee.png|93D0C81546E749762CBFD16D438860BD3DD4DECB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|flash/images/Ultimate Flash Sonic-marquee.png|DD5679F9C9A05A44EEC1533EBA15F055A226CF77|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|flash/images/Unfair Mario-marquee.png|CA3C336B02F3F35C824BC4D5D5B646A0C9A50F68|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.070
+skip|gamecube/images/Alien Hominid (USA)-marquee.png|323DFB25330CAE05825747833F177B212EBA03FC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Animal Crossing (USA, Canada)-marquee.png|62BB4AB25DC6DB0841E93FB5393EFE7A3C853B47|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.006
+skip|gamecube/images/Baldur's Gate - Dark Alliance (USA)-marquee.png|187DF1AFD00B3EC669973816F548E2967F51676A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.015
+skip|gamecube/images/Crash Nitro Kart (USA)-marquee.png|10F9A06C085CAF1541AC3912126CF8BC305C1A0B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Crazy Taxi (USA)-marquee.png|E69FC72CC26BF10B268DE27915AE3C074345665A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Custom Robo (USA)-marquee.png|2ED0D468FB3B331596F881CAFEE6C6E7E963C82E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Def Jam - Fight for NY (USA)-marquee.png|13D032D53CFA215C4DB646506899B54C0B786E26|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/DreamWorks Over the Hedge (USA)-marquee.png|84DDFB3C9F90720984BDB0AE01D9B3B4A22A39FB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|gamecube/images/Fire Emblem - Path of Radiance (USA)-marquee.png|8262DE4732399D80A6E64103B43939E9F9DBA5F2|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|gamecube/images/F-Zero GX (USA)-marquee.png|0B8B831F57FFEF59A0BA56107A99E04B478D4927|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Harry Potter and the Chamber of Secrets (USA)-marquee.png|F0D44DF826B551CB689B79F2115B8CB50028A589|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.005
+skip|gamecube/images/Kirby Air Ride (USA)-marquee.png|0D9BFC992B9C080AB87653205943B34F08448D4E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Legend of Zelda, The - Four Swords Adventures (USA)-marquee.png|F4C3AD395BDE04BD6203C53F2BA1E11523E55AC4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gamecube/images/Legend of Zelda, The - The Wind Waker (USA)-marquee.png|12426DE9C554847C907D034328B0C5F7A47CACEA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Legend of Zelda, The - Twilight Princess (USA) (En,Fr,Es) (Rev 2)-marquee.png|960C2F5C187D609BC060DDDA2D71E3DF57100E3F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.023
+skip|gamecube/images/Luigi's Mansion (USA, Canada)-marquee.png|D47C664D73351D5A30EFA87C880ACC0CED470D84|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Madden NFL 2005 (USA)-marquee.png|9CD1038B724409934AC6534E6BA5121E6729A129|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.007
+skip|gamecube/images/Mario Golf - Toadstool Tour (USA)-marquee.png|568BF5AD7B14A6E5B2B50E598C6F7BBF3BE64F9A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Mario Kart - Double Dash!! (USA)-marquee.png|627C80A00FA67BACC9C81A0671B42834AFE27F05|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.006
+skip|gamecube/images/Mario Party 4 (USA) (Rev 1)-marquee.png|4EB91D7BF784074EC0A1F7D331BBF1AB16489CE2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Mario Party 5 (USA)-marquee.png|2F4C2B848DCB3E1202CF3E63D10DB6FC7D15BC92|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Mario Party 6 (USA)-marquee.png|889792C29A925EB90343D1BC26AAEC5BB58A0380|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Mario Party 7 (USA) (Rev 1)-marquee.png|FC37B6F1E52979C19BC8DD4494FD962CF331F6AB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Mario Power Tennis (USA) (Rev 1)-marquee.png|6C97603856DC413DF6B143148C5E03DABDB3A54D|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|gamecube/images/Mario Superstar Baseball (USA)-marquee.png|70A4828764816425A3D1C8417A3201F2E107441B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Metroid Prime 2 - Echoes (USA)-marquee.png|A83EA5B28EFAAE963A5F3E76269F77A7B1296039|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/NBA Street Vol. 2 (USA)-marquee.png|20277729802CE492FA38B0C7CD4246AD90C3EFD4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|gamecube/images/Need for Speed - Underground 2 (USA)-marquee.png|EBABA2F034F0CB138B7C6D20A38044D27ADA412E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Nickelodeon The SpongeBob SquarePants Movie (USA) (Rev 1)-marquee.png|42E115A09B4A691CD95233FD7A0AEFEFCACA954A|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|gamecube/images/Pac-Man World 2 (USA)-marquee.png|1D81AD775C8BABDDE147CEC31658E7E602AAC176|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Paper Mario - The Thousand-Year Door (USA)-marquee.png|B582ACC8E4CE5CA8FCA3FDE9F444F637CB485CEE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Pikmin (USA) (Rev 1)-marquee.png|0552CE4793BA8AFA8542D3BA1A633ECEDD422374|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Pokemon Colosseum (USA)-marquee.png|AE5BF0D7ECA2367366460679586B9A5DB82FB04B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gamecube/images/Pokemon XD - Gale of Darkness (USA)-marquee.png|22580155619C5BBA7BF7561736A326ED189A1A37|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Resident Evil 2 (USA)-marquee.png|BEB07F9D8DB29E82C41A24525E5588E153ACAB4F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Shadow the Hedgehog (USA) (En,Ja,Fr,De,Es,It)-marquee.png|8C6A50D184735C0D327FCD09D04C47ED080537B7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Shrek 2 (USA)-marquee.png|FEAD720CB636FB8AA911FC75788E9A648100E0F5|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|gamecube/images/Simpsons, The - Hit & Run (USA)-marquee.png|1094D01A18AEFD5B11E5073BBEB5AAE258E10A74|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Skies of Arcadia - Legends (USA)-marquee.png|A545E41DDF350E04D1CBEF0E7C071DB3CB176448|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Sonic Adventure 2 - Battle (USA) (En,Ja,Fr,De,Es)-marquee.png|F19918CCDE7209CCE8F2D7C326999A71E26940D5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Sonic Adventure DX - Director's Cut (USA) (En,Ja,Fr,De,Es)-marquee.png|459E332C7C92102CE3CEFB8A79F0958F9717FC76|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.015
+skip|gamecube/images/Sonic Heroes (USA) (En,Ja,Fr,De,Es,It)-marquee.png|47C650CA46930AADCF49BAF8F526193CE9265CD8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Sonic Mega Collection (USA)-marquee.png|F3F0DDDC7073D7EC66BAA5923B32AD2CBF479BFB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Soulcalibur II (USA)-marquee.png|70B2CDEA706B84F20BA6A1FDEEDA212366D674FA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Spider-Man 2 (USA)-marquee.png|AE3634DFA2694DD517A9753B0337E955E0F9790A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/SSX 3 (USA)-marquee.png|60DAD1C7BE4931756785CCF8D1E8B1582E81EB62|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/SSX Tricky (USA)-marquee.png|3F9A9FE21A1BE351CC313704DC807EDBCDFD1326|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Star Fox - Assault (USA)-marquee.png|F9719D1D5890DE3461D9BE5C86C206C4FC5F879A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Star Fox Adventures (USA) (Rev 1)-marquee.png|BDD94E0DA0EF152BD521413568B62526E0C4DF3B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Super Mario Strikers (USA)-marquee.png|EE8E85E517EBED614CAF38F214095BF8739BFF63|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Super Mario Sunshine (USA)-marquee.png|BBA833E2D0105F4D22842CCF7717D5BD6AB15EF5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Super Monkey Ball 2 (USA)-marquee.png|14E7038B8ED643FC34D6C5ACC89FD6EFABF5C0CE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.010
+skip|gamecube/images/Super Smash Bros. Melee (USA) (En,Ja) (Rev 2)-marquee.png|C6D1AD4C8093E9E03B3AFD414655488552111FA0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.005
+skip|gamecube/images/Surf's Up (USA) (En,Fr,Es)-marquee.png|FAA58C35545155E7790FDB5808644F0AE876EEA3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|gamecube/images/Tak and the Power of Juju (USA)-marquee.png|8CD59D10F50D412780B6F4B1157ED51E8DF1B731|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/TimeSplitters - Future Perfect (USA)-marquee.png|591FDDFFD345CDEDE4097D9208A062B0531675CF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.007
+skip|gamecube/images/TimeSplitters 2 (USA)-marquee.png|F598597BF06D56F4F22B570E6E46E199A411CC05|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.020
+skip|gamecube/images/Tony Hawk's Pro Skater 3 (USA)-marquee.png|C48A12FC70DE572337FF64006453DFDEAE7CF7AA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Tony Hawk's Underground (USA)-marquee.png|907398D711F403D57E0D68D6D042DA983A9B1111|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/Viewtiful Joe (USA)-marquee.png|8EF58F65AE662700DA435000D31C1898A90FF469|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/WarioWare, Inc. - Mega Party Game$! (USA)-marquee.png|1AF37FBCA241D5BA6B8F756623D6DFC24337BB59|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gamecube/images/X-Men Legends II - Rise of Apocalypse (USA)-marquee.png|CC682EC60B03A4F676BDB40686332A5C68E84D0F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Donkey Kong (World) (Rev 1) (SGB Enhanced)-marquee.png|ADF22DE3752DDBD8F5400F7E70B56319841B0094|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Jungle Strike (USA)-marquee.png|C1B916E49FE5E0315E91DFD10CD1950AB71577D0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Kirby's Dream Land (USA, Europe)-marquee.png|1536DBDC3CFD972C8895FCC0902B3C59A8559C62|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Kirby's Dream Land 2 (USA, Europe) (SGB Enhanced)-marquee.png|B744B5F38A457C3548687F908FEE7C75CF5556E5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|gb/images/Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 2)-marquee.png|B7A9689736BF74CF9313AD28011011A0EF7808E9|on:mode=glow;size=2.5;str=0.7;sens=0.5;pts=+p0.503,0.915/+p0.511,0.896/+p0.746,0.919/+p0.709,0.906/+p0.904,0.91/+p0.61,0.011/+p0.602,0.001/+p0.6,0.024/+p0.602,0.02/+p0.649,0.052/+p0.567,0.062/+p0.387,0.011/+p0.486,0.043/+p0.805,0.011/+p0.843,0.052|
+skip|gb/images/Metroid II - Return of Samus (World)-marquee.png|38B5B25A7056BB7EE19A9078D21FC332046B7445|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Pokemon - Blue Version (USA, Europe) (SGB Enhanced)-marquee.png|28BD9C93048FD9E1DEB800CB04E3740B52FB5783|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gb/images/Pokemon - Red Version (USA, Europe) (SGB Enhanced)-marquee.png|9368D4692DB98956850466F063D5E0FF7640810B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)-marquee.png|DC6648CB6F461058BA3C9AD21140C8CFD6784312|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gb/images/Super Mario Land (World) (Rev 1)-marquee.png|C73E891B257B15BCAE5D8710A85E151CF9FCCF24|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Super Mario Land 2 - 6 Golden Coins (USA, Europe) (Rev 2)-marquee.png|2BC8441872A92BE24A6D2A69CEE07ADA83A2ADA1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gb/images/Tetris (World) (Rev 1)-marquee.png|70C7C89E922B71B3A7C5ABE83F13AC0653C574D1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gb/images/Wario Land - Super Mario Land 3 (World)-marquee.png|8A2381CD9835FC0FE0B41A4A4A88B9F80CEBEF37|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|gba/images/2 Games in 1_ Finding Nemo - The Continuing Adventures + The Incredibles-marquee.png|060C0E89ECC2C6E1DF3FB7DC4E8F197C442F9EAF|on:mode=glow;size=1;str=0.9;sens=0.5;pts=+0.369,0.593/+0.665,0.614/-p0.372,0.803/-p0.283,0.444/-p0.176,0.39/-p0.172,0.444/-p0.168,0.553/-p0.172,0.585/-p0.178,0.585/-p0.178,0.64/-p0.178,0.651/-0.174,0.629/+p0.581,0.607/+p0.544,0.585/+p0.488,0.575/+p0.62,0.4|
+skip|gba/images/Advance Wars (USA) (Rev 1)-marquee.png|20C5429371D2714EFE60049FBEAD2954BF39B402|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Advance Wars 2 - Black Hole Rising (USA)-marquee.png|079044310E8539BC2F25FC8A63301A904BDB6ACC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Castlevania - Aria of Sorrow (USA)-marquee.png|3073AD31FD1AE656DCD643B049E0B79A7D9E3F7B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|gba/images/Classic NES Series_ The Legend of Zelda-marquee.png|78BA14BA0F922D78B22744F55093C472CD944DAC|auto:mode=outline;size=1;str=0.9;sens=0.5|0.105
+glow|gba/images/Classic NES Series_ Zelda II - The Adventure of Link-marquee.png|89081904ED49926033A97A98762F80B55C7EB852|auto:mode=glow;size=0.75;str=0.45;sens=0.5|0.271
+skip|gba/images/Fire Emblem - The Sacred Stones (USA, Australia)-marquee.png|FD376F95E739DB3E9D3C315947BC0C0378A94DA5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Fire Emblem (USA, Australia)-marquee.png|51DBB81BBFBFA9951E3851A7AA4FDACB0C16C508|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|gba/images/Golden Sun - The Lost Age (USA, Europe)-marquee.png|487BAED89BE106EEA6BFA6ACE1A8C56D73B00E5E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Golden Sun (USA, Europe)-marquee.png|E387945F8AAE3F251C904B611952692E0FC7FA1C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Kirby - Nightmare in Dream Land (USA)-marquee.png|D69CEA9A296C7B8D7FF7F23EEA1A100AEB979DF4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Kirby & the Amazing Mirror-marquee.png|03FC9DF3B0669381446325AD25ABC635494C30AD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|gba/images/Legend of Zelda, The - A Link to the Past & Four Swords (USA)-marquee.png|D4A1809BC4C080C2B5F002CCE1FF10EC3B6392C2|on:mode=glow;size=1;str=0.8;sens=0.5;pts=+p0.37,0.62/+p0.26,0.626/+p0.316,0.595/+p0.316,0.631/+p0.368,0.592/+p0.42,0.592/+p0.477,0.592/+p0.474,0.632/+p0.507,0.626/+p0.506,0.166/+p0.505,0.192/+p0.458,0.185/+p0.417,0.202/+p0.39,0.166/+p0.328,0.187/+p0.379,0.169/+p0.433,0.172|
+skip|gba/images/Legend of Zelda, The - The Minish Cap (U)-marquee.png|C82594CFE4E212C43062B4142D6FF098EF1677F2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.011
+skip|gba/images/Mario Golf - Advance Tour (USA)-marquee.png|6251DBB511E2BD166E97EB717C836131E968C9D7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Mario Kart - Super Circuit (USA)-marquee.png|A502F0369899229195D787A2DE3F7EA550566A64|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Metroid - Zero Mission (USA, Australia)-marquee.png|56AE495EC65F15124F9BD06E498B15D01B17B75A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Metroid Fusion (USA)-marquee.png|4E4EA844411F101098AF1BB7C308B460B9D901EA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Pokemon - Emerald Version (USA, Europe)-marquee.png|9D198B7374DBD20C82C11D99969EC054995A02A7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Pokemon - LeafGreen Version (USA, Europe) (Rev 1)-marquee.png|79629F53D9611D412832FAEA0A8C6ED40C4B6526|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Pokemon - Sapphire Version (USA, Europe) (Rev 2)-marquee.png|328CF76B09E236B32F785CEB51783BC923BA5DE2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Pokemon Mystery Dungeon - Red Rescue Team (USA, Australia)-marquee.png|4717B4F5988EA16504C2FBD315656D856F968D0B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gba/images/Pokemon_ FireRed Version-marquee.png|9B5F843E0B29F6DBE32D91449BD1BC5E3A842086|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gba/images/Pokemon_ Ruby Version-marquee.png|8F044822887C78883932546DA5F64A17C79FF590|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|gba/images/WarioWare, Inc. - Mega Microgame$! (USA)-marquee.png|0770458004710129D28D9C504512F68CA385FCDB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Dragon Warrior III (USA)-marquee.png|33DB7E733CA34CCEC55B9EDBAB8BEC6561F279A2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Dragon Warrior Monsters (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|863FDF6948840E52ED3AD8A593549CC2C0BAAB90|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|gbc/images/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible)-marquee.png|BF9BCAA4F6055DB86F34F9086AA37C6F39F66799|on:mode=glow;size=2.5;str=0.6;sens=0.5;pts=+p0.312,0.948/+p0.314,0.948/+p0.46,0.877/+p0.448,0.964/+p0.488,0.902/+p0.62,0.902/+p0.661,0.933/+p0.326,0.019/+p0.411,0.065/+p0.523,0.014/+p0.478,0.04/+p0.559,0.019/+p0.701,0.009/+p0.746,0.05/+p0.746,0.014|
+skip|gbc/images/Legend of Zelda, The - Oracle of Ages (USA, Australia)-marquee.png|28507E48F7CEF186A9F1A79798240BFE8F5C13D7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Legend of Zelda, The - Oracle of Seasons (USA, Australia)-marquee.png|37B2CEDCCF60547CB04569DB525C5F188A71D335|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Mario Tennis (USA)-marquee.png|F97124BF0E1B7B802D441E01EDD07211370FF33B|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|gbc/images/Pokemon - Crystal Version (USA, Europe) (Rev 1)-marquee.png|AF69975EB1D01FE7C44ED73BEA8B025ABD5FC7C9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|gbc/images/Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|7AE625E35A7A5D9316A8F43017CD2667C622ABA9|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|gbc/images/Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|C2D5E22F2A7DB9A5CEB272989ECC24014960225C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|gbc/images/Pokemon Pinball (USA, Australia) (Rumble Version) (SGB Enhanced) (GB Compatible)-marquee.png|E6187AFBBD6AC8B7D73489C652F3E1DA6F5BA62A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Pokemon Puzzle Challenge (USA, Australia)-marquee.png|441EFA5B516B67D923F8BAA66D574C7BCE298334|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.007
+skip|gbc/images/Pokemon Trading Card Game (USA, Australia) (SGB Enhanced) (GB Compatible)-marquee.png|57AA536675BFD9BA62D52C503E600F868A311793|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|gbc/images/Super Mario Bros. Deluxe (Europe) (Rev 2)-marquee.png|78EA36EB6CB9B2E2B6ACCB074F22F249720ECCDA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Tetris DX (World) (SGB Enhanced) (GB Compatible)-marquee.png|7DE63FA98D1C512CBAA3CF37785AD4BCCC0F6260|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Wario Land 3 (World) (En,Ja)-marquee.png|7D5552580EB8F868E9BF68C900EEFB1C3F6FCC69|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|gbc/images/Wario Land II (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|70C4D9CE993FA7430D8996EFF0E88E30117428A5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|jackbox/images/The Jackbox Megapicker-marquee.png|8BB25E5C0BBF9292691921471D881BD8D122B97A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|jackbox/images/The Jackbox Party Pack 10-marquee.png|1DAE937F24396297361447EFD2D8BFC2A3DA9392|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|jackbox/images/The Jackbox Party Pack 2-marquee.png|FFF45BFCA3E376C5466B57E8CD602B29753A107B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|jackbox/images/The Jackbox Party Pack 3-marquee.png|21329A2A16A83DFB97004FAF0822B94C81245917|auto:mode=glow;size=1;str=0.9;sens=0.5|0.296
+skip|jackbox/images/The Jackbox Party Pack 4-marquee.png|9514A122724E6CF021DA74F9D937A6CAAC782DEA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|jackbox/images/The Jackbox Party Pack 5-marquee.png|9B193D06847A07CD7663900B26BE25C748784E38|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|jackbox/images/The Jackbox Party Pack 6-marquee.png|5088673FC3C6521DE34D17CC38B8482EC7460395|on:mode=outline;size=1.5;str=0.9;sens=0.5;pts=+0.549,0.625|
+skip|jackbox/images/The Jackbox Party Pack 7-marquee.png|BFBA66E2397206ED1FAD60B9E65BB631322BD9AA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|jackbox/images/The Jackbox Party Pack 8-marquee.png|5AF077D400C80EE924E01EB9584E66EDDBB4CBA3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|jackbox/images/The Jackbox Party Pack 9-marquee.png|8814584801D15E403F939F4423FA358A530D2862|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|jackbox/images/The Jackbox Party Pack-marquee.png|89C4598F43411DA8944D131E3476DB7A28A7D530|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|megadrive/images/Aladdin (USA)-marquee.png|3DF9C5B6A7D3B5DE3EC6EF79BFD88ECB55B691D3|auto:mode=glow;size=1;str=0.9;sens=0.5|0.061
+skip|megadrive/images/Bonanza Bros. (USA, Europe, Korea) (En) (Rev B)-marquee.png|14170E93909F0622ECE348D3BCD78AE2AFA09D44|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/Ecco the Dolphin (USA, Europe, Korea) (En)-marquee.png|FCE1A314599D8DAC5EA9987A21CF5739102534E9|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|megadrive/images/Golden Axe (World) (Rev A)-marquee.png|6522931E0C19892BA733D06C46A05DC43F228084|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/Gunstar Heroes (USA)-marquee.png|6F975538A9B7EE98EE1902FC52BDB70DF0EA38B8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/Micro Machines 2 - Turbo Tournament (Europe)-marquee.png|7166D8B64156A6879D0E32D6BE0EF23E7D82622A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/Phantasy Star IV (USA)-marquee.png|C909CB6805F8F03EE4FC240FE584E65ABDC5478D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|megadrive/images/Shining Force (USA)-marquee.png|6DEB625E814698CFE5D539B604B5F0D7F850BF3B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/Streets of Rage 2 (USA)-marquee.png|EE28D2C825428CED59B0F8EE4434E6B4246305BF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/ToeJam & Earl (USA, Europe, Korea) (En)-marquee.png|3E33EE299783CF685051E49540EBE3E5C768CA75|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|megadrive/images/Vectorman (USA, Europe)-marquee.png|CC0A258DC169EBE81667BA36C2EEBAC513BB1A98|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/1080 Snowboarding (Japan, USA) (En,Ja)-marquee.png|99EBD7802D34C511C82DAC3CA9C9A8453701EE32|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Banjo-Kazooie (USA) (Rev 1)-marquee.png|2877125961E8E56F30E1BD2CA718C05DC6B51F72|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Banjo-Tooie (USA)-marquee.png|25F76F2E9947A15B542EB7BCC767348203010D20|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Beetle Adventure Racing! (USA) (En,Fr,De)-marquee.png|81888814EC5BB063D456392AE4F822AA9654285E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Bomberman 64 (USA)-marquee.png|BED197A4ED9A7ED8640578BF6FFFDB9B1DF26489|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Conker's Bad Fur Day (USA)-marquee.png|52895E19D42EFEA2A11C495B78A658D71D0CE451|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Diddy Kong Racing (USA) (En,Fr) (Rev 1)-marquee.png|BC1D1B09D04DEDE153556799A425FD2F17CAD4B9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Donkey Kong 64 (USA)-marquee.png|118990DF6F8B268DDD85054EB0273C954CF08902|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/F-Zero X (USA)-marquee.png|60CCBC47000634DE49F97D6F513594663EE220EA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|n64/images/Gauntlet Legends (USA)-marquee.png|016A8C1967BBD1E130137AB5124FFADF951E498D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Goemon's Great Adventure (USA)-marquee.png|E8773F792EE0C7C050C6C1416522DF1C1C005A2A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/GoldenEye 007 (USA)-marquee.png|E4355ED69D80E532A1EDFC7D09C4D07BB694005E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Harvest Moon 64 (USA)-marquee.png|077A830713262FAFAFE95705B79339F7913806F6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Kirby 64_ The Crystal Shards-marquee.png|EF9170D99CE0729B34AD928B0A9243A172CEDABA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|n64/images/Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)-marquee.png|F7C6F83B2B5BABAA1D26DE082724F3687FE34A82|on:mode=glow;size=2;str=0.8;sens=0;fine=1;pts=+p0.598,0.732/+p0.615,0.699/+p0.628,0.703/+p0.653,0.696/+p0.691,0.699/+p0.713,0.699/+p0.733,0.696/+p0.556,0.704/+p0.537,0.706/+p0.515,0.697/+p0.51,0.7/+p0.555,0.342/+p0.579,0.348/+p0.604,0.347/+p0.646,0.347/+p0.668,0.344/+p0.688,0.346/+p0.697,0.346/+p0.571,0.336/+p0.594,0.348/+p0.624,0.35/+p0.623,0.334/+p0.65,0.339/+p0.675,0.348/+p0.594,0.336/+p0.528,0.681/+p0.572,0.696/+p0.596,0.682/+p0.629,0.709/+p0.645,0.694/+p0.659,0.682/+p0.673,0.682/+p0.701,0.71|
+skip|n64/images/Legend of Zelda, The_ Majora's Mask-marquee.png|01F4C886782419AB0DE5ACC7A845383D08456E3D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.016
+skip|n64/images/Mario Golf (USA)-marquee.png|DE02A5310F789CD683C54F81D80D58F916C1C71F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Mario Kart 64 (USA)-marquee.png|84D0FFD6D87B2AF0D8AC7D4209F24CF9E818032C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|n64/images/Mario Party (USA)-marquee.png|87D676E298514077F534B6FD4CCBBC717A94DFE4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Mario Party 2 (USA)-marquee.png|78793779706949F6F0D01FCADE63F036D03795E7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Mario Party 3 (USA)-marquee.png|AFB72675F523099B4C43369F1802D961A4212D0C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Mario Tennis (USA)-marquee.png|75A32F67080E006FFDDD3FCB0DA2A24CEBC6E4A9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Mystical Ninja Starring Goemon (USA)-marquee.png|49238690308F4E52D6D3315F83DB59EBF6BB70B2|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|n64/images/NFL Blitz 2000 (USA) (Rev 1)-marquee.png|915064609F0806EF1005A74979F8D6B00D10F731|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Paper Mario-marquee.png|0B900555B58465D1AB3E0129DB4D003A160DF34E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Penny Racers (USA)-marquee.png|1798D8D048DE4F095B1294001A7A95F9B85C3D5A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Perfect Dark (USA) (Rev 1)-marquee.png|CA269A42941F5D43531BDD0F827CEC852FD68CE7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Pokemon Puzzle League (USA)-marquee.png|8FD1015E873341327A9A3AE6C57AB3F0353DD967|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|n64/images/Pokemon Snap (USA)-marquee.png|7CD8D59BFB4B1F64CBF6EEF1B7CCE8C524BFCE84|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Pokemon Stadium (USA) (Rev 2)-marquee.png|56CFADF477917F148A350FC439E836FE2296BBF9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Pokemon Stadium 2 (USA)-marquee.png|4B25E22B51EE0941DAB92D32EF6ED310BE2C8D5E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Rayman 2 - The Great Escape (USA) (En,Fr,De,Es,It)-marquee.png|C891E2DD35C7F8D8E8A0BE1CF18E3AD415372ED0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Ready 2 Rumble Boxing (USA)-marquee.png|0B903D6588077E998AD23757CD0F269BA1AB8205|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Rugrats - Scavenger Hunt (USA)-marquee.png|E5D3BFD5763B5BFBD9D7A062BD2714833C8D932E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Snowboard Kids (USA)-marquee.png|261706B1713DF292832B3B07E41C6546B754AF48|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|n64/images/Star Fox 64 (USA) (Rev 1)-marquee.png|BA3BBED7E3827F725CAC10D03801B3DFFC04B044|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Star Wars Episode I - Racer (USA)-marquee.png|A4AEAACC949D628994674A67710340DEA6C70755|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Super Mario 64-marquee.png|4D7B19074F0E6CB6EF73B7249C367D569F37A1F7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Super Smash Bros. (USA)-marquee.png|51204ED57396551EB489A414894DA02A3767B977|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1)-marquee.png|F1637A6A0C1DE49BAB7F379950787E1BF5FAC518|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|n64/images/WWF No Mercy (USA) (Rev 1)-marquee.png|5DB10D311C9E8AB355FD9F3AEFDEDA57F1C8B045|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.019
+skip|n64/images/Yoshi's Story (USA) (En,Ja)-marquee.png|FFEAE4EB63C753BA3149EBCEF499B872477C0E49|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Advance Wars - Dual Strike (USA, Australia)-marquee.png|E0E195D984B973E1414CD4305792FD93A6CC40D6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Apollo Justice - Ace Attorney (USA)-marquee.png|6BAD0FCBDA2DC03841742A045EA1F67405224857|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|nds/images/Brain Age - Train Your Brain in Minutes a Day! (USA) (Rev 1)-marquee.png|709C5B6F2AFBA729CC76AC15B08D701A8A1B2AB7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|1.000
+skip|nds/images/Chrono Trigger (USA) (En,Fr)-marquee.png|2E08B10D32BAA4E2667649BE871DCD56F9580DDE|off:mode=glow;size=1.5;str=0.9;sens=0.3|
+skip|nds/images/Clubhouse Games (USA) (En,Fr,De,Es,It) (Rev 1)-marquee.png|E7CABE73C2E641589BCA405978C0C6E1DC24CBC9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Dragon Quest IX - Sentinels of the Starry Skies (USA) (En,Fr,Es)-marquee.png|7A22336B4081F03CA300A3A329237EBDC6CEF1E5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Kirby - Canvas Curse (USA)-marquee.png|5CCBC002218849E0CF7A5CF72DE09B361AD76881|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Kirby - Squeak Squad (USA)-marquee.png|7078752FDD894E8C9956751F2038242E1BA3A51D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Kirby Super Star Ultra (USA)-marquee.png|CD9D8FD05FE514D36958877ED669147F29BF241D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Legend of Zelda, The - Phantom Hourglass (USA) (En,Fr,Es)-marquee.png|A5EA777F0E73E203D60F4574BBECCEB6E1D509CB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Legend of Zelda, The_ Spirit Tracks-marquee.png|4C3916AA1F5640F05095EFF8AAD6E1C70004F602|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Mario & Luigi - Bowser's Inside Story (USA) (En,Fr,Es)-marquee.png|38F9DA647F7590CBA9463CDB44D2C43CDE947EA1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|nds/images/Mario Kart DS (USA, Australia) (En,Fr,De,Es,It)-marquee.png|4070A5D56A0F3101FB7155BA2A72FC483F963FBB|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|nds/images/Mario Party DS (USA) (Rev 2)-marquee.png|BB9B877212D8706439586C7B9C51CA5C3ADA203C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Mario vs. Donkey Kong - Mini-Land Mayhem! (USA) (En,Fr,Es) (Rev 2) (NDSi Enhanced)-marquee.png|C7654A47721E1D78DAF95DC80F3AA8249B02D48D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Metroid Prime - Hunters (USA) (Rev 1)-marquee.png|F6989770657D149363929AB816D745D28C62793E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|nds/images/New Super Mario Bros. (USA, Australia)-marquee.png|E1CCCF90E604CF6DFD2BE7BB95DE23016F595661|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|nds/images/Nintendogs - Best Friends (USA)-marquee.png|EB3C812AB818C155631CFC4886CE0940D8EDBF07|on:mode=outline;size=1;str=0.9;sens=1;pts=+0.713,0.315|
+skip|nds/images/Peggle Dual Shot (USA)-marquee.png|3C5989D17CA3699E09691E7082DE5CAB2865EBD8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Phoenix Wright - Ace Attorney - Justice for All (USA)-marquee.png|D023497E721115A1224C5472D77FE29BE19DF944|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Phoenix Wright - Ace Attorney - Trials and Tribulations (USA)-marquee.png|F49A016EB391997BE318149E54E3F5346B6E2C1D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Phoenix Wright - Ace Attorney (USA)-marquee.png|7877C97FADB52CFF71D634CF6583BFAB5FEA398E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Plants vs. Zombies (USA)-marquee.png|F26DFF69D41BB124F4E9F851E112D6C4C7F06216|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon - Black Version (USA, Europe) (NDSi Enhanced)-marquee.png|8DC2F65191AA5FD8DDFD5D61E23D4A709604397C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.009
+skip|nds/images/Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced)-marquee.png|D65C0F07E65F0DF2CC44A312B8807876B98B52B1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon - Pearl Version (USA) (Rev 5)-marquee.png|F7B0C95B99B631857337F3C41263578B01305561|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|nds/images/Pokemon - Platinum Version (USA) (Rev 1) 2-marquee.png|F408A0066C4155FEB32F4BBD0C41821980AFA26E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon - SoulSilver Version (USA)-marquee.png|95FF8D1A779BFF2D74144A7B81F364C242F3A23A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon - White Version (USA, Europe) (NDSi Enhanced)-marquee.png|B2FB588C0AB0019BB9ECA196C1ECE19C7D4D0C8E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon Conquest-marquee.png|B7C521E405E53581C2F515E8082CE240FAE58ADE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.004
+skip|nds/images/Pokemon Mystery Dungeon - Blue Rescue Team (USA, Australia)-marquee.png|21FA3B7206BC8F7D1E78B80655AC6265FA837787|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon Mystery Dungeon - Explorers of Darkness (USA)-marquee.png|44B1C0CCB59CBD734C1C997C722783331E5B0D1A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|nds/images/Pokemon Mystery Dungeon - Explorers of Sky (USA)-marquee.png|D3B9C5159DDBC99FB7D53488FAC49648EE1BCBA2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon Mystery Dungeon - Explorers of Time (USA)-marquee.png|CE66B0896297217BF50C8061A6173A751C267FC3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon Ranger - Guardian Signs (USA, Australia)-marquee.png|733BFBCC94DFE2CC521555D4A14CA61035FE8A30|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon Ranger - Shadows of Almia (USA)-marquee.png|CF8C790C27064DAD29F0103AD068ACEF3B9FB120|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon Ranger (USA)-marquee.png|E927CD9ED2065073769C4D8F6628CD259C31F8A9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Pokemon_ Diamond Version-marquee.png|9B13046316E8743D482FA748B6DE2727471321AC|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|nds/images/Pokemon_ HeartGold Version-marquee.png|B7D7BFC5A5FA06ED575CF2497E6CCCE8BA05607F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|nds/images/Pokemon_ White Version 2-marquee.png|037480C7699AEDCDFA722236A8D0BF333BD1933D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.004
+skip|nds/images/Polar Bowler (USA)-marquee.png|B6D4FF8DF44F24119E9B682AE596F6B8954ABE3B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Professor Layton and the Curious Village (USA, Australia)-marquee.png|D5E0FE437EDAAF1FEF4D0080AFF386B40C72869B|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|nds/images/Professor Layton and the Diabolical Box (USA)-marquee.png|03794387C4FF685C14592FBEE03FB9ACE70701FA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Professor Layton and the Last Specter (USA)-marquee.png|3664C86CED25300CFC5C48223C6AFCB7DC92E7FD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Professor Layton and the Unwound Future (USA)-marquee.png|F570432A4EA0D49717428BA7EC25196A6B401B2D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.008
+skip|nds/images/Sonic Classic Collection-marquee.png|05D3F762D26FCCDAD23E4A7F1114D9AEEC33F10B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/Super Mario 64 DS (USA, Australia) (Rev 1)-marquee.png|4414089039C8DB3A7F5CC9D1AFC2E92436810365|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|nds/images/Tetris DS (USA, Australia)-marquee.png|5B340E00AB3021C88A7ED4E44C85E44BF6B00AB2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|nds/images/WarioWare - Touched! (USA)-marquee.png|47DEE483090F4FC8FCA6569231ADB4E798C8EAF2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.370
+skip|nds/images/Welcome to Animal Crossing_ Wild World-marquee.png|C8F93BCAD3334B0FA50720E4D9B1CA3CABBAF136|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nds/images/World Ends with You, The (USA)-marquee.png|6A68744C75664BD9DB7E56C95DA95AA727749D35|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Battletoads (USA)-marquee.png|6FC3C668E7C0A4F60C095E096EEB571BD5879D0F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Bomberman II (USA)-marquee.png|18F0ACE063B52BB4786062218582DB45C935680A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Bubble Bobble (USA)-marquee.png|B7FAEBC6BAD21E663A6B204B7BBBC7A2F8E979E0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Castlevania (USA) (Rev 1)-marquee.png|A30637CFE4481E3DF5B1A7FFB502A8CE14BC60E0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Contra (USA)-marquee.png|D5C10E2205DC499918AF260A80442141D4176235|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Double Dragon II - The Revenge (USA) (Rev 1)-marquee.png|8E79E8A3B19C2D8CC2479B4E2683682A044FA3EC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Dr. Mario (Japan, USA) (En) (Rev 1)-marquee.png|FDA263F094FEDF02A8E5A0586105F871606CC648|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Excitebike (Japan, USA) (En)-marquee.png|1ACAD02155A20385F18E125DF14B12CD04CC9BB3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Galaga - Demons of Death (USA)-marquee.png|7C42D1F506D40802C3DC765C3A22B5B9C593673B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Ice Climber (USA, Europe, Asia) (En)-marquee.png|D83691C52B0F5A936711533262A12C7445C3BF78|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|nes/images/Legend of Zelda, The (USA) (Rev 1)-marquee.png|5A5ECB4440A9EEA8C2C9F06587899DA43EE9CC38|auto:mode=outline;size=1;str=0.9;sens=0.5|0.220
+skip|nes/images/Mega Man 2 (USA)-marquee.png|0ABC11E29FA345C909D7E2C24FAC3722C0D6A707|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Mega Man 3 (USA)-marquee.png|5C68903C806D296CAC21458FAE18E3FC42576C47|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.015
+skip|nes/images/Mega Man 5 (USA)-marquee.png|89074AE5A28A4C2FDDA60D8ED84DF91CE1860499|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Metroid (USA)-marquee.png|97814038967DDAFADA1E5A662F23B57F43C7C6C7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Punch-Out!! (USA)-marquee.png|9E66D1568B57672195B39D871A1BE82704D5D760|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/River City Ransom (USA)-marquee.png|3C795981687A7BB11092405424175BF890B3B16B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.016
+skip|nes/images/Super Mario Bros. (World)-marquee.png|C54540F59C55C06619BEA2D20149F538139D553B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Super Mario Bros. 2 (USA) (Rev 1)-marquee.png|7A1C83F0887A1A0D82D61C861975EAB25741AAB8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Super Mario Bros. 3 (USA) (Rev 1)-marquee.png|0F836DB85525B1EE384F8BEB5124000624E37DB1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|nes/images/Tecmo Bowl (USA) (Rev 1)-marquee.png|C12BC136B26480EE22B4C9F657896713C58707A6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|nes/images/Zelda II - The Adventure of Link (USA)-marquee.png|410C00247A691220D18B028C3C9ABA130A0735B8|auto:mode=outline;size=1;str=0.9;sens=0.5|0.116
+skip|ports/images/2048-marquee.png|9312D195AB8BF052D08DACB6DF8468F7D1D4D28E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ports/images/craft-marquee.png|A4CF4F9A67649E728193D617B4E9F1903BB5E2CE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ports/images/gong-marquee.png|1C427480D4A3979240D26EDC093F263DA9810CC5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ports/images/mrboom-marquee.png|E6045BF426BC5890F0080A373E2BB8D489920A92|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ports/images/xrick-marquee.png|2651EC0EE6B4E1F6B7417B2CE58B13D18FC3FD79|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Burnout 3 - Takedown (USA, Canada)-marquee.png|C9CFD0D2D4B9DD0DF8E7431EDDD435E50715844A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Burnout Revenge (USA, Canada)-marquee.png|08B7DC15D632F98582908842240E2DFA84F2DBF5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.011
+skip|ps2/images/Champions of Norrath (USA)-marquee.png|8C88AD98E3F5709C6DC9A838F4DCA5530D3FD227|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Destroy All Humans! (USA)-marquee.png|70664E126059D2970447E71CC230EFF63DAB7718|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Dragon Ball Z - Budokai 3 (USA)-marquee.png|B2B1A4FF9B6C6F4FF550A8CD0780C219E3E09695|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Dragon Quest VIII - Journey of the Cursed King (USA)-marquee.png|1612FD2D32D223ADDA850455AF5B17A80B05E2F0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Fight Night Round 3 (USA)-marquee.png|7692C2263968C910DBA05C45BFA636666D2AD682|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Final Fantasy X (USA, Canada)-marquee.png|A177E59293A526C52DB3E793871AABEAE82DA38F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/God of War (USA)-marquee.png|4428E50CE9A5CF9FEE97D2DBC3B9FEC699279D21|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Grand Theft Auto - San Andreas (USA) (v3.00) (Rev 1)-marquee.png|D28119F65A9F9E3692EC61482E6A944F548D32CC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Guitar Hero II (USA)-marquee.png|C6FEAB48C4BD0AD8AC1066807C63C86DA2B79736|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Guitar Hero III - Legends of Rock (USA)-marquee.png|59AB558A1C2BB6C1CA1E8651C8EC934477069AD7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Jak and Daxter - The Precursor Legacy (USA) (En,Fr,De,Es,It) (Rev 1)-marquee.png|8BF0EC4D501259917A772FF19B557328B7FE9C3B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Jak II (USA) (En,Ja,Fr,De,Es,It,Ko) (v2.01)-marquee.png|B06ADA88EAAF4A8659FE1FEEB85172C14018D6B7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Katamari Damacy (USA)-marquee.png|7D46A10870FEA9F2D068FEC705EE7CD7C4D00651|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Kingdom Hearts (USA)-marquee.png|97D2759E7D0A64527E28EB2051182740B08A5BB3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.023
+skip|ps2/images/Kingdom Hearts II (USA)-marquee.png|AF10E09C257638664B981C6E6985B74E73A51EDC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Marvel - Ultimate Alliance (USA)-marquee.png|67B4938430F33C4298147F8B19338900A70408BF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Midnight Club 3 - DUB Edition Remix (USA)-marquee.png|62842CF885B7BE9FBFD80D68309B2DCD57DB0184|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Mortal Kombat - Shaolin Monks (USA)-marquee.png|B8AD9BF665DC263BFD6E1D9DEEDAD24726B46823|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Psychonauts (USA)-marquee.png|DB6E1517C14D3A364EF7C78DD7D10754BE1060F3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Ratchet & Clank - Going Commando (USA) (v2.00)-marquee.png|61282A073A55C455079944A21C4FD958895AF572|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|ps2/images/Ratchet & Clank - Up Your Arsenal (USA) (En,Fr,Es)-marquee.png|5194991CD6566B3E19E87C7EADE34E1E88489AED|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Ratchet & Clank (USA) (En,Fr,De,Es,It)-marquee.png|A69AE94CCC22D7F8F9B8AC3155B26F2E19DA092A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|ps2/images/Shadow of the Colossus (USA)-marquee.png|5BC0A8FDD8B1682454DA2CDA01F8B0447AB52F64|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.025
+skip|ps2/images/Sly 2 - Band of Thieves (USA)-marquee.png|66F1BA9C39D07523295CE532904088D44DE00E44|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Sly 3 - Honor Among Thieves (USA)-marquee.png|67D297E4FE8AF827C44D4FBFF4C04ACB657FD74D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|ps2/images/Sly Cooper and the Thievius Raccoonus (USA)-marquee.png|7628A4D39DEE7279E82FF837B85C410CDEC58D80|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Soulcalibur III (USA)-marquee.png|57D8C0F97DB69A6C2AC54320C351222B36EA2B5F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Star Wars - Battlefront (USA)-marquee.png|4C286221B0907C719B817334384E9BB68A33605C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/Star Wars - Battlefront II (USA) (v2.01)-marquee.png|0492CF9601941C2DF0AD59FD792C1811A40B5094|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|ps2/images/Tekken 5 (USA)-marquee.png|01C14FF3860770199666942FBFDFFE653C000251|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps2/images/We Love Katamari (USA)-marquee.png|BB54CFF7B3BAD9646EC32AE8FAF84D005BA2620C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/Demon's Souls (USA)-marquee.png|4E0C544425228BF083379D451CCE78D19ED7192F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/Last of Us, The (USA) (En,Fr,Es,Pt)-marquee.png|E0476996BA8B20FD6D6CEEF8C003BCAE950511AF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/LittleBigPlanet - Game of the Year Edition (USA, Canada) (En,Ja,Fr,De,Es,It,Nl,Pt,Sv,No,Da,Fi,Zh,Ko,Ru)-marquee.png|D9FD6A5B4D7D334D1D738D682064AC1813F51C48|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/LittleBigPlanet 2 - Special Edition (USA) (En,Fr,Es,Pt)-marquee.png|01954332BFDB64AB2578C8685F92B82BEDD13984|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/LittleBigPlanet 3 (USA) (En,Fr)-marquee.png|3EEE4552C59A917FF7B5B339B320D260470579D5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/ModNation Racers (USA) (En,Fr,Es)-marquee.png|92ACDE5C1CFC49C836E4D5CF2325ABAE6372A7ED|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/PlayStation All-Stars Battle Royale (USA) (En,Fr,Es,Pt)-marquee.png|E6D7804DDCE99167A88D27386CC6A31D35EBF886|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/Ratchet & Clank - All 4 One (USA, Brazil) (En,Fr,Es)-marquee.png|974CBE4262917DBB649EC0FF077D2B432B03F6BF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/Ratchet & Clank Future - A Crack in Time (USA) (En,Fr,Es)-marquee.png|A80CEE6F9B5DF3B4CB01545AA5360B58827E7B5F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/Sly Cooper - Thieves in Time (USA) (En,Fr,Es,Pt)-marquee.png|87C0C417501650A6A10EF57F9FA73814E3D67458|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|ps3/images/Uncharted 2 - Among Thieves (USA, Canada) (En,Fr,Es)-marquee.png|F018F954A6E873DEA418204B811027CEC9DF0376|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|ps3/images/Valkyria Chronicles (USA)-marquee.png|109648BD4FB1DFC3822E4EF2A72C45CDFE511A2B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Ape Escape (USA)-marquee.png|901B4523031592EFE174DCFD2BFC8D75300B8602|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.017
+skip|psx/images/Castlevania - Symphony of the Night (USA)-marquee.png|1024D8C9EE004EDC959FE865A0DF48CDD97EA055|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|psx/images/Chrono Cross (USA, Canada) (Disc 1)-marquee.png|4CD67BD06B5699BF9D4DB70F8234F19CAA83AC56|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Crash Bandicoot - Warped (USA)-marquee.png|99697CA5DE29EE3F6B874DDA9BF1CA5BEBFB7525|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Crash Bandicoot (USA)-marquee.png|A6F694F581CE382847B257EFE961576ADB5F1F41|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Crash Bandicoot 2 - Cortex Strikes Back (USA)-marquee.png|0577E40DABF8E2AD3C2174FBEEF5007F8C659A64|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Crash Bash (USA)-marquee.png|18C86DF4B4905C35E818E7393BBB8A6EC5C915D0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.017
+skip|psx/images/CTR - Crash Team Racing (USA)-marquee.png|614D9B5E20932DEE812CA26778E7D025BC95929F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Digimon World (USA)-marquee.png|75A87730F8CAF809C24657A32428FB8833A96C71|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Final Fantasy IX (USA, Canada) (Disc 1) (Rev 1)-marquee.png|1AA6480C63740A370F92B4A2E179B85B7FBFE262|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.027
+skip|psx/images/Final Fantasy Tactics (USA)-marquee.png|E277ECFE7961BF2A1CBA05156103EDD4EC9E7A45|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Final Fantasy VII (USA) (Disc 1)-marquee.png|2DDFE50F706F182DB6D7D6833BF057895FA4ED3C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Gran Turismo (USA) (Rev 1)-marquee.png|5BEFB7E5209AB4274739B49B71CB1F8217FCB5AD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Gran Turismo 2 (USA) (Simulation Mode) (Rev 2)-marquee.png|173D4B514F1C127C4669341FF3B670813F77CDB7|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|psx/images/Harvest Moon - Back to Nature (USA)-marquee.png|54ED0F18095B36DFB80E66549945B0FA418FD7DD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Hot Shots Golf 2 (USA)-marquee.png|56991085957423A4F3CD6015B3222F7745329517|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Legend of Dragoon, The (USA, Canada) (Disc 1)-marquee.png|FE5598E30049829F6DDE2C5912FECB37B70A1174|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Medal of Honor (USA)-marquee.png|7CB0827F3D5CD76B7D4C5515C34A93A27FD911A0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Mega Man Legends (USA)-marquee.png|A7470FB4DA3C928A2945BC8350669C00CF4E40FE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Metal Gear Solid (USA) (Disc 1) (Rev 1)-marquee.png|F719E51957085F83FF23017AA442FC4997C23F49|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Nickelodeon Rugrats - Search for Reptar (USA)-marquee.png|2F891C7B7352FDC95898FCA853ACDC674BA8DB24|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Rayman (USA)-marquee.png|27C5F76EDA049C0B51BF92D363CBDCFDC068C343|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Spyro - Year of the Dragon (USA) (Rev 1)-marquee.png|9DF4E63E03D7468EE704B9BA1A67819EFAAE20FA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|psx/images/Spyro 2 - Ripto's Rage! (USA)-marquee.png|3AF729D31FB64C33571315E37A7E0BC385DD28FC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Spyro the Dragon (USA)-marquee.png|9EB3C2036516CF958F6B93A945BB0C795E2E6C70|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|psx/images/Street Fighter Alpha 3 (USA)-marquee.png|624294B5CA4FDC94776D087792910C2BD3C1BF08|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Tekken 3 (USA)-marquee.png|EE14C3F4EA8D8F59A79D881325042AC89CD239E2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Tony Hawk's Pro Skater 2 (USA)-marquee.png|ED59C85381F608704A46B7618393FB0B453EE18E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|psx/images/Twisted Metal 2 (USA)-marquee.png|CE46592CC2CF34EEE8AFEEE288ACFC10FE369E88|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/baseball-marquee.png|467A912BD8B1EB6D1EFEBC7F0F96BE0067DEF1A9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/football-marquee.png|DFBC99F7DE9A6854B48389070DE34E73C7FBD4C3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/freddi2-marquee.png|A05A49C694DD2FBCBE6AF55E18C96D2F81648B4B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/freddi3-marquee.png|BB4F3CF9DB9B7A0F42FBF194A7B3B910B5D0849E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/freddi4-marquee.png|A1E1BDA2293E5E5FD50DA999E2D5C748FE0CEE7B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|scummvm/images/freddicove-marquee.png|4E9E02B0A3F5FED78E9215FE420E4DA616CBA881|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/freddi-marquee.png|4F5C1D41B14D81AE6FF968489F7D424751D831CF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/pajama2-marquee.png|1CF901CD3A4D86EC4DD9F918EAA1E6C825F7D5B7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/pajama3-marquee.png|2DCB768F2FA90A6C91903321C0FA70F8E519643D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/pajama-marquee.png|D9E50B494BDBD2F0BB5B1B9FA8B4B5844B203007|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/puttcircus-marquee.png|0D7EB059775B46E0D725AE301CC99F634F5D167A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/puttmoon-marquee.png|23258566D58FCE9B6E79042D0ECBF23B97458826|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/puttputt-marquee.png|B6AE0C61DDAC2CD8B4FD0B99822887F1D518FD10|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/puttrace-marquee.png|8D68CA484F744135E83A43FD6DFEDF8A8FC07550|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/putttime-marquee.png|7843F99E8567BABA7FDFE54A3B0DCF5E97E81AFD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.012
+skip|scummvm/images/puttzoo-marquee.png|0A47FF5D23C569E0532CD07E9A7DA9D662E1541F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/soccermls-marquee.png|7CE488F0DA154227928A64570A4E2970779E1729|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.009
+skip|scummvm/images/spyfox2-marquee.png|4032D63B595EB18EF6F731CF59B1BFA16EB0232D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/spyfox-marquee.png|4CDE80F19ADEDFB1147297F57DBB42F8E3FA1770|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|scummvm/images/spyozon-marquee.png|6A1B2E5AFF5B51CEB61B2C77BD380C3465C7BB4A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Donkey Kong Country (USA) (Rev 2)-marquee.png|C213C0FC54BFDB6585BFDF4F4DE84855ADF5D6B9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Donkey Kong Country 2 - Diddy's Kong Quest (USA) (En,Fr) (Rev 1)-marquee.png|7586518E3B35B4444D7C52F226271248DF6470D7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Donkey Kong Country 3 - Dixie Kong's Double Trouble! (USA) (En,Fr)-marquee.png|A84446FD6AE202BF29DCC6AD13EECF7C478D4C8E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/EarthBound (USA)-marquee.png|53CE857FA73669F5B9FBA2FAF28E52F7EAE0A122|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Earthworm Jim (USA)-marquee.png|9CF6A5347DF093C875356FC7D9825BFAE3A4DC1B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Final Fantasy III (USA) (Rev 1)-marquee.png|028ED769B072B17E38D9DB6CB173111FBA774C9D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/F-Zero (USA)-marquee.png|78332556CA6688AA294F2F5879104A42E4E81780|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Kirby's Dream Course (USA)-marquee.png|B7B71D7C84AA68CF5143611B065E256519A6FB73|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|snes/images/Legend of Zelda, The - A Link to the Past (USA)-marquee.png|C40911315D52BB3BCF5CFBB91B0344B66F144B6B|on:mode=glow;size=1.5;str=0.8;sens=0.1;fine=1;pts=+p0.546,0.602/+p0.51,0.619/+p0.511,0.598/+p0.511,0.599/+p0.529,0.581/+p0.53,0.604/+p0.558,0.579/+p0.596,0.58/+p0.575,0.581/+p0.442,0.624/+p0.451,0.579/+p0.488,0.626/+p0.638,0.581/+p0.658,0.581/+p0.709,0.581/+p0.708,0.605/+p0.709,0.629/+p0.74,0.589/+p0.728,0.627/+p0.788,0.582/+p0.78,0.583/+p0.771,0.625/+p0.744,0.622/+p0.809,0.58/+p0.75,0.151/+p0.748,0.173/+p0.74,0.197/+p0.642,0.198/+p0.66,0.155/+p0.632,0.198/+p0.631,0.175/+p0.631,0.151/+p0.609,0.152/+p0.61,0.183/+p0.582,0.176/+p0.581,0.151/+p0.581,0.203/+p0.563,0.198/+p0.534,0.175/+p0.536,0.152/+p0.536,0.199/+p0.484,0.152|
+skip|snes/images/Lion King, The (USA)-marquee.png|8CAC8738336152DA3BB13F4450FCE633E22368A9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Mega Man X (USA) (Rev 1)-marquee.png|300493CAF574B5AABFEE83E302546AE074E61817|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Mega Man X2 (USA)-marquee.png|EA687DF096EE085C34F51B76967B133D099D663B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Mega Man X3 (USA)-marquee.png|EB63F3B3E9E73FBE5A299BE4E5BA73D69B64BB83|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.011
+skip|snes/images/Mortal Kombat II (USA) (Rev 1)-marquee.png|474BD9E450456A47E952F3993E3EE42FE3170726|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|snes/images/NBA Jam - Tournament Edition (USA)-marquee.png|0E9734A33F7988C5886413F75C96448E510D8006|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.026
+skip|snes/images/Secret of Mana (USA)-marquee.png|DE2B7FFA28B6D962538EBE7C9C3F6F90F50FC430|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Star Fox (USA) (Rev 2)-marquee.png|BBC550B72DD64863C711E72233E4E33110CF7E7A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Street Fighter II Turbo (USA) (Rev 1)-marquee.png|227850272AF504CD704824545D7F90A54B873EC4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|snes/images/Super Bomberman 2 (USA)-marquee.png|617DCBC4D4E0B46A7E5482B7C0E355BFE3FFF951|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Super Mario Kart (USA)-marquee.png|D52557FFA54D1F5CC339B51924626F9AD8F5CE70|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Super Mario RPG - Legend of the Seven Stars (USA)-marquee.png|01CC2AB4975A87A95C65DC6D7B325F4DE916F8DF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Super Mario World (USA)-marquee.png|011E1A1D27E6982C00DA71E8126310EB2CC27E39|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Super Mario World 2 - Yoshi's Island (USA) (Rev 1)-marquee.png|FAE04D158C741E45D6BDD8A8331F90FA23651339|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Super Metroid (Japan, USA) (En,Ja)-marquee.png|7CDA013DBEF7C086B91BBE43B6644412C3AD8D33|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|snes/images/Super Punch-Out!! (USA)-marquee.png|8DBECFCC736E919BB2619769A1F26522DB7923FF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.014
+skip|snes/images/Teenage Mutant Ninja Turtles IV - Turtles in Time (USA)-marquee.png|F89CA40D1F7F9C52042C0609D6B11EA1EC02D578|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|snes/images/Zombies Ate My Neighbors (USA)-marquee.png|062A69AF658B52432CBB4AB25CCB69054FBE8DBB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|soh/images/Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)-marquee.png|1337EF3052C6A1854FEE5B8FBEEE763FC61CBBF8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|steam/images/Age of Empires II (2013)-marquee.png|327AE0FDEE81FD64E578DE26A40EBD5CA5CA2432|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.004
+skip|steam/images/Age of Empires II Definitive Edition-marquee.png|56785D74FD314F16EB0AF0ECB7F169DE709D64BB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Alien Swarm Reactive Drop-marquee.png|77A7167BD4E824746C65CDF7FF91CC21685C2BDA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/appid_204360-marquee.png|1ED5ED0D08154660DB2E03FD83F956A3A30F0FFF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/ARK Survival Evolved-marquee.png|970F0012BE61EEA0944F486A74AD7CE11D3B5741|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/ARK Survival Of The Fittest-marquee.png|13B137622FBCF173AEF0796F31C87477E75993C7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/BattleBlock Theater-marquee.png|F17D2E201D7FDC27EFFBA2E3874B039116F47FCA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Big Walk-marquee.png|32451728ABDCBA0724471E6B2EE583634D057EF7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Boomerang Fu-marquee.png|26B8FFF39A1FC12F81040A8880E377BD7FA27CAE|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|steam/images/Call of Duty Black Ops III-marquee.png|491355EC811CF6C0497374F5FCA4D15EA5167F17|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Castle Crashers-marquee.png|1ED5ED0D08154660DB2E03FD83F956A3A30F0FFF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Cube World-marquee.png|DEA749C3E96CA25C81875BF2E5F68305189FD051|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|steam/images/Cuphead-marquee.png|85521AD0FE0275C92192183BA9BF8585F01F56B1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.224
+skip|steam/images/Deep Rock Galactic-marquee.png|6B3C6F1AD9582E8867F2D822E6A315C6384B0D54|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Destiny 2-marquee.png|AA4322A9CB71A27E8CD8796A10C793E71FD30F19|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/DuneCrawl-marquee.png|3CCA88A0E5189DF2FC9784BED384A52B29136C15|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Fireboy & Watergirl Elements-marquee.png|8F1118D78FBEFA2E279B463B41624C2BB4C0CDF1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Fling to the Finish-marquee.png|D92513C520C0D802FF9908ACCD643E211AB5FCAB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Gang Beasts-marquee.png|2FA75E8503865B2B2FDBDF574E6EBB404E7B0FB3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Gauntlet™-marquee.png|9853F88F9985FAEB10092855DBC63173F9AB363D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/GOAT OF DUTY-marquee.png|939AF51BA275B0FC115DF36F7A04FE3ED9A47EAB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Golf With Your Friends-marquee.png|7E2D8BD4C7BCBCFB181A7B669E0D57F629686D84|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Halo The Master Chief Collection-marquee.png|AAC1C633208C50A77A5D08EB4477BA2733D9078F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/HELLDIVERS™ 2-marquee.png|B1A5B6F3F9E93D148A49F36C7BFDA51EF141B775|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/HELLDIVERS™-marquee.png|988061B4C518219662AB28886061A871ACAD5DF8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|steam/images/Hogwarts Legacy-marquee.png|BE9F4310151A25B89C12788EFBC3FBE9243F8877|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Hollow Knight-marquee.png|2F048F34905D8EC89564C35D049481BC2AEDCDAF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Human Fall Flat-marquee.png|61725771510D13346CACF8DC3E621427AF93542B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/INVERSUS Deluxe-marquee.png|54A58702AB81D79AD11446D4531E8388CA569465|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/It Takes Two-marquee.png|A1C1BB0C05864AD7A8AD0EF877AE7C585153D2D6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Left 4 Dead 2-marquee.png|CC6FBCF943CE1E8214CCB51B9F22292E3A7B3C85|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/LEGO® Worlds-marquee.png|C0162D68BC724BC943F4A86B48542E6B7633308C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/MECCHA CHAMELEON-marquee.png|3F78E39EB26B6E0961C518034E520FD1B470155A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Moon Hunters-marquee.png|55479E995A5EBDB60E34C170EBB6DF00D434226E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Move or Die-marquee.png|77171061FC4147E54CDEDE1E0793CBD097792B09|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Natural Selection 2-marquee.png|5E4CE4E1444566FF2A279DD34673BB749C22EE0D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Never Split the Party-marquee.png|2811A95C24FC416C16BB3AEBFA079DFAD773BDD4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/No Man's Sky-marquee.png|F94AD9B47A1D0F68D7D0A72DD2BD6AB2D42D5D96|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Ori and the Blind Forest Definitive Edition-marquee.png|99E8B9210EB2FCBC68E3171F7493DA8CCFE611A7|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Ori and the Will of the Wisps-marquee.png|E5E510FA5A9EFFDADE2BA9DBDB4057E74E097615|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Overcooked! 2-marquee.png|E30C1FBC363C99D3E694F7D039D12B2EEF62BDE8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Overcooked-marquee.png|DE3295CEF0AD88BCC874D1360693CEC8481DA682|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.030
+skip|steam/images/PEAK-marquee.png|5BC5F80EEE12C3695911C55BD170424B28FBD991|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/PICO PARK 2-marquee.png|41882F1683DC30DF41ED9953E7139E2C3B1DE997|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Portal 2-marquee.png|1C056492B5EA42789C083E8A519EB78B008CDBFD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/R.E.P.O-marquee.png|788953C607A7B8F215E09A690E46218EDC9ADC44|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Risk of Rain (2013)-marquee.png|DF6756A8A934888AC223AB0EEE7F7873ED0817C9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.022
+skip|steam/images/Risk of Rain 2-marquee.png|FF3C5C2929C613F2EE74F08BAC928D27B353F4BF|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.026
+skip|steam/images/Sackboy™ A Big Adventure-marquee.png|82735FDB614B845220BA44C0E1B0351AE2C581CD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Scary Game 2 The Mad Shepherd-marquee.png|6E7CA33B66A67BD38C749F3CBE727A472ACBB51D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Screencheat-marquee.png|DBCAC49BECDC0CEDD2C559A590DD272F483C9308|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Shift Happens-marquee.png|2B26F13E2DF10438C5A47C5E5C808B7C05C280F8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|steam/images/Splitgate-marquee.png|BEAA47C33EB16F749FD5502AB2E2E71E61F9F9BA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.999
+skip|steam/images/Spore-marquee.png|0E882B35BE0AA5076F5061B81572FD6461A7777F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Stick Fight The Game-marquee.png|ECAA3FF4FC74E804819EC1BB4D8D013B261C6C3F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.017
+skip|steam/images/Stick It to the Stickman-marquee.png|75328C6F1A2180BCA4B05B1E8A8C2E427749EDF4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Subnautica-marquee.png|744BEB4612DF449B4645524B99764FDD27EC2178|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Super Battle Golf-marquee.png|C7FCC18F423C53573F513A89E5923305C551F644|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Supreme Commander 2-marquee.png|A7F910A7B61D8C52BFD7482CDC33BDD4A9319FAE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Supreme Commander Forged Alliance-marquee.png|D345EE345748C71CF8346292774C12983EF17936|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.007
+glow|steam/images/Supreme Commander-marquee.png|BFE15C4F8892FE01C82E480F5A81A841173CF99D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.051
+skip|steam/images/Terraria-marquee.png|94FDEA91550D73699744343381BAE0C22FD11128|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.022
+skip|steam/images/That One Otter Game-marquee.png|01611FCCA759403B8A9D0912665513330DA7760B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/The Elder Scrolls V Skyrim Special Edition-marquee.png|62CCC6C7297EA035663D44FE26557FD6E627CD1E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.023
+skip|steam/images/The Escapists 2-marquee.png|88B56401D4D23FF222DD5DC869C570525448A266|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/The Jackbox Megapicker-marquee.png|8BB25E5C0BBF9292691921471D881BD8D122B97A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|steam/images/The Survivalists-marquee.png|B48F2EEE0ECE26CC20273E30D3DA45B4D6607211|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Trine 2-marquee.png|3ECCD96EBF11A97346FC338FCEA7C001FB8E29CA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Ultimate Chicken Horse-marquee.png|6DF14F44248A2AD61D019734F22D4B3969AF2E5D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Unrailed!-marquee.png|8A30B6830226ED2BC26FE5FE9E4F18DFE27444CB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Untitled Goose Game-marquee.png|9739C2FA9CA8123F9561DDFF9629BD8200B19A7E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Wee Tanks!-marquee.png|EA0A3B0E1653395CB9D10CAC1F32DF414139A719|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|steam/images/Wild Woods-marquee.png|D916F5C3D3D95D833B88BD6D3112E6C3CA460A3B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Animal Crossing - City Folk (USA) (En,Fr,Es)-marquee.png|EB16DD6CA7056A426B15714C2341450833085F8E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.011
+skip|wii/images/Bakugan - Battle Brawlers (USA) (En,Fr)-marquee.png|806CBAE143D80EC132E4ED23BCDFA287B22B388E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Bit.Trip Complete (USA)-marquee.png|C61387E291E0BB424B602579F40AC8EDF2139A79|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.010
+skip|wii/images/Boom Blox (USA) (En,Fr,Es)-marquee.png|9B82EA5BA2C6C700355CC035C6011A85206A40E9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Boom Blox Bash Party (USA) (En,Fr,Es)-marquee.png|446D1192B719C4A3DA5C0117FF68FDE46B468410|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Bully - Scholarship Edition (USA) (En,Fr,Es)-marquee.png|A002A4ED495EEA1F45E989819E47D4CFAA3A9591|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Call of Duty - Black Ops (USA)-marquee.png|FF933F8D611D6A436FC263506D9AB3EF62502BB2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Carnival Games (USA) (Rev 2)-marquee.png|AB24889DBC548CD12719B2C88D551733B3EA3BDA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Disney Epic Mickey 2 - The Power of Two (USA) (En,Fr,Es,Pt)-marquee.png|EB5C0CD4E8481D147D081275B57D8CC9CE439B4A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Donkey Kong Country Returns (USA) (En,Fr,Es) (Rev 1)-marquee.png|6DCCAB4B3A7C7160A3A595B4CB8B0FB587420160|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|wii/images/Excite Truck (USA)-marquee.png|6E4B0DFF854E8F6F3E9ABDEB97FA879B5E740D34|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Fortune Street (USA)-marquee.png|873DEA5F7EF906804339986C962CC5290F3BC522|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.013
+skip|wii/images/Ghost Squad (USA)-marquee.png|A76E1C7D226577CE224F1FA04B4E26E600D3E2D9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.007
+skip|wii/images/Guitar Hero World Tour (USA) (En,Fr)-marquee.png|D630A308CE54627BA6A8FB817B3A087F3742BE01|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/House of the Dead 2 & 3 Return, The (USA) (En,Fr,Es)-marquee.png|EC091964CC49460BE91078F2E15EB8343C2602E6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Just Dance 2 (USA) (En,Fr,Es)-marquee.png|94E3AA5FC838BC4018B9C722EC432DD709D5E285|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Just Dance 2014 (USA) (En,Fr,Es)-marquee.png|8AE07AA727A3B760FBE3DF7912B3A99E01E49889|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Just Dance 2015 (USA) (En,Fr,Es)-marquee.png|19F42C54F59D79B6C2827C4695AB37674F140507|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Just Dance 3 (USA) (En,Fr,Es) (Rev 1)-marquee.png|B277A48988A39FB57D52829C0112A8DA4353076A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|wii/images/Just Dance 4 (USA) (En,Fr,Es)-marquee.png|08FD8BB13290A468E34A5993597C92C61B92A881|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Kirby's Dream Collection - Special Edition (USA)-marquee.png|0D91C6A514D9CED56598E144EE6F7FF3A996603B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Kirby's Epic Yarn (USA) (En,Fr,Es)-marquee.png|2A8A65CD1425B47F9EBFE23D866A8A2047E5E856|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Kirby's Return to Dream Land (USA) (En,Fr,Es)-marquee.png|D0B9FA91C36001090587CB32D9D3D827882C28B3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Legend of Zelda, The - Skyward Sword (USA) (En,Fr,Es) (Rev 2)-marquee.png|2B9217CA47F1ECC26DD7913E290CC6AA8E43B938|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO Harry Potter - Years 1-4 (USA) (En,Fr,Es) (Rev 1)-marquee.png|BB64A32EB204391D34BE916D8C8C8E2F542AAE0D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO Harry Potter - Years 5-7 (USA) (En,Fr,Es,Pt) (Rev 1)-marquee.png|A57429FFAC29AA260D4A3F28518D3BF02CEEA243|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO Indiana Jones 2 - The Adventure Continues (USA) (En,Fr,Es) (Rev 1)-marquee.png|A2C061E71D08476ED5701ADF2F2018384233D35E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO Indiana Jones The Original Adventures [RLIE64]-marquee.png|CB20428FB3604D89C2A547637ABA3B4BEFDC2633|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO LOTR -marquee.png|139D15A5C2D5B39CE43616FEC14E80D1616B238C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO Pirates of the Caribbean - The Video Game (USA) (En,Fr,Es) (Rev 1)-marquee.png|C6F407A75B090A489C165C7F2AD6EB0E84CB44EC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.021
+skip|wii/images/LEGO Rock Band (USA) (En,Fr,Es)-marquee.png|2A09805A72C59693AF0A615249D5898C5C498DCE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/LEGO Star Wars The Complete Saga [RLGE64]-marquee.png|A8B4DCD6CDEE94CBE15ED0D7309B5B402BBA2508|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Link's Crossbow Training (USA) (En,Fr,Es) (Rev 1)-marquee.png|3A84A701B0BC3F686B15D7EA0CB9ACC06A47016B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario & Sonic at the Olympic Games (USA) (En,Fr,Es)-marquee.png|61702339E85D5C4753FAA7386645BE08E3FB3A9D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario & Sonic at the Olympic Winter Games (USA) (En,Ja,Fr,Es)-marquee.png|580A45DF93DB949829567FC6F048051D33F660A3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.018
+skip|wii/images/Mario Kart Wii [RMCE01]-marquee.png|D748AAEE16F3809E1006B3363F97C73CE6DBEC4E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario Party 8 (USA) (Rev 1)-marquee.png|4C9C440B6780BE1ED1BFF7A272C670A2DC8ED79E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario Party 9 (USA, Asia) (En,Fr,Es)-marquee.png|E49E35695FB3DE86C336C312E77D6D39893A0C32|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario Sports Mix (USA) (En,Fr,Es)-marquee.png|DAC317F5A26950378905583D212327F412E08FCE|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario Strikers Charged (USA) (En,Fr,Es) (Rev 1)-marquee.png|1F9650B632D4C155DAD9699D73FACF5A82A9225D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Mario Super Sluggers (USA) (En,Fr,Es)-marquee.png|0AF54F7F0C59C749C50BD2CEBF7E1D26D0E69A51|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Metroid Prime Trilogy (USA)-marquee.png|0ECE8026BCF9B3A0A88B48E62BA74A810628F262|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/New Super Mario Bros. Wii (USA) (En,Fr,Es) (Rev 2).nkit-marquee.png|F2CEAC8D4A66E8019626C8444A6A2BFE858376EB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Okami (USA)-marquee.png|02ACF84A53E251EFC06EFF656A216E560582ED9D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Pikmin 2 (USA) (En,Fr,Es)-marquee.png|F24190172BDE68FBBC9F0EB26B30F88564DA9F92|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Pokemon Battle Revolution (USA)-marquee.png|082B175BDDD5D543FDD4FA84BADA51D11D25E66C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Pokemon Rumble (USA) (WiiWare)-marquee.png|B4E1E77C81E0B414ABC60AE65CFA9F92A8AA2964|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/PokePark 2 - Wonders Beyond (USA)-marquee.png|31A05B09C2C69D8FDEECAF770D60ECCCB3204112|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.011
+skip|wii/images/PokePark Wii - Pikachu's Adventure (USA)-marquee.png|259153C093B6A231239B407D4A8A12E8E8700197|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Punch-Out!! (USA, Asia) (En,Fr,Es) (Rev 1)-marquee.png|1D4E297DAA08872FB2244AACB889D25FD28CA03A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Rayman - Raving Rabbids - TV Party (USA) (En,Fr,Es) (Rev 1)-marquee.png|805FB9D08F1F4A68F30FC85825D8001256D17686|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Rayman - Raving Rabbids (USA) (En,Fr,Es) (Rev 2)-marquee.png|D050606ABC3A6287360B1DE934A75E5C8B64FAF6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Rayman Origins (USA) (En,Fr,Es).nkit-marquee.png|20D0F72AA018D229E3A18D336D05FC3ADB71C248|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Rhythm Heaven Fever (USA)-marquee.png|02AC04FEECF05352344F91DDBC6FBD882D8E9B67|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Rock Band 2 (USA)-marquee.png|5ACE3C3E6215273D5A292B21DE0EB505AD918709|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Rock Band 3 (USA) (En,Fr,De)-marquee.png|30729BEDB7640A96F411E6767FCEEC04E6E1DE6E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Scene It Bright Lights! Big Screen! (USA)-marquee.png|0718BD30D3254A82BD29EEFE18E6C01BF7F59CB3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|wii/images/Scene It Twilight (USA) (En,Fr,Es)-marquee.png|ABB07BF90720E263E9A4696CDF033AAFA275F3ED|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Sonic and the Black Knight (USA) (En,Ja,Fr,De,Es,It)-marquee.png|408094B8634498D8FC51CED0A2ACA85E77D8D733|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|wii/images/Sonic and the Secret Rings (USA) (En,Ja,Fr,De,Es,It)-marquee.png|B8074AE4474923BC5C699A944DF28B4A7B84D577|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Sonic the Hedgehog 4 - Episode I (USA) (WiiWare)-marquee.png|077CC2EF5A0E46EABD14CF70E40A1A4A9ACD6BA8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|wii/images/Sonic Unleashed (USA) (En,Ja,Fr,De,Es,It)-marquee.png|A0B695D6D4D9677E86F23481035B16C1620940A6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Spore Hero (USA) (En,Fr,Es)-marquee.png|3DB8839DA2D577E62BD4104EBD30B7FB8A71E892|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Super Mario Galaxy (USA) (En,Fr,Es)-marquee.png|CD23F802FA3653C30CDEEE10DD78B2A93916FD08|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Super Mario Galaxy 2 (USA) (En,Fr,Es)-marquee.png|927BB78AAF51B50750351E08CEA843107D45805A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Super Paper Mario (USA) (Rev 2)-marquee.png|E34B8ACFCAACC0231E517E9DA5E71CBB1363578B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Super Smash Bros. Brawl (USA) (Rev 2)-marquee.png|6B2AB8F2D33384CEA5D74A6083D65B46864674A9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Tatsunoko vs. Capcom - Ultimate All-Stars (USA)-marquee.png|E6CF8267EF7C7D10375944A779A0F6690F739C5F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Trivial Pursuit (USA) (En,Fr)-marquee.png|60390E4BBD402A560F171D62A9F16707C891541D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Wario Land - Shake It! (USA) (En,Fr,Es)-marquee.png|0DD6F116179E55635500E4EE0F4798D85D7E3A71|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/WarioWare - Smooth Moves (USA) (En,Fr,Es)-marquee.png|D0DE3A4C47959F2C47B3AED4C11C0CAB20FCEFF6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|wii/images/Wii Party (USA) (En,Fr,Es)-marquee.png|A405F7C1BD80BA1C3684A995C57C226DE73FAEF3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Wii Play - Motion (USA) (En,Fr,Es)-marquee.png|868C8DE46B1A3C09E8D8CFA3A80F07B306D50FDA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Wii Play (USA) (Rev 1)-marquee.png|971EFAFA041B5556EF750F6A5A7D6BA110E40517|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Wii Sports [RSPE01]-marquee.png|5E0322731E5930D4E9D06BAA0276643C795A94F8|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/Wii Sports Resort [RZTE01]-marquee.png|19122B702B33F1B2198DC3573726D3CEFB39162F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wii/images/World of Goo (USA) (WiiWare)-marquee.png|88A8FA589A4C151E9CF48F0AB549BB873C8F5971|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Bayonetta 2 (USA) (En,Ja,Fr,De,Es,It)-marquee.png|75C420401AD1C0C9E267FABC7E0C7DC6D76377F2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Call of Duty - Black Ops II (USA) (En,Fr)-marquee.png|19BA40B0E983F7528FDE9284751F39428CF6D5CC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/cking-marquee.png|FD2C250F21996088A0CFF23BA16445E329A1ADCB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Donkey Kong Country - Tropical Freeze (USA) (En,Fr,Es) (Rev 1)-marquee.png|A21702BB84B9A33FD2BFE760241A88F609FC09B5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.008
+skip|wiiu/images/FIFA Soccer 13 (USA) (En,Fr,Es)-marquee.png|D42E707320B71A811290F3981B4E015B5C5EEE57|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Kirby and the Rainbow Curse (USA) (En,Fr,Es)-marquee.png|AADD0788A8811D2CCDC336E5CFF952356E41B21C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.021
+skip|wiiu/images/Legend of Zelda, The - Breath of the Wild (USA) (En,Fr,Es)-marquee.png|C13FC39A5AF50AF49AAFB1FE5F5CF58C0F247A6A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/LEGO Batman 2 - DC Super Heroes (USA) (En,Fr,Es,Pt)-marquee.png|8F7B71A6E4A9FFB78B2AA1ECBB6567F845D41686|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+glow|wiiu/images/LEGO City Undercover (USA) (En,Fr,Es) (Rev 1)-marquee.png|434EECDD745117A18367F341C301F5DDCE97A83D|on:mode=outline;size=1.5;str=0.9;sens=0.5;pts=+p0.485,0.888/+p0.741,0.86|
+skip|wiiu/images/LEGO Jurassic World (USA) (En,Fr,Es,Pt)-marquee.png|C286E310B271137BC37830592493B692AA80D581|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/LEGO Marvel Super Heroes (USA) (En,Fr,Es,Pt)-marquee.png|CF7ED3750A243300D56D91A5EB2D29345DCAC2C3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/LEGO Movie, The - Videogame (USA) (En,Fr,Es,Pt) (Rev 1)-marquee.png|10BD678713F35D8948AF1138681A56DD77CDA0E9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/LEGO The Hobbit (USA) (En,Fr,Es,Pt)-marquee.png|F5D6E1DABB91D61397603A17CBFFA048241D2F74|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Mario & Sonic at the Rio 2016 Olympic Games (USA) (En,Fr,Es)-marquee.png|58882FF167C5CF83F12897C52521E25488F41AEC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Mario Kart 8 (USA) (En,Fr,Es) (Rev 5)-marquee.png|C171968A641580B374A9B5FED2321B2F09260410|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Mario Party 10 (USA) (En,Fr,Es)-marquee.png|A4C13E4E78BBEF8044824EE92D95374678235B8C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Mario Tennis - Ultra Smash (USA) (En,Fr,Es)-marquee.png|5AB97241F3098443402031DC6EA5E168C0A057E3|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/New Super Luigi U (USA) (En,Fr,Es)-marquee.png|1A001D16901FB53D04B4518E287811AADC58DC73|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/New Super Mario Bros. U (USA) (En,Fr,Es) (Rev 2)-marquee.png|6FA110D5D1E9522D9B3B8B66CBDAD386592A4A92|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Pac-Man and the Ghostly Adventures 2 (USA) (En,Fr,Es,Pt)-marquee.png|57C38AADE1A48B90DE576154B6877A5CF036320B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Paper Mario - Color Splash (USA) (En,Fr,Es)-marquee.png|A6ADFA7D09512DD57AEAC2668F2F512F75396087|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Pikmin 3 (USA) (En,Fr,Es) (Rev 1)-marquee.png|78F9F36F77EBCFE5D2BF2DF34E3B0D86E7EF0950|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Pokken Tournament (USA) (En,Fr,Es)-marquee.png|25761D8A66BCA8CCE66C2CF75DE88C69D73B1E35|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Rayman Legends (USA) (En,Fr,Es)-marquee.png|02B3B116D6DB73EA7A72976FF7AE1D6924B99705|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Scribblenauts Unlimited (USA) (En,Fr,Es,Pt)-marquee.png|BBA01E19F409684F98E4B40BA937FA7DB5A4C248|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Shovel Knight (USA)-marquee.png|EC96BCE9006318A480BCA346D23F4EBADC160E78|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.012
+skip|wiiu/images/Splatoon (USA) (En,Fr,Es) (Rev 2)-marquee.png|D0AB9E275739455FD8E462A0D1D33509FD408914|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Super Mario 3D World (USA) (En,Fr,Es) (Rev 2)-marquee.png|1E4FC9FDD49C6D2D4871E211F82E416C842FB9B5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+glow|wiiu/images/Super Smash Bros. for Wii U (USA) (En,Fr,Es) (Rev 9)-marquee.png|158A572CCECC93B1EB3ED8AD163C9E6D4091FBE3|auto:mode=outline;size=1;str=0.8;sens=0.5|0.051
+skip|wiiu/images/Tekken Tag Tournament 2 - Wii U Edition (USA) (En,Fr,Es) (Rev 1)-marquee.png|5FFBE18A733F2106F1F0843D066EA40B1058675A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|wiiu/images/Xenoblade Chronicles X (USA) (En,Fr,Es)-marquee.png|4856C6C3AE7338D7779E99831E2165D8CB400757|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Yoshi's Woolly World (USA) (En,Fr,Es)-marquee.png|B6286B96F4C94AB24E5C0ED327EA8DC0B93D2D0A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|wiiu/images/Zelda-marquee.png|CE704EACEB2CC392EE42DF09C45A811C7FF12C9A|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|windows/images/Agar.io-marquee.png|C27B584A7B3B76A08A90AE1588AC336F1735578D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Akinator-marquee.png|EC222B156569489794918FD273E4354324DF5E51|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Diep.io-marquee.png|9BDB1DD00929FDBC5AABB1F384B5F43D69BB24F0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/GeoGuessr-marquee.png|D944262A9AF9601BE2A5323D6178775A399B1D3C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Insaniquarium Deluxe-marquee.png|C3F4BB5AA772E719704D8C056B31DC55B2B52D7C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Krunker-marquee.png|ECED71DD7D14675A9C2C538570557E28A7880F95|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Little Alchemy 2-marquee.png|75162F6FDA40B7023B6F579BF922209159DD0161|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Monkey Quest Reborn-marquee.png|67646C9E1D64D94DD9315731515E0CF66A65AB91|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|windows/images/New Club Penguin-marquee.png|549CA520EFA2401CBB79B2C860B3CC28CF10B2AD|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Old School RuneScape-marquee.png|66CF6D3E360CC7B37EF1D1E9DB88FF1B9FFDDCC1|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.012
+skip|windows/images/Overcooked! 2-marquee.png|566CF19C55AAA09E51FA5CBE2948C5788FA3CC01|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Poptropica-marquee.png|95ECA3EC4BE521D343F7F0379F6EAA30CB3E1BE4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/RuneScape-marquee.png|6819764A446E9CB99748571D129638476D3D4502|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Slither.io-marquee.png|8DF997F0017B315F99E43172D4273AE2B75522BA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/The Henry Stickmin Collection-marquee.png|87814FA7E6E8E5AC899E680D7C94A9B6500495F2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Trine 2-marquee.png|3B4F6D28F031EAA0519D9F7E57B8A2D6AE3F05BC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|windows/images/Wizard101-marquee.png|E1CA659C887F98B18AE83390B454260FE2428BDC|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Crimson Skies - High Road to Revenge (USA) (En,Fr,De,Zh,Ko).xiso-marquee.png|080A458BC7C9FD1C325DFA113DCD87DFA2472723|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.005
+skip|xbox/images/Dead or Alive 1 Ultimate (USA, Asia) (En,Ja).xiso-marquee.png|770C989D4F19B3F9DCBCE8544EA250607FE57D7C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Elder Scrolls III, The - Morrowind - Game of the Year Edition (USA).xiso-marquee.png|223327911978512A3FAECFA1388C4723DAD0572A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Fable (USA, Europe).xiso-marquee.png|2B9ABA4C394FD07641EABA08677908B241C67C68|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Fuzion Frenzy (USA).xiso-marquee.png|09919DD174CB7EA5B2234A6912EA5FD7722E2DFA|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|xbox/images/Grabbed by the Ghoulies (USA) (En,Fr,De,Es,It).xiso-marquee.png|F6C82E80A837F5DE18B0D6DED5EF6544278A9B4E|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|xbox/images/Halo - Combat Evolved (USA) (Rev 2).xiso-marquee.png|E21592C32B7420313218B81293AA715C77660E11|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Halo 2 (USA, Europe) (En,Ja,Fr,De,Es,It,Zh,Ko).xiso-marquee.png|B552F7B7541312ED7BF0834968038ECB6CCB2C1E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Jade Empire (USA, Europe) (En,Es,It).xiso-marquee.png|2A9DF374D510636E3274340EBFEB13F884EE2460|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/JSRF - Jet Set Radio Future (USA).xiso-marquee.png|E0BFDD4741E2A503CFF6BA436DA0A9A88320C6A9|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/MechAssault (USA) (En,Fr,De) (Rev 1).xiso-marquee.png|2D5CE13F2E56C70F5A028F4FF67A0F4D49DD1747|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.006
+glow|xbox/images/Nickelodeon Avatar - The Last Airbender (USA).xiso-marquee.png|5F82D42F56899706AF192347F01D6BCDAA9E1974|on:mode=outline;size=1.5;str=1;sens=0.5;pts=+0.307,0.937/+0.099,0.957/+0.161,0.942|
+skip|xbox/images/Ninja Gaiden Black (USA) (En,Ja).xiso-marquee.png|7F5D049DD8C801BBC5F12DEFEECF8953466C451E|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Panzer Dragoon Orta (USA).xiso-marquee.png|643B3C98A2522FEFBE4F3FC8740D64758A5930EA|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Project Gotham Racing 2 (USA, Asia) (En,Ja,Fr,De,Es,It,Zh,Ko).xiso-marquee.png|7E2C2A4DF035373CBBFDDB1EE9FFFC050766AE74|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Star Wars - Knights of the Old Republic (USA) (Rev 1).xiso-marquee.png|7CA612A949665F1364E3EA658AE57A1BA766712F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Star Wars - Knights of the Old Republic II - The Sith Lords (USA).xiso-marquee.png|04A7DA8091FF19B2F9636773B4C42CEF6180C60F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|xbox/images/Star Wars - Republic Commando (USA).xiso-marquee.png|BD8F156072E71C3299DA87222C3C6DF0E27A2B6D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/ToeJam & Earl III - Mission to Earth (USA).xiso-marquee.png|363294917E6A6D1D237F5D2A5E189BE3597B4977|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Tom Clancy's Rainbow Six 3 (USA, Europe) (En,Fr,De,Es,It).xiso-marquee.png|6922EC0D3F8AFF1F879AFF7090FA79A0E364054B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox/images/Tom Clancy's Splinter Cell - Chaos Theory (USA, Europe) (En,Fr,De,Es,It).xiso-marquee.png|4E51FB5E29A5AD72D0171AF449682733D937C818|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.003
+skip|xbox360/images/Banjo-Kazooie - Nuts & Bolts (USA) (En,Ja,Fr,De,Es,It,Nl,Sv,No,Zh,Ko,Pl,Ru,Cs)-marquee.png|17E9FD5365DA31A551C65880FBEA77064C907605|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Bionicle Heroes (USA, Europe) (En,Fr,De,Es,It,Da)-marquee.png|4C0D759B97ECF5690A8BA0EBB3F6F2F3D8651528|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/BioShock (World) (En,Fr,De,Es,It)-marquee.png|329BFA89BB46389D02D2B9B46E5AE913BD758EC6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/BioShock 2 (USA, Europe) (En,Fr,Es)-marquee.png|7FE048FE77D6A6D5ED0F82E4F83DDF0F7727015F|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/BioShock Infinite (World) (En,Fr,De,Es,It,Pt)-marquee.png|B2475A7F78FE112664A88012683B534D935D8D14|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|xbox360/images/Bomberman Live (World) (XBLA)-marquee.png|1F15F2E905DCF1D8CE2364CFC1A7C56E7DF253B5|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.005
+skip|xbox360/images/Borderlands (World) (En,Fr,De,Es,It)-marquee.png|005F83897CFCF10BA794E390AEA0BB3DD55C5616|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Borderlands 2 (World) (En,Ja,Fr,De,Es,It)-marquee.png|353632E8F01EAB6A5F1E694770A2F2F3B68C0F46|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.012
+skip|xbox360/images/Call of Duty - Modern Warfare 2 (USA, Europe)-marquee.png|C901205F21688828D1B24591DEFB8C5C8FD6DD1B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Call of Duty - World at War (USA, Europe)-marquee.png|BB93FD244E8D49E4C8DBC0C9E935271CFC2380AB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Castle Crashers (World) (XBLA)-marquee.png|5B4587DA6715AD9439A0A78E80B7DFCAF501AC81|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Fable II (USA, Europe) (En,Zh,Ko,Pl,Cs,Hu,Sk) (Rev 2)-marquee.png|BFD36538B99CF65195CB9A1A117F4EEEC4737223|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Gears of War (World) (En,Fr,De,Es,It,Zh,Ko)-marquee.png|1353D182FF6DB9B43DD9B1F21387CD83C2972930|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|xbox360/images/Gears of War 2 (USA, Canada) (En,Fr,De,Es,It,Zh,Ko,Pl,Ru,Cs,Hu)-marquee.png|3963AF4C18391129D926A88FBAF053682FAB259B|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Gears of War 3 (World) (En,Fr,Pt,Zh,Ko,Pl,Ru,Cs,Hu)-marquee.png|AA538C2A3FD4BF518DFA1EEA0BE4014666862EC0|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Halo Wars (USA)-marquee.png|5636C33BE5B94B09EBC093A23C5A16905FFE1FC6|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Left 4 Dead 2 (World) (En,Ja,Fr,De,Es,It,Pt,Zh,Ko,Pl,Ru)-marquee.png|F0251429F2278D12B750252B24AD105EB373B72C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Minecraft - Xbox 360 Edition (World) (En,Ja,Fr,De,Es,It,Pt,Zh,Ko)-marquee.png|1C585CFF869AA92F5BB263E226062B19850C9E60|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Red Dead Redemption (World) (En,Fr,De,Es,It)-marquee.png|F140ABCAE403B9BE3C3F821BF129D6C02989D58D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Scene It Box Office Smash! (USA, Europe) (En,Fr,Es,Sv,No)-marquee.png|E914B33C02D18556A904ACD2CB0796D84F5746B2|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Scott Pilgrim vs. the World - The Game (World) (XBLA)-marquee.png|347AACAB59E0A62CA5EDCEFC7DD6EFC2B46754F4|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Skate 3 (USA, Europe) (En,Fr,De,Es,It,Nl)-marquee.png|DECC04AD657FE977BC58D90E6FDFED09127BC70C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Sonic Generations (World)-marquee.png|23F829DEC3D2E9CCF2BAF231706A27183BA73970|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.002
+skip|xbox360/images/Supreme Commander (USA)-marquee.png|D3F1841C9B0E3F7C6B48E6AF87FABE85CA36A036|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|xbox360/images/Supreme Commander 2 (USA, Europe) (En,Fr,De,Es,It)-marquee.png|19E16A2BACBC6172A3C495656B95144BC50AEEB0|off:mode=outline;size=1.5;str=0.9;sens=0.5|
+skip|xbox360/images/Triple Pack - Trials HD & Limbo & 'Splosion Man (World)-marquee.png|D7B403A25FF9F0D272216E63F9FA1EEE636242AB|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/UNO (World) (XBLA)-marquee.png|AC932043D91FB80BDCAC9450DFD323E6A603A05A|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Viva Pinata - Party Animals (USA) (Rev 1)-marquee.png|7FC1AAF1B5277137549A62241B805EBA0AAAB80C|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000
+skip|xbox360/images/Viva Pinata (USA, Europe) (En,Ja,Fr,De,Es,It,Nl,Pt,Sv,No,Zh,Ko,Pl,Cs,Hu,Sk)-marquee.png|8BD28C5588C508F03A17883D9733B406F9FB6C0D|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.001
+skip|xbox360/images/Worms Collection (USA)-marquee.png|B6A56B3A54B858372F01CC75BFCE4D6B36BD9138|auto:mode=outline;size=1.5;str=0.9;sens=0.5|0.000

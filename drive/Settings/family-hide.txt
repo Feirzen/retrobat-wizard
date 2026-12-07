@@ -1,0 +1,21 @@
+; This setup's own family-friendly list. One game name per line.
+; A name ending in * hides the whole series. A line starting with ! lets a
+; game through that the shipped list (defaults\mature-games.txt) hides.
+The Punisher
+; --- added by night shift 2026-10-30 from your approved family filter list ---
+GoldenEye 007
+The Elder Scrolls III: Morrowind
+Def Jam: Fight for NY
+The Last of Us
+Demon's Souls
+Brute Force
+Call of Duty: Black Ops III - Zombies Chronicles
+Goat of Duty
+The Punisher
+; --- hidden in the Family filter window 2026-11-28 ---
+WWF No Mercy
+Destroy All Humans!
+Medal of Honor
+Twisted Metal 2
+R.E.P.O
+Bully : Scholarship Edition

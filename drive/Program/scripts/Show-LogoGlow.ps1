@@ -23,6 +23,9 @@
     Its own window, so a problem here never touches the wizard.
     Log: _Wizard\Cache\logs\logo-glow.log. ASCII ONLY, Windows PowerShell 5.1.
 #>
+# (2026-12-05) -Open <system/images/file> opens straight on that logo (used by Logo backgrounds'
+# "Save + open in Logo outlines"). Without it the window opens exactly as before.
+param([string]$Open = '')
 Set-StrictMode -Off
 $ErrorActionPreference = 'Continue'
 $Ws   = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent      # _Wizard
@@ -120,13 +123,24 @@ try {
       <Setter Property="FontSize" Value="13"/>
       <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
+    <Style x:Key="TB" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Padding" Value="7,4"/>
+      <Setter Property="Margin" Value="1,0"/>
+      <Setter Property="MinWidth" Value="28"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style x:Key="Gi" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
     <Style x:Key="Lbl" TargetType="TextBlock">
       <Setter Property="Foreground" Value="#9A9DAD"/>
       <Setter Property="FontSize" Value="12.5"/>
       <Setter Property="Margin" Value="0,12,0,3"/>
     </Style>
   </Window.Resources>
-  <Grid Margin="18">
+  <Grid x:Name="MainGrid" Margin="18">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="230"/>
       <ColumnDefinition Width="16"/>
@@ -139,6 +153,7 @@ try {
       <TextBlock DockPanel.Dock="Top" Text="Logo outlines" FontSize="20" FontWeight="SemiBold" Margin="2,0,0,4"/>
       <TextBlock DockPanel.Dock="Top" Text="A thin white line around dark words that vanish on black." Foreground="#9A9DAD" FontSize="12" TextWrapping="Wrap" Margin="2,0,0,10"/>
       <Button x:Name="AllNowBtn" DockPanel.Dock="Bottom" Content="Apply to all logos now" Margin="0,10,0,0" ToolTip="Does now what PLAY does anyway: logos you set yourself keep exactly what you chose; the rest get the default."/>
+      <Button x:Name="BgBtn" DockPanel.Dock="Bottom" Content="Remove backgrounds..." Margin="0,10,0,0" ToolTip="Opens Logo backgrounds: takes the plain block of colour off logos (Flashpoint's come on one), same controls as this window."/>
       <ListBox x:Name="Views" Background="#1C1F29" BorderBrush="#2C3040" Foreground="#E8E9EE" FontSize="13.5" Padding="4"/>
     </DockPanel>
 
@@ -163,16 +178,39 @@ try {
           <TextBlock x:Name="Status" Text="" Foreground="#E5B83B" FontSize="13" TextWrapping="Wrap" Margin="0,10,0,8"/>
           <DockPanel LastChildFill="False">
             <Button x:Name="SaveBtn" DockPanel.Dock="Right" Content="Save this logo" Background="#3B5A3A" FontWeight="SemiBold" IsEnabled="False"/>
+            <Button x:Name="UndoBtn" DockPanel.Dock="Left" Content="Undo" IsEnabled="False" Margin="0,0,8,0" ToolTip="Back one change (Ctrl+Z). Up to 30 changes on this logo."/>
             <Button x:Name="DefBtn" DockPanel.Dock="Left" Content="Use as default" IsEnabled="False" ToolTip="Make this style (outline or glow, thickness, brightness, catch more or fewer) the default for every logo you haven't set yourself."/>
           </DockPanel>
         </StackPanel>
         <StackPanel>
-          <Border Background="#000000" CornerRadius="8" Height="230" Padding="10" ClipToBounds="True">
-            <Image x:Name="Prev" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Cursor="Cross"/>
+          <Border x:Name="PrevBox" Background="#000000" CornerRadius="8" Height="230" Padding="10" ClipToBounds="True">
+            <Grid>
+            <ScrollViewer x:Name="PrevScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" Focusable="False">
+              <Image x:Name="Prev" Stretch="Fill" HorizontalAlignment="Center" VerticalAlignment="Center" Cursor="Cross"/>
+            </ScrollViewer>
+            <Border HorizontalAlignment="Left" VerticalAlignment="Top" Background="#E615171E" BorderBrush="#3A3F52" BorderThickness="1" CornerRadius="9" Padding="3">
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="GAdd" Style="{StaticResource TB}" ToolTip="Add: a left click gives what is under it the outline"><TextBlock Style="{StaticResource Gi}" Text="&#xE710;" Foreground="#8FE08A"/></Button>
+                <Button x:Name="GRem" Style="{StaticResource TB}" ToolTip="Take away: a left click takes the outline off what is under it"><TextBlock Style="{StaticResource Gi}" Text="&#xE738;" Foreground="#FF8A7A"/></Button>
+                <Rectangle Width="1" Fill="#3A3F52" Margin="3,3"/>
+                <Button x:Name="GPiece" Style="{StaticResource TB}" ToolTip="Piece: just the letter (or two) under the click"><TextBlock Text="Letter"/></Button>
+                <Button x:Name="GWord" Style="{StaticResource TB}" ToolTip="Word: the whole word under the click"><TextBlock Text="Word"/></Button>
+                <Rectangle Width="1" Fill="#3A3F52" Margin="3,3"/>
+                <Button x:Name="GFine" Style="{StaticResource TB}" ToolTip="Fine detail: looks at the logo much more closely, so thin letters can be picked (A Link to the Past's black lettering). The outline looks the same."><TextBlock Text="Fine"/></Button>
+              </StackPanel>
+            </Border>
+            </Grid>
           </Border>
+          <DockPanel x:Name="ZoomRow" Margin="0,6,0,0" LastChildFill="False">
+            <Button x:Name="ZoomOut" Content=" - " Padding="10,2" FontSize="13" ToolTip="Zoom out (or the mouse wheel)"/>
+            <TextBlock x:Name="ZoomLbl" Text="100%" Width="48" TextAlignment="Center" VerticalAlignment="Center" Foreground="#9A9DAD" FontSize="12.5"/>
+            <Button x:Name="ZoomIn" Content=" + " Padding="10,2" FontSize="13" ToolTip="Zoom in (or the mouse wheel; drag with the middle button to move around)"/>
+            <Button x:Name="ZoomFit" Content="Fit" Padding="10,2" FontSize="12.5" Margin="6,0,0,0"/>
+            <Button x:Name="BigBtn" DockPanel.Dock="Right" Content="Big editor" Padding="12,2" FontSize="12.5" ToolTip="Hide the lists so the editor fills the window (Esc to go back)"/>
+          </DockPanel>
           <DockPanel Margin="0,6,0,0">
             <CheckBox x:Name="Orig" DockPanel.Dock="Right" Content="Show the original"/>
-            <TextBlock Text="Click a letter to add it, right-click to take it away. Hold Shift for the whole word." Foreground="#9A9DAD" FontSize="12" VerticalAlignment="Center"/>
+            <TextBlock Text="left: add or take away (tools in the corner)  |  right-drag: move  |  wheel: zoom" Foreground="#9A9DAD" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
           </DockPanel>
           <TextBlock Style="{StaticResource Lbl}" Text="This logo"/>
           <StackPanel Orientation="Horizontal">
@@ -211,7 +249,8 @@ try {
 } catch { }
 $ui = @{}
 foreach ($n in @('AllNowBtn', 'Views', 'Head', 'Sub', 'Scroll', 'Cards', 'EdName', 'EdInfo', 'Status', 'SaveBtn', 'DefBtn', 'Prev', 'Orig',
-                 'RAuto', 'ROn', 'ROff', 'MOut', 'MGlow', 'LSize', 'SSize', 'LStr', 'SStr', 'LSens', 'SSens', 'ClearBtn', 'Clicks')) { $ui[$n] = $win.FindName($n) }
+                 'RAuto', 'ROn', 'ROff', 'MOut', 'MGlow', 'LSize', 'SSize', 'LStr', 'SStr', 'LSens', 'SSens', 'ClearBtn', 'Clicks',
+                 'GAdd', 'GRem', 'GPiece', 'GWord', 'GFine', 'UndoBtn')) { $ui[$n] = $win.FindName($n) }
 $bc = New-Object System.Windows.Media.BrushConverter
 function Get-Brush([string]$hex) { return $bc.ConvertFromString($hex) }
 
@@ -219,6 +258,24 @@ $script:Logos = @(); $script:Shown = @(); $script:CardOf = @{}
 $script:Cur = $null          # @{ Logo; Src; Rule; Opts }
 $script:Loading = $false
 $script:CodeOk = Initialize-LogoGlowCode
+# (2026-12-05) zoom and "Big editor" for the big picture (PreviewZoom.ps1, shared with Logo backgrounds).
+# Original: Show-LogoGlow.ps1.before-zoom
+foreach ($n in @('MainGrid', 'PrevBox', 'PrevScroll', 'ZoomOut', 'ZoomIn', 'ZoomFit', 'ZoomLbl', 'BigBtn')) { $ui[$n] = $win.FindName($n) }
+$pzLib = Join-Path $PSScriptRoot 'PreviewZoom.ps1'
+$script:ZmRightPan = $true      # (2026-12-06) right button drags the picture; left is the tool
+if (Test-Path -LiteralPath $pzLib) { try { . $pzLib; Enable-PreviewZoom $win $ui } catch { Write-LgLog ('zoom: ' + $_.Exception.Message) } }
+# (2026-12-05) the one change to this window: a button that opens its twin, Logo backgrounds
+# (Show-LogoBackground.ps1), in its own window. Nothing else here changed. Original: .before-bgbutton
+$script:BgScript = Join-Path $PSScriptRoot 'Show-LogoBackground.ps1'
+$bgb = $win.FindName('BgBtn')
+if ($null -ne $bgb) {
+    $bgb.Add_Click({
+        try {
+            Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-WindowStyle', 'Hidden', '-File', ('"' + $script:BgScript + '"'))
+            Write-LgLog 'opened Logo backgrounds'
+        } catch { $ui.Status.Text = 'Could not open Logo backgrounds: ' + $_.Exception.Message }
+    })
+}
 
 # ---------- the editor ----------
 function Get-EdOpts {
@@ -226,6 +283,7 @@ function Get-EdOpts {
     $o = [LogoGlowOpts]::Parse($script:Cur.Opts)
     $o.Mode = $(if ($ui.MGlow.IsChecked) { 'glow' } else { 'outline' })
     $o.Size = [double]$ui.SSize.Value; $o.Str = [double]$ui.SStr.Value; $o.Sens = [double]$ui.SSens.Value
+    $o.Fine = [bool]$script:Fine
     return $o.ToString()
 }
 function Get-EdRule { if ($ui.ROn.IsChecked) { return 'on' } elseif ($ui.ROff.IsChecked) { return 'off' } else { return 'auto' } }
@@ -238,11 +296,70 @@ function Update-EdLabels {
     $ui.Clicks.Text = $(if ($n -gt 0) { $n.ToString() + ' click(s) on this logo' } else { '' })
 }
 $script:PrevPadded = $false
+# ---------- undo, the tool bar in the picture's corner (2026-12-06) ----------
+# Steven: "please add an undo, and the right click move thing to the outline adder"
+$script:Hist = New-Object System.Collections.Generic.List[string]
+$script:LastSnap = $null; $script:Undoing = $false
+$script:GAct = 'add'; $script:GSel = 'piece'; $script:Fine = $false
+function Push-EdUndo([string]$rule, [string]$opts) {
+    $snap = $rule + '|' + $opts
+    if ($null -ne $script:LastSnap -and $snap -ne $script:LastSnap -and -not $script:Undoing) {
+        $script:Hist.Add($script:LastSnap)
+        while ($script:Hist.Count -gt 30) { $script:Hist.RemoveAt(0) }
+    }
+    $script:LastSnap = $snap
+    $ui.UndoBtn.IsEnabled = ($script:Hist.Count -gt 0)
+}
+function Update-GBar {
+    $off = Get-Brush '#2A2E3D'
+    $ui.GAdd.Background = $(if ($script:GAct -eq 'add') { Get-Brush '#3B5A3A' } else { $off })
+    $ui.GRem.Background = $(if ($script:GAct -eq 'rem') { Get-Brush '#7A3A3A' } else { $off })
+    $ui.GPiece.Background = $(if ($script:GSel -eq 'piece') { Get-Brush '#4A5A86' } else { $off })
+    $ui.GWord.Background = $(if ($script:GSel -eq 'word') { Get-Brush '#4A5A86' } else { $off })
+    $ui.GFine.Background = $(if ($script:Fine) { Get-Brush '#7A6A2A' } else { $off })
+}
+function Set-EdControls([string]$rule, [string]$opts) {
+    $o = [LogoGlowOpts]::Parse($opts)
+    $script:Loading = $true
+    $ui.RAuto.IsChecked = ($rule -eq 'auto'); $ui.ROn.IsChecked = ($rule -eq 'on'); $ui.ROff.IsChecked = ($rule -eq 'off')
+    $ui.MOut.IsChecked = ($o.Mode -ne 'glow'); $ui.MGlow.IsChecked = ($o.Mode -eq 'glow')
+    $ui.SSize.Value = $o.Size; $ui.SStr.Value = $o.Str; $ui.SSens.Value = $o.Sens
+    $script:Fine = $o.Fine
+    $script:Loading = $false
+    Update-GBar
+}
+function Invoke-EdUndo {
+    if ($null -eq $script:Cur -or $script:Hist.Count -eq 0) { return }
+    $snap = $script:Hist[$script:Hist.Count - 1]; $script:Hist.RemoveAt($script:Hist.Count - 1)
+    $bar = $snap.IndexOf('|'); $rule = $snap.Substring(0, $bar); $opts = $snap.Substring($bar + 1)
+    $script:Cur.Opts = $opts
+    Set-EdControls $rule $opts
+    $script:Undoing = $true
+    try { Update-Preview } finally { $script:Undoing = $false }
+    $script:LastSnap = $snap
+    $ui.UndoBtn.IsEnabled = ($script:Hist.Count -gt 0)
+    $ui.Status.Text = 'Undone.' + $(if ($script:Hist.Count -gt 0) { ' (' + $script:Hist.Count + ' more)' } else { '' })
+}
+$ui.UndoBtn.Add_Click({ Invoke-EdUndo })
+$win.Add_PreviewKeyDown({
+    param($s, $e)
+    if ($e.Key -eq 'Z' -and ([System.Windows.Input.Keyboard]::Modifiers -band [System.Windows.Input.ModifierKeys]::Control) -ne 0 -and -not ($e.OriginalSource -is [System.Windows.Controls.TextBox])) { Invoke-EdUndo; $e.Handled = $true }
+})
+$ui.GAdd.Add_Click({ $script:GAct = 'add'; Update-GBar })
+$ui.GRem.Add_Click({ $script:GAct = 'rem'; Update-GBar })
+$ui.GPiece.Add_Click({ $script:GSel = 'piece'; Update-GBar })
+$ui.GWord.Add_Click({ $script:GSel = 'word'; Update-GBar })
+$ui.GFine.Add_Click({
+    $script:Fine = -not $script:Fine; Update-GBar
+    if ($null -ne $script:Cur) { Update-Preview; $ui.Status.Text = $(if ($script:Fine) { 'Fine detail on: thin letters can be picked now. Click the ones that were missing.' } else { 'Fine detail off.' }) }
+})
+
 function Update-Preview {
     if ($null -eq $script:Cur -or $script:Loading) { return }
     $script:Cur.Opts = Get-EdOpts
     $rule = Get-EdRule
     Update-EdLabels
+    Push-EdUndo $rule $script:Cur.Opts
     $src = $script:Cur.Src
     $show = ($rule -eq 'on')
     $note = ''
@@ -279,13 +396,9 @@ function Open-Logo($lg) {
     $rules = Read-LogoGlowRules $Ws
     $ch = Get-LogoGlowChoice $rules $lg.Rel
     $script:Cur = @{ Logo = $lg; Src = $src; Rule = $ch.Rule; Opts = $ch.Opts }
-    $o = [LogoGlowOpts]::Parse($ch.Opts)
-    $script:Loading = $true
-    $ui.RAuto.IsChecked = ($ch.Rule -eq 'auto'); $ui.ROn.IsChecked = ($ch.Rule -eq 'on'); $ui.ROff.IsChecked = ($ch.Rule -eq 'off')
-    $ui.MOut.IsChecked = ($o.Mode -ne 'glow'); $ui.MGlow.IsChecked = ($o.Mode -eq 'glow')
-    $ui.SSize.Value = $o.Size; $ui.SStr.Value = $o.Str; $ui.SSens.Value = $o.Sens
-    $ui.Orig.IsChecked = $false
-    $script:Loading = $false
+    Set-EdControls $ch.Rule $ch.Opts
+    $script:Loading = $true; $ui.Orig.IsChecked = $false; $script:Loading = $false
+    $script:Hist.Clear(); $script:LastSnap = $null; $ui.UndoBtn.IsEnabled = $false
     $ui.EdName.Text = $lg.Name
     $ui.SaveBtn.IsEnabled = $true; $ui.DefBtn.IsEnabled = $true
     $ui.Status.Text = ''
@@ -302,15 +415,14 @@ function Add-EdClick($e, [bool]$add) {
     if ($script:PrevPadded) { $xy = [LogoGlow]::ToOriginal($script:Cur.Src, $opts, $nx, $ny); $nx = $xy[0]; $ny = $xy[1] }
     # (2026-11-30, Steven: "trying to click one word sometimes gets an entire massive thing, when I
     # just wanted the couple letters it missed") a click takes only the piece under it; Shift+click the whole word
-    $word = ([System.Windows.Input.Keyboard]::Modifiers -band [System.Windows.Input.ModifierKeys]::Shift) -ne 0
+    $word = ($script:GSel -eq 'word') -or (([System.Windows.Input.Keyboard]::Modifiers -band [System.Windows.Input.ModifierKeys]::Shift) -ne 0)
     $script:Cur.Opts = [LogoGlow]::AddPoint($opts, $nx, $ny, $add, (-not $word))
     if ($add -and -not $ui.ROn.IsChecked) { $script:Loading = $true; $ui.ROn.IsChecked = $true; $script:Loading = $false }
     $ui.Orig.IsChecked = $false
     Update-Preview
-    $ui.Status.Text = $(if ($add) { 'Added' } else { 'Taken away' }) + $(if ($word) { ' (the whole word).' } else { ' (just that piece; Shift+click for the whole word).' }) + ' Save when it looks right.'
+    $ui.Status.Text = $(if ($add) { 'Added' } else { 'Taken away' }) + $(if ($word) { ' (the whole word).' } else { ' (just that letter or two).' }) + ' Save when it looks right.' + $(if ($add -and -not $script:Fine) { ' Thin letters will not pick? Press Fine in the corner.' } else { '' })
 }
-$ui.Prev.Add_MouseLeftButtonUp({ param($s, $e) Add-EdClick $e $true })
-$ui.Prev.Add_MouseRightButtonUp({ param($s, $e) Add-EdClick $e $false })
+$ui.Prev.Add_MouseLeftButtonUp({ param($s, $e) Add-EdClick $e ($script:GAct -eq 'add') })
 $ui.ClearBtn.Add_Click({
     if ($null -eq $script:Cur) { return }
     $o = [LogoGlowOpts]::Parse((Get-EdOpts)); $o.Pts.Clear(); $script:Cur.Opts = $o.ToString()
@@ -479,10 +591,20 @@ $win.Add_ContentRendered({
         try { $r = Sync-LogoGlow $Root $Ws; Write-LgLog ('first check: ' + $r.Message); $ui.Status.Text = $r.Message } catch { Write-LgLog ('first check failed: ' + $_.Exception.Message) }
         $win.Cursor = $null
     }
+    if ($Open -ne '') {
+        Fill-Views 'all'
+        $lgO = $script:Logos | Where-Object { $_.Rel -eq $Open } | Select-Object -First 1
+        if ($null -ne $lgO) {
+            Open-Logo $lgO
+            if ($script:CardOf.ContainsKey($lgO.Rel)) { $cO = $script:CardOf[$lgO.Rel]; Set-CardLook $cO $lgO; try { $cO.BringIntoView() } catch { } }
+        }
+    } else {
     Fill-Views 'on'
+    }
     if (-not $script:CodeOk) { $ui.Status.Text = 'LogoGlow.cs could not load, so pictures cannot be changed here.' }
 })
 $ui.SSize.Value = 1.5; $ui.SStr.Value = 0.9; $ui.SSens.Value = 0.5
+Update-GBar
 Write-LgLog 'opened'
 [void]$win.ShowDialog()
 }

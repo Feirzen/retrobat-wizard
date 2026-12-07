@@ -239,6 +239,7 @@ function Show-Splash {
 
         $sub = New-Object System.Windows.Controls.TextBlock
         $sub.Text = 'Loading...'
+        $script:splashSub = $sub   # (2026-12-07) PLAY shows each fix-up step here
         $sub.FontSize = 13
         $sub.Margin = New-Object System.Windows.Thickness(0, 14, 0, 0)
         $sub.HorizontalAlignment = 'Center'
@@ -261,7 +262,7 @@ function Show-Splash {
 function Close-Splash {
     if ($null -eq $script:splash) { return }
     try { $script:splash.Close() } catch { }
-    $script:splash = $null
+    $script:splash = $null; $script:splashSub = $null
 }
 
 Show-Splash
@@ -416,6 +417,10 @@ if (Test-Path -LiteralPath $ffLib) { try { . $ffLib; $script:familyOk = $true } 
 $script:glowOk = $false
 $lgLib = Join-Path $ScriptsDir 'LogoGlow.ps1'
 if (Test-Path -LiteralPath $lgLib) { try { . $lgLib; $script:glowOk = $true } catch { Log "could not load LogoGlow.ps1: $_" } }
+# LogoBackground.ps1 (2026-12-05): takes the plain block of colour off logos (Flashpoint's)
+$script:logoBgOk = $false
+$lbLib = Join-Path $ScriptsDir 'LogoBackground.ps1'
+if (Test-Path -LiteralPath $lbLib) { try { . $lbLib; $script:logoBgOk = $true } catch { Log "could not load LogoBackground.ps1: $_" } }
 function Test-FamilyOn { if (-not $script:familyOk) { return $false }; try { return (Test-FfOn $Ws) } catch { return $false } }
 
 #  GameLibrary.ps1 is the Games tab: add a game, the online library.
@@ -1495,6 +1500,193 @@ function Show-WizardBack([string]$Area) {
     return $true
 }
 
+# ===========================================================================
+#  GETTING THE GAMES READY, WITHOUT THE WAIT                    (2026-12-07)
+# ===========================================================================
+#  Steven: "each time i've pressed PLAY it ... freezes for like 5-10 seconds
+#  ... just do the health checks ... and only fix anything if anything is
+#  off" / "make sure it happens and wont cause issues when it crashes" /
+#  "The more we can show whats happening behind the scenes in a good looking
+#  way, the better."
+#
+#  The six fix-ups PLAY used to run right here, in this window (so it froze),
+#  every single time - Steam shelf, game lists, family filter, logo
+#  backgrounds, logo outlines, logo sizes - now live in
+#  scripts\GamePrep.ps1 and run in their own hidden window
+#  (scripts\Run-GamePrep.ps1):
+#    * after playing: PLAY leaves a small helper that waits for RetroBat to
+#      close and then does them quietly (Start-GamePrepWatcher);
+#    * at PLAY only when something changed since they last all worked (a
+#      quick look at file sizes and dates, well under a second). Then PLAY
+#      waits with the window alive and shows each step in the WORKING bar
+#      (or under the logo on the small loading box).
+#  If those two files are missing or cannot start, the fix-ups run here the
+#  old way (Invoke-GamePrepInline), so PLAY never does less than it did.
+# ---------------------------------------------------------------------------
+
+# The old way, kept word for word as the safety net.
+function Invoke-GamePrepInline {
+    Log 'getting games ready: the old way, in this window'
+    if ($script:steamOk) {
+        try {
+            $steamSync = Sync-SteamSystem -Root $Root
+            Log ('steam: ' + $steamSync.Message)
+        }
+        catch { Log ('steam: could not sync the shelf - ' + $_.Exception.Message) }
+    }
+    try {
+        if ($script:gameInfoOk) {
+            try { . (Join-Path $ScriptsDir 'GameInfo.ps1') } catch { Log ('game lists: could not reload GameInfo.ps1 - ' + $_.Exception.Message) }
+            $gi = Invoke-GameInfoSync -Root $Root
+            foreach ($m in @($gi.Messages)) { Log ('game lists: ' + $m) }
+            if ($gi.SettingsChanged) {
+                Log 'game lists: controller settings changed, applying them'
+                [void](Invoke-Step 'Apply-Settings.ps1' 'applying controller settings')
+            }
+        }
+        elseif (Get-Command Sync-PlayerCounts -ErrorAction SilentlyContinue) {
+            $pc = Sync-PlayerCounts -Root $Root
+            Log ('player counts: ' + $pc.Message)
+        }
+        else { Log 'game lists: GameInfo.ps1 and PlayerCounts.ps1 not found, skipped' }
+    }
+    catch { Log ('game lists: could not apply - ' + $_.Exception.Message) }
+    if ($script:familyOk) {
+        try { $ff = Sync-FamilyFilter $Root $Ws; Log ('family filter: ' + $ff.Message) }
+        catch { Log ('family filter: could not apply - ' + $_.Exception.Message) }
+    }
+    if ($script:logoBgOk) {
+        try { $lb = Sync-LogoBackground $Root $Ws; Log ('logo backgrounds: ' + $lb.Message) }
+        catch { Log ('logo backgrounds: could not apply - ' + $_.Exception.Message) }
+    }
+    if ($script:glowOk) {
+        try { $lg = Sync-LogoGlow $Root $Ws; Log ('logo glow: ' + $lg.Message) }
+        catch { Log ('logo glow: could not apply - ' + $_.Exception.Message) }
+    }
+    try {
+        $lfLib = Join-Path $ScriptsDir 'LogoFit.ps1'
+        if (Test-Path -LiteralPath $lfLib) {
+            . $lfLib
+            $lf = Sync-LogoFit $Root $Ws; Log ('logo fit: ' + $lf.Message)
+            if ($lf.Fit -gt 0 -and (Get-Command Sync-GameSeries -ErrorAction SilentlyContinue)) { $gs2 = Sync-GameSeries $Root; Log ('logo fit: series pictures made again - ' + $gs2.Message) }
+        }
+    }
+    catch { Log ('logo fit: could not apply - ' + $_.Exception.Message) }
+}
+
+# Waits, with the window (or the small loading box) alive, for a fix-up run:
+# $Proc = the one PLAY just started, or $null = whichever run holds the lock
+# (the after-play helper). Each step shows as "Logo outlines (5 of 6)" with a
+# real progress bar. Gives up waiting after 5 minutes.
+function Wait-GamePrep($Proc, [string]$Label) {
+    $lockF = Join-Path $Ws 'Cache\prep.lock'
+    $progF = Join-Path $Ws 'Cache\prep-progress.txt'
+    $sync = $script:workSync
+    $sub = $script:splashSub
+    $t0 = [DateTime]::UtcNow
+    $hold = @{ TimedOut = $false }
+    $useBar = Test-CanWorkInBackground
+    if ($useBar) { Enter-Working $Label }
+    if ($null -ne $sub) { try { $sub.Text = $Label + '...' } catch { } }
+    try {
+        $frame = New-Object System.Windows.Threading.DispatcherFrame
+        $t = New-Object System.Windows.Threading.DispatcherTimer
+        $t.Interval = [TimeSpan]::FromMilliseconds(150)
+        $tick = {
+            try {
+                try {
+                    $p = ([System.IO.File]::ReadAllText($progF)).Split('|')
+                    if ($p.Count -ge 3 -and [int]$p[1] -gt 0) {
+                        $txt = ('{0} ({1} of {2})' -f $p[2], $p[0], $p[1])
+                        $sync.Detail = $txt
+                        $sync.Percent = (([int]$p[0] - 1) * 100.0 / [int]$p[1])
+                        if ($null -ne $sub) { $sub.Text = $Label + ': ' + $txt }
+                    }
+                } catch { }
+                $over = $false
+                if ($null -ne $Proc) { $over = $Proc.HasExited }
+                else {
+                    # the lock's owner is gone (or there is no lock): done
+                    $over = $true
+                    try {
+                        if (Test-Path -LiteralPath $lockF) {
+                            $lp = ([System.IO.File]::ReadAllText($lockF)).Trim().Split('|')
+                            $op = Get-Process -Id ([int]$lp[0]) -ErrorAction SilentlyContinue
+                            if ($null -ne $op -and [math]::Abs($op.StartTime.ToUniversalTime().Ticks - [long]$lp[1]) -lt 20000000) { $over = $false }
+                        }
+                    } catch { $over = $true }
+                }
+                if (-not $over -and ([DateTime]::UtcNow - $t0).TotalMinutes -gt 5) { $hold.TimedOut = $true; $over = $true }
+                if ($over) { $frame.Continue = $false }
+            } catch { $frame.Continue = $false }
+        }.GetNewClosure()
+        $t.Add_Tick($tick)
+        $t.Start()
+        try { [System.Windows.Threading.Dispatcher]::PushFrame($frame) }
+        finally { $t.Stop() }
+    }
+    finally {
+        try { $sync.Percent = $null } catch { }
+        if ($useBar) { Exit-Working }
+    }
+    if ($hold.TimedOut) { Log ('getting games ready: still going after 5 minutes, not waiting any longer') }
+    Log ('getting games ready: {0} took {1:0.0} s' -f $Label, ([DateTime]::UtcNow - $t0).TotalSeconds)
+}
+
+# A fix-up run going right now (PLAY's or the after-play helper's)?
+function Test-GamePrepRunning {
+    try {
+        $lockF = Join-Path $Ws 'Cache\prep.lock'
+        if (-not (Test-Path -LiteralPath $lockF)) { return $false }
+        $lp = ([System.IO.File]::ReadAllText($lockF)).Trim().Split('|')
+        $op = Get-Process -Id ([int]$lp[0]) -ErrorAction SilentlyContinue
+        return ($null -ne $op -and [math]::Abs($op.StartTime.ToUniversalTime().Ticks - [long]$lp[1]) -lt 20000000)
+    } catch { return $false }
+}
+
+# The logo editors write the same lists the fix-ups do: they wait for a run
+# that is going (a few seconds right after RetroBat closes) to finish first.
+function Wait-GamePrepIdle {
+    if (Test-GamePrepRunning) { Wait-GamePrep $null 'Finishing the tidy-up from your last game' }
+}
+
+function Invoke-GamePrepAtPlay {
+    $lib = Join-Path $ScriptsDir 'GamePrep.ps1'
+    $run = Join-Path $ScriptsDir 'Run-GamePrep.ps1'
+    if (-not (Test-Path -LiteralPath $lib) -or -not (Test-Path -LiteralPath $run)) { Log 'getting games ready: GamePrep.ps1 or Run-GamePrep.ps1 missing'; Invoke-GamePrepInline; return }
+    try { . $lib } catch { Log ('getting games ready: could not load GamePrep.ps1 - ' + $_.Exception.Message); Invoke-GamePrepInline; return }
+    if (Test-GamePrepRunning) {
+        Log 'getting games ready: the tidy-up from the last game is still going, waiting for it'
+        Wait-GamePrep $null 'Finishing the tidy-up from your last game'
+    }
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $clean = $false
+    try { $clean = [bool](Test-GpClean $Root) } catch { $clean = $false }
+    if ($clean) { Log ('getting games ready: nothing changed since they were last put right ({0} ms to check)' -f $sw.ElapsedMilliseconds); return }
+    Log ('getting games ready: something changed, putting it right ({0} ms to check)' -f $sw.ElapsedMilliseconds)
+    $resF = Join-Path $Ws 'Cache\prep-result.txt'
+    try { if (Test-Path -LiteralPath $resF) { Remove-Item -LiteralPath $resF -Force } } catch { }
+    $proc = $null
+    try {
+        $psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $proc = Start-Process -FilePath $psExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + $run + '"'), '-Root', ('"' + $Root + '"')) -WindowStyle Hidden -WorkingDirectory $env:TEMP -PassThru -ErrorAction Stop
+    } catch { Log ('getting games ready: could not start Run-GamePrep.ps1 - ' + $_.Exception.Message); $proc = $null }
+    if ($null -eq $proc) { Invoke-GamePrepInline; return }
+    Wait-GamePrep $proc 'Getting your games ready'
+    try { foreach ($l in [System.IO.File]::ReadAllLines($resF)) { Log ('getting games ready: ' + $l) } } catch { Log 'getting games ready: no report from Run-GamePrep.ps1 (see Cache\logs\game-prep.log)' }
+}
+
+# PLAY's last job: the helper that tidies up once RetroBat closes.
+function Start-GamePrepWatcher {
+    try {
+        $run = Join-Path $ScriptsDir 'Run-GamePrep.ps1'
+        if (-not (Test-Path -LiteralPath $run)) { return }
+        $psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        Start-Process -FilePath $psExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', ('"' + $run + '"'), '-Root', ('"' + $Root + '"'), '-AfterPlay') -WindowStyle Hidden -WorkingDirectory $env:TEMP -ErrorAction Stop | Out-Null
+        Log 'getting games ready: a helper tidies up quietly once RetroBat closes'
+    } catch { Log ('getting games ready: could not start the after-play helper - ' + $_.Exception.Message) }
+}
+
 function Start-PlayFlow {
     Log '--- Play flow ---'
     if (Test-RetroBatRunning) { Log 'RetroBat already running, nothing to do'; Close-Splash; return }
@@ -1557,77 +1749,17 @@ function Start-PlayFlow {
         if ($pick -eq 'Open the wizard') { if (-not (Show-WizardBack 'health')) { Show-MainWindow $status 'health' }; return }
     }
 
-    # --- the Steam shelf, before RetroBat reads its game lists -------------
-    #  THIS IS THE ONE THING PLAY WRITES, and it is a deliberate exception to
-    #  "the everyday button writes nothing". It has to be here: the tiles live
-    #  on the DRIVE but whether they should show is a fact about the COMPUTER,
-    #  so plugging into somebody else's PC and pressing Play would otherwise
-    #  hand them a shelf of games they cannot launch. Connect Steam alone
-    #  cannot cover that, because on their computer it was never run.
-    #
-    #  It only ever touches roms\steam and only when the two disagree, it can
-    #  never stop the launch, and on a computer with no [steam] section its
-    #  whole job is to take tiles AWAY.
-    if ($script:steamOk) {
-        try {
-            $steamSync = Sync-SteamSystem -Root $Root
-            Log ('steam: ' + $steamSync.Message)
-            # 2026-11-22: Steam waits quietly in the tray, so a Steam game
-            # never cold-starts Steam (pop-ups) and RetroBat never kills it
-            # mid cloud-save. See Start-SteamQuietly in SteamEngine.ps1.
-            if (Get-Command Start-SteamQuietly -ErrorAction SilentlyContinue) {
-                Log ('steam: background - ' + (Start-SteamQuietly -Root $Root))
-            }
-        }
-        catch { Log ('steam: could not sync the shelf - ' + $_.Exception.Message) }
+    # --- getting the games ready (2026-12-07, see GETTING THE GAMES READY) -
+    #  The Steam shelf, game lists, family filter and the three logo fix-ups
+    #  used to run here every time, freezing the window. Now they run only
+    #  when something changed, beside the window, showing each step - and
+    #  usually already happened after the last game (Start-GamePrepWatcher).
+    #  Steam still starts quietly in the tray here (2026-11-22): a Steam game
+    #  never cold-starts Steam, and RetroBat never kills it mid cloud-save.
+    if ($script:steamOk -and (Get-Command Start-SteamQuietly -ErrorAction SilentlyContinue)) {
+        try { Log ('steam: background - ' + (Start-SteamQuietly -Root $Root)) } catch { Log ('steam: could not start quietly - ' + $_.Exception.Message) }
     }
-
-    # --- the hand-checked game lists, also before RetroBat reads them ------
-    #  Added 2026-09-25, for the same reason as the Steam shelf: it has to
-    #  happen before the game lists are read. Three plain files in
-    #  _Wizard are the boss, and this copies them in:
-    #    player-counts.ini  the "players" number    (scripts\PlayerCounts.ps1)
-    #    controllers.ini    a "Controllers:" line at the top of each Wii and
-    #                       Wii U description, and the Wii U controller
-    #                       settings                 (scripts\GameInfo.ps1)
-    #    collections.ini    who is in the Zelda and Pokemon collections
-    #  Each only writes a file where something disagrees, touches nothing
-    #  else in it, and none of it can stop the launch. Games no list covers
-    #  yet are written to _Wizard\Settings\new-games-to-check.txt.
-    #  If the controller settings changed, Apply-Settings runs once so they
-    #  reach RetroBat now rather than after the next update.
-    try {
-        if ($script:gameInfoOk) {
-            $gi = Invoke-GameInfoSync -Root $Root
-            foreach ($m in @($gi.Messages)) { Log ('game lists: ' + $m) }
-            if ($gi.SettingsChanged) {
-                Log 'game lists: controller settings changed, applying them'
-                [void](Invoke-Step 'Apply-Settings.ps1' 'applying controller settings')
-            }
-        }
-        elseif (Get-Command Sync-PlayerCounts -ErrorAction SilentlyContinue) {
-            $pc = Sync-PlayerCounts -Root $Root
-            Log ('player counts: ' + $pc.Message)
-        }
-        else { Log 'game lists: GameInfo.ps1 and PlayerCounts.ps1 not found, skipped' }
-    }
-    catch { Log ('game lists: could not apply - ' + $_.Exception.Message) }
-
-    # --- family-friendly: M-rated games hidden (or shown again) ------------
-    #  Same reason: RetroBat reads the game lists as it starts. Runs on and
-    #  off, so switching it off shows exactly what it hid. (2026-10-25)
-    if ($script:familyOk) {
-        try { $ff = Sync-FamilyFilter $Root $Ws; Log ('family filter: ' + $ff.Message) }
-        catch { Log ('family filter: could not apply - ' + $_.Exception.Message) }
-    }
-
-    # --- logo glow: dark logos get a faint white glow (2026-11-28) ------------
-    #  Same reason again: RetroBat reads the pictures as it starts. Rescraped
-    #  logos are noticed (their contents changed) and glowed again.
-    if ($script:glowOk) {
-        try { $lg = Sync-LogoGlow $Root $Ws; Log ('logo glow: ' + $lg.Message) }
-        catch { Log ('logo glow: could not apply - ' + $_.Exception.Message) }
-    }
+    try { Invoke-GamePrepAtPlay } catch { Log ('getting games ready: ' + $_.Exception.Message) }
 
     # --- the shared ScreenScraper login, for setups made before it ---------
     #  (2026-11-04) First-run setup was the only place that fetched it, so a
@@ -1784,6 +1916,7 @@ function Start-PlayFlow {
     catch { Log ('how to play: could not check - ' + $_.Exception.Message) }
 
     Log 'launching RetroBat'
+    Start-GamePrepWatcher
     Close-Splash
     $script:playLaunched = $true
     # (2026-11-30) With RetroBat's start video on, our own player shows it while
@@ -2144,6 +2277,9 @@ function Start-SetupFlow {
     #  Built as ONE list first so "Step 4 of 9" counts what will actually run
     #  rather than what might.
     $work = New-Object System.Collections.ArrayList
+    # (2026-12-07) a new setup starts with Steven's Setup Pack: every game's pictures and info,
+    # the Browser Games look, his console intros and start-up videos (SetupPack.ps1). Not on his own drive.
+    if ($firstRun -and -not (Test-Path -LiteralPath (Join-Path $Ws 'Owner'))) { [void]$work.Add(@('setuppack', '', 'getting the setup pack (art, game info, intros)')) }
     [void]$work.Add(@('script', 'Restore-ProtectedFiles.ps1', 'putting protected files back'))
     [void]$work.Add(@('script', 'Fix-Portability.ps1',        'pointing settings at this setup'))
     [void]$work.Add(@('script', 'Apply-Settings.ps1',         'applying your settings'))
@@ -2320,6 +2456,20 @@ function Invoke-SetupWork($Work, [string[]]$Places) {
                     elseif (Test-PadShortcutOn)    { [void](Remove-PadShortcut -Logger { param($m) Log $m }) }
                 }
                 catch { Log "setup: controller shortcut - $_" }
+            }
+            'setuppack' {
+                try {
+                    $spLib = Join-Path $ScriptsDir 'SetupPack.ps1'
+                    if (Test-Path -LiteralPath $spLib) {
+                        . $spLib
+                        $spN = $n; $spTotal = $total; $spLine = $line; $spWin = $w
+                        $spSay = { param($t) $spLine.Text = ('Step {0} of {1}: {2}...' -f $spN, $spTotal, $t); $spWin.Dispatcher.Invoke([action]{}, [Windows.Threading.DispatcherPriority]::Render) }.GetNewClosure()
+                        $sp = Install-SetupPack $Root $Ws $spSay
+                        Log ('setup: ' + $sp.Message)
+                        if ($sp.Ok) { Log ('setup: ' + (Sync-SetupPack $Root $Ws).Message) }
+                    }
+                }
+                catch { Log "setup: setup pack - $_" }
             }
             'roots' {
                 try {
@@ -3600,7 +3750,8 @@ function Get-RunningWork {
     $out = @()
     if ($script:busyDepth -gt 0) {
         $d = ''; try { $d = [string]$script:workSync.Detail } catch { }
-        $out += @{ Label = [string]$script:busyLabel; Detail = $d; Safe = $false }
+        $bp = -1; try { if ($null -ne $script:workSync.Percent) { $bp = [double]$script:workSync.Percent } } catch { }
+        $out += @{ Label = [string]$script:busyLabel; Detail = $d; Safe = $false; Percent = $bp }
     }
     try {
         $j = $script:adminLibJob
@@ -5763,6 +5914,13 @@ function Show-MainWindow($status, [string]$startTab = 'play') {
         $script:win.WindowState = 'Maximized'
         Log 'opened from a controller: full screen'
     }
+    # (2026-12-07) never taller or wider than the screen's free area (taskbar and display scaling
+    # included): on a 1080p screen at 150% that's under 720, so the bottom used to fall off the screen.
+    try {
+        $wa = [System.Windows.SystemParameters]::WorkArea
+        if ($script:win.Height -gt ($wa.Height - 24)) { $script:win.Height = [math]::Max([double]480, [double]($wa.Height - 24)) }
+        if ($script:win.Width -gt ($wa.Width - 24)) { $script:win.Width = [math]::Max([double]720, [double]($wa.Width - 24)) }
+    } catch { }
     $script:win.ShowInTaskbar = $true
     $script:win.Topmost       = $true
     $script:win.Add_Loaded({
@@ -12319,10 +12477,20 @@ function Render-Features {
     $lgb.ToolTip = 'Every logo on black: switch the outline on or off, outline or glow, thickness, brightness, and click words to add or take away.'
     $lgb.Add_Click({
         param($sender, $e)
-        try { Start-ScriptWindow (Join-Path $ScriptsDir 'Show-LogoGlow.ps1') 'Logo outlines' $sender }
+        try { Wait-GamePrepIdle; Start-ScriptWindow (Join-Path $ScriptsDir 'Show-LogoGlow.ps1') 'Logo outlines' $sender }
         catch { Log ('logo outlines window: ' + $_.Exception.Message) }
     })
     [void]$panel.Children.Add($lgb)
+    # (2026-12-05) its twin: logo backgrounds
+    $lbb = New-Object System.Windows.Controls.Button
+    $lbb.Content = 'Remove logo backgrounds...'; $lbb.Padding = '12,4'; $lbb.FontSize = 13; $lbb.FontWeight = 'Bold'; $lbb.Margin = '0,8,0,0'; $lbb.HorizontalAlignment = 'Left'
+    $lbb.ToolTip = 'Takes the plain block of colour off logos (the Flashpoint ones come on one), so they sit on black like real logos. Starts on the Flash logos; search finds any game.'
+    $lbb.Add_Click({
+        param($sender, $e)
+        try { Wait-GamePrepIdle; Start-ScriptWindow (Join-Path $ScriptsDir 'Show-LogoBackground.ps1') 'Logo backgrounds' $sender }
+        catch { Log ('logo backgrounds window: ' + $_.Exception.Message) }
+    })
+    [void]$panel.Children.Add($lbb)
 
     # --- controller keys for keyboard games (2026-10-17) --------------------
     [void]$panel.Children.Add((New-SectionHeader 'Controller keys for keyboard games'))

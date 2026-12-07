@@ -1,0 +1,822 @@
+; logos LogoFit.ps1 has looked at (file|size:time). Delete this file to check them all again.
+2ship/images/Legend of Zelda, The - Majora's Mask (USA)-marquee.png|165642:639222359160000000
+3ds/images/0004000000141000 Pokémon Shuffle (CTR-N-KRXA) (v5.6.0) (W).piratelegit-marquee.png|138040:639294446980000000
+3ds/images/000400000017C100 Pokemon Picross (CTR-N-JFJA) (v0.0.0) (W).piratelegit-marquee.png|171789:639294447320000000
+3ds/images/Animal Crossing - Happy Home Designer (USA) (En,Fr,Es) (Rev 1)-marquee.png|62171:639294444720000000
+3ds/images/Animal Crossing - New Leaf (USA) (En,Fr,Es)-marquee.png|154311:639234525820000000
+3ds/images/Bravely Default (USA) (En,Ja,Fr,De,Es,It)-marquee.png|11787:639294445360000000
+3ds/images/Captain Toad - Treasure Tracker (USA) (En,Fr,Es)-marquee.png|132793:639259728160000000
+3ds/images/Detective Pikachu (USA) (En,Ja,Fr,De,Es,It,Zh)-marquee.png|35556:639259728900000000
+3ds/images/FIFA 15 - Legacy Edition (USA) (En,Fr,Es)-marquee.png|21438:639259728960000000
+3ds/images/Fire Emblem - Awakening (USA)-marquee.png|22961:639222454160000000
+3ds/images/Fire Emblem Echoes - Shadows of Valentia (USA) (En,Fr,Es)-marquee.png|38308:639294445440000000
+3ds/images/Fire Emblem Fates - Birthright (USA)-marquee.png|23500:639322601960000000
+3ds/images/Fire Emblem Fates - Conquest (USA)-marquee.png|24913:639294445580000000
+3ds/images/Hyrule Warriors Legends (USA)-marquee.png|75192:639259728840000000
+3ds/images/Kid Icarus - Uprising (USA) (En,Fr,Es) (Rev 1)-marquee.png|79963:639259728800000000
+3ds/images/Kirby - Planet Robobot (USA)-marquee.png|100168:639237400720000000
+3ds/images/Kirby - Triple Deluxe (USA) (En,Fr,Es)-marquee.png|89662:639237400800000000
+3ds/images/Kirby Battle Royale (USA) (En,Ja,Fr,De,Es,It,Nl,Ko) (Rev 2)-marquee.png|94451:639294444780000000
+3ds/images/Legend of Zelda, The - A Link Between Worlds (USA) (En,Fr,Es)-marquee.png|58073:639222374560000000
+3ds/images/Legend of Zelda, The - Majora's Mask 3D (USA) (En,Fr,Es) (Rev 1)-marquee.png|79432:639222453900000000
+3ds/images/Legend of Zelda, The - Ocarina of Time 3D (USA) (En,Fr,Es) (Rev 1)-marquee.png|51414:639322600420000000
+3ds/images/Legend of Zelda, The - Tri Force Heroes (USA) (En,Fr,Es)-marquee.png|57747:639294444820000000
+3ds/images/Luigi's Mansion - Dark Moon (USA) (En,Fr,Es)-marquee.png|93229:639222453800000000
+3ds/images/Luigi's Mansion (USA)-marquee.png|249270:639252098580000000
+3ds/images/Mario & Luigi - Bowser's Inside Story + Bowser Jr.'s Journey (USA)-marquee.png|146056:639259728740000000
+3ds/images/Mario & Luigi - Dream Team (USA) (En,Fr,Es) (Rev 1)-marquee.png|56594:639259728240000000
+3ds/images/Mario & Luigi - Superstar Saga + Bowser's Minions (USA) (En,Fr,Es)-marquee.png|63102:639259728680000000
+3ds/images/Mario Kart 7 (USA) (En,Fr,Es) (Rev 1)-marquee.png|58763:639222453940000000
+3ds/images/Mario Party - Star Rush (USA) (En,Fr,Es)-marquee.png|74095:639294444880000000
+3ds/images/Mario Party - The Top 100 (USA)-marquee.png|489185:639259728380000000
+3ds/images/Metroid - Samus Returns (USA) (En,Fr,Es)-marquee.png|69085:639294445180000000
+3ds/images/Monster Hunter 4 Ultimate (USA)-marquee.png|61351:639259728100000000
+3ds/images/New Super Mario Bros. 2 (USA) (En,Fr,Es)-marquee.png|71906:639294444960000000
+3ds/images/Oregon Trail, The (USA)-marquee.png|77915:639259728440000000
+3ds/images/Pokemon Alpha Sapphire (USA) (En,Ja,Fr,De,Es,It,Ko) (Rev 2)-marquee.png|204966:639259727780000000
+3ds/images/Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|222436:639322622500000000
+3ds/images/Pokemon Mystery Dungeon - Gates to Infinity (USA)-marquee.png|91328:639252098640000000
+3ds/images/Pokemon Omega Ruby (USA) (En,Ja,Fr,De,Es,It,Ko) (Rev 2)-marquee.png|205531:639222454340000000
+3ds/images/Pokemon Rumble Blast (USA) (Rev 1)-marquee.png|78002:639252098680000000
+3ds/images/Pokemon Rumble World (USA)-marquee.png|63427:639252098720000000
+3ds/images/Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|181502:639259728520000000
+3ds/images/Pokemon Super Mystery Dungeon (USA)-marquee.png|89448:639252098780000000
+3ds/images/Pokemon Ultra Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|202219:639222453980000000
+3ds/images/Pokemon Ultra Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png|203309:639259728560000000
+3ds/images/Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko)-marquee.png|70198:639222454420000000
+3ds/images/Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko)-marquee.png|145386:639259728060000000
+3ds/images/Poochy & Yoshi's Woolly World (USA) (En,Fr,Es) (Rev 1)-marquee.png|118328:639259727980000000
+3ds/images/Professor Layton vs. Phoenix Wright - Ace Attorney (USA) (En,Fr,Es)-marquee.png|88730:639294445200000000
+3ds/images/Rhythm Paradise Megamix (Europe) (En,Fr,De,Es,It)-marquee.png|60820:639294445020000000
+3ds/images/Scribblenauts Unlimited (USA) (En,Fr,Es,Pt)-marquee.png|28729:639322622500000000
+3ds/images/Shovel Knight (USA)-marquee.png|62732:639259727960000000
+3ds/images/Super Mario 3D Land (USA) (En,Fr,Es) (Rev 1)-marquee.png|91407:639222454260000000
+3ds/images/Super Mario Maker for Nintendo 3DS (USA) (En,Fr,Es) (Rev 3)-marquee.png|9612:639316922140000000
+3ds/images/Super Smash Bros. for Nintendo 3DS (USA) (En,Fr,Es) (Rev 7)-marquee.png|168324:639316989480000000
+3ds/images/Terraria (USA) (Rev 1)-marquee.png|71786:639259727840000000
+3ds/images/WarioWare Gold (USA) (Rev 1)-marquee.png|123608:639294445120000000
+3ds/images/Yo-Kai Watch (USA)-marquee.png|35809:639294445300000000
+3ds/images/Yoshi's New Island (USA) (En,Fr,Es)-marquee.png|76163:639259728600000000
+dreamcast/images/ChuChu Rocket! (USA) (En,Ja,Fr,De,Es)-marquee.png|102680:639282198180000000
+dreamcast/images/Hydro Thunder (USA) (Rev 1)-marquee.png|138539:639282198220000000
+dreamcast/images/Jet Set Radio (Europe) (En,Fr,De,Es)-marquee.png|70221:639282198260000000
+dreamcast/images/Marvel vs. Capcom 2 (USA)-marquee.png|129611:639282027440000000
+dreamcast/images/Power Stone 2 (USA)-marquee.png|161586:639282027480000000
+dreamcast/images/Shenmue (USA) (Disc 1)-marquee.png|258978:639322622500000000
+dreamcast/images/Soulcalibur (USA)-marquee.png|105755:639282027520000000
+dreamcast/images/Space Channel 5 (USA)-marquee.png|32052:639282027580000000
+fbneo/images/captcomm-marquee.png|152903:639282196700000000
+fbneo/images/ddsom-marquee.png|89653:639282196800000000
+fbneo/images/digdug-marquee.png|32368:639282023240000000
+fbneo/images/dino-marquee.png|152877:639282195940000000
+fbneo/images/dkong-marquee.png|46102:639282023260000000
+fbneo/images/ffight-marquee.png|167201:639282196060000000
+fbneo/images/frogger-marquee.png|52903:639282023360000000
+fbneo/images/gauntlet2p-marquee.png|68197:639282023400000000
+fbneo/images/knights-marquee.png|177552:639282196140000000
+fbneo/images/kod-marquee.png|171364:639282196180000000
+fbneo/images/mario-marquee.png|13646:639282023480000000
+fbneo/images/mslug3-marquee.png|153100:639282023580000000
+fbneo/images/mspacman-marquee.png|68913:639282023020000000
+fbneo/images/mvsc-marquee.png|175457:639282023080000000
+fbneo/images/punisher-marquee.png|130047:639282196260000000
+fbneo/images/rampage-marquee.png|88076:639282023120000000
+fbneo/images/simpsons2p-marquee.png|37243:639282196360000000
+fbneo/images/ssridersubc-marquee.png|80628:639282023160000000
+fbneo/images/tmnt22pu-marquee.png|81467:639282196420000000
+fbneo/images/willow-marquee.png|72201:639282196500000000
+fbneo/images/xmen2pa-marquee.png|60807:639282196600000000
+flash/images/Age of War 2-marquee.png|64921:639322622500000000
+flash/images/Age_of War-marquee.png|70289:639318415580000000
+flash/images/Armor Mayhem Chronicles-marquee.png|17037:639322622500000000
+flash/images/Armor Mayhem-marquee.png|36254:639322604300000000
+flash/images/Awesome Tanks 2-marquee.png|36549:639322587780000000
+flash/images/Awesome Tanks-marquee.png|117444:639322587780000000
+flash/images/Bejeweled 2-marquee.png|162632:639274190200000000
+flash/images/Bloons Super Monkey-marquee.png|85299:639322622500000000
+flash/images/Bloons TD 2-marquee.png|234251:639321311280000000
+flash/images/Bloons TD 3-marquee.png|63252:639322190360000000
+flash/images/Bloons TD 4-marquee.png|62549:639322212880000000
+flash/images/Bloons TD5-marquee.png|145534:639274190260000000
+flash/images/Bloons TD-marquee.png|277229:639318410560000000
+flash/images/Bloxorz-marquee.png|110450:639321314360000000
+flash/images/Bob the Robber 2-marquee.png|10490:639322622500000000
+flash/images/Bob the Robber-marquee.png|20801:639322622500000000
+flash/images/Bubble Shooter-marquee.png|40478:639322192500000000
+flash/images/Burrito Bison Revenge-marquee.png|69179:639321321580000000
+flash/images/Burrito Bison-marquee.png|45310:639321321260000000
+flash/images/Cubefield-marquee.png|1785:639321322860000000
+flash/images/Defend Your Castle-marquee.png|102212:639321323500000000
+flash/images/Duck Life 3 - Evolution-marquee.png|65145:639322622520000000
+flash/images/Duck Life 4-marquee.png|98473:639321324800000000
+flash/images/Duck Life-marquee.png|94485:639321323080000000
+flash/images/Electricman 2 - The Tournament of Voltagen-marquee.png|112938:639322622520000000
+flash/images/Elephant Quest-marquee.png|100472:639321328760000000
+flash/images/Fireboy and Watergirl 2 - In The Light Temple-marquee.png|234832:639322215720000000
+flash/images/Fireboy and Watergirl 3 - In The Ice Temple-marquee.png|210619:639322218700000000
+flash/images/Fireboy and Watergirl 4 - In The Crystal Temple-marquee.png|204645:639322220020000000
+flash/images/Fireboy and Watergirl in The Forest Temple-marquee.png|86997:639321872480000000
+flash/images/GemCraft - Chasing Shadows-marquee.png|223900:639322166220000000
+flash/images/GemCraft - Labyrinth-marquee.png|36763:639322176800000000
+flash/images/Gemcraft Chapter Zero-marquee.png|26563:639322181840000000
+flash/images/Gravity Guy-marquee.png|113865:639322197980000000
+flash/images/Hedgehog Launch 2-marquee.png|11162:639322181560000000
+flash/images/Hedgehog Launch-marquee.png|125413:639322220560000000
+flash/images/Interactive Buddy-marquee.png|22921:639322176800000000
+flash/images/Jacksmith-marquee.png|182569:639322202200000000
+flash/images/Kingdom Rush Frontiers-marquee.png|38278:639322203940000000
+flash/images/Kingdom Rush-marquee.png|34813:639321874220000000
+flash/images/Learn To Fly 3-marquee.png|193962:639322593340000000
+flash/images/Learn to Fly-marquee.png|200064:639321879120000000
+flash/images/Learn2Fly-marquee.png|89747:639322593340000000
+flash/images/Line Rider Beta 1-marquee.png|32347:639321879960000000
+flash/images/Line Rider Beta 2-marquee.png|12819:639321880460000000
+flash/images/MotherLoad-marquee.png|84665:639322622520000000
+flash/images/N - The Way of the Ninja-marquee.png|1651:639321350100000000
+flash/images/Papa's Freezeria-marquee.png|121013:639322204340000000
+flash/images/Papa's Pizzeria-marquee.png|53942:639322622520000000
+flash/images/Pokemon Tower Defense 2-marquee.png|94078:639322622520000000
+flash/images/Pokemon Tower Defense 3 - Legacy-marquee.png|180334:639321345040000000
+flash/images/Portal - The Flash Version-marquee.png|17838:639321344640000000
+flash/images/Raft Wars-marquee.png|36216:639322569400000000
+flash/images/Red Remover Player Pack-marquee.png|45389:639321343580000000
+flash/images/Red Remover-marquee.png|41121:639321342640000000
+flash/images/Run 2-marquee.png|24404:639322622520000000
+flash/images/Run 3-marquee.png|23461:639321341900000000
+flash/images/series/Age of War-marquee.png|70289:639318415580000000
+flash/images/series/Armor Mayhem-marquee.png|36254:639322604300000000
+flash/images/series/Awesome Tanks-marquee.png|117444:639322587780000000
+flash/images/series/Bloons TD-marquee.png|277229:639318410560000000
+flash/images/series/Bob the Robber-marquee.png|20801:639322622500000000
+flash/images/series/Burrito Bison-marquee.png|45310:639321321260000000
+flash/images/series/Duck Life-marquee.png|94485:639321323080000000
+flash/images/series/Fireboy and Watergirl-marquee.png|78508:639322166240000000
+flash/images/series/GemCraft-marquee.png|193241:639322166240000000
+flash/images/series/Hedgehog Launch-marquee.png|120791:639322166240000000
+flash/images/series/Kingdom Rush-marquee.png|34813:639321874220000000
+flash/images/series/Learn to Fly-marquee.png|200064:639321879120000000
+flash/images/series/Line Rider-marquee.png|41469:639322166240000000
+flash/images/series/Papa's Games-marquee.png|218080:639322166240000000
+flash/images/series/Pokemon Tower Defense-marquee.png|133935:639322166240000000
+flash/images/series/Red Remover-marquee.png|41121:639321342640000000
+flash/images/series/Run-marquee.png|27125:639322166240000000
+flash/images/series/Shopping Cart Hero-marquee.png|10080:639321341340000000
+flash/images/series/Snail Bob-marquee.png|94025:639321337140000000
+flash/images/series/Sugar, Sugar-marquee.png|8579:639321336160000000
+flash/images/series/Super Smash Flash-marquee.png|95561:639322622520000000
+flash/images/series/Sushi Cat-marquee.png|43772:639322208500000000
+flash/images/series/The Fancy Pants Adventures-marquee.png|148300:639322166240000000
+flash/images/series/This Is The Only Level-marquee.png|15907:639321330120000000
+flash/images/SHIFT-marquee.png|15440:639321341540000000
+flash/images/Shopping Cart Hero 3-marquee.png|16475:639321341060000000
+flash/images/Shopping Cart Hero-marquee.png|10080:639321341340000000
+flash/images/Snail Bob 2-marquee.png|100133:639322622520000000
+flash/images/Snail Bob 3-marquee.png|70633:639321336580000000
+flash/images/Snail Bob-marquee.png|94025:639321337140000000
+flash/images/Sugar, Sugar 2-marquee.png|9253:639321335780000000
+flash/images/Sugar, Sugar-marquee.png|8579:639321336160000000
+flash/images/Super Mario 63-marquee.png|146112:639322209580000000
+flash/images/Super Smash Flash 2-marquee.png|347484:639321171580000000
+flash/images/Super Smash Flash-marquee.png|95561:639322622520000000
+flash/images/Sushi Cat 2-marquee.png|131013:639322208000000000
+flash/images/Sushi Cat-marquee.png|43772:639322208500000000
+flash/images/Tanks-marquee.png|30723:639322207000000000
+flash/images/The Cutie Pants Adventures - World 1-marquee.png|15695:639322182420000000
+flash/images/The Fancy Pants Adventure World 3-marquee.png|79335:639322176820000000
+flash/images/The Fancy Pants Adventures - World 1-marquee.png|146761:639322213400000000
+flash/images/The Fancy Pants Adventures - World 2-marquee.png|112982:639322176820000000
+flash/images/This is the Only Level TOO-marquee.png|29936:639321329300000000
+flash/images/This Is The Only Level-marquee.png|15907:639321330120000000
+flash/images/Ultimate Flash Sonic-marquee.png|9667:639322206480000000
+flash/images/Unfair Mario-marquee.png|90585:639322572100000000
+gamecube/images/Alien Hominid (USA)-marquee.png|63831:639237399960000000
+gamecube/images/Animal Crossing (USA, Canada)-marquee.png|164858:639237400040000000
+gamecube/images/Baldur's Gate - Dark Alliance (USA)-marquee.png|115736:639288248760000000
+gamecube/images/Crash Nitro Kart (USA)-marquee.png|182205:639288248160000000
+gamecube/images/Crazy Taxi (USA)-marquee.png|50708:639288248280000000
+gamecube/images/Custom Robo (USA)-marquee.png|140199:639288247100000000
+gamecube/images/Def Jam - Fight for NY (USA)-marquee.png|88662:639288248820000000
+gamecube/images/DreamWorks Over the Hedge (USA)-marquee.png|128881:639237400100000000
+gamecube/images/Fire Emblem - Path of Radiance (USA)-marquee.png|244654:639223292300000000
+gamecube/images/F-Zero GX (USA)-marquee.png|81867:639288249180000000
+gamecube/images/Harry Potter and the Chamber of Secrets (USA)-marquee.png|148308:639288248060000000
+gamecube/images/Kirby Air Ride (USA)-marquee.png|150089:639221552700000000
+gamecube/images/Legend of Zelda, The - Four Swords Adventures (USA)-marquee.png|161611:639221552780000000
+gamecube/images/Legend of Zelda, The - The Wind Waker (USA)-marquee.png|145268:639221552520000000
+gamecube/images/Legend of Zelda, The - Twilight Princess (USA) (En,Fr,Es) (Rev 2)-marquee.png|150628:639221552580000000
+gamecube/images/Luigi's Mansion (USA, Canada)-marquee.png|79216:639223292020000000
+gamecube/images/Madden NFL 2005 (USA)-marquee.png|148464:639288247120000000
+gamecube/images/Mario Golf - Toadstool Tour (USA)-marquee.png|145292:639288247200000000
+gamecube/images/Mario Kart - Double Dash!! (USA)-marquee.png|131029:639223292180000000
+gamecube/images/Mario Party 4 (USA) (Rev 1)-marquee.png|102722:639288247240000000
+gamecube/images/Mario Party 5 (USA)-marquee.png|103187:639288247280000000
+gamecube/images/Mario Party 6 (USA)-marquee.png|113720:639237399760000000
+gamecube/images/Mario Party 7 (USA) (Rev 1)-marquee.png|117757:639288247360000000
+gamecube/images/Mario Power Tennis (USA) (Rev 1)-marquee.png|180163:639288247420000000
+gamecube/images/Mario Superstar Baseball (USA)-marquee.png|181652:639288247480000000
+gamecube/images/Metroid Prime 2 - Echoes (USA)-marquee.png|138208:639223292080000000
+gamecube/images/NBA Street Vol. 2 (USA)-marquee.png|105399:639288247520000000
+gamecube/images/Need for Speed - Underground 2 (USA)-marquee.png|123469:639288248560000000
+gamecube/images/Nickelodeon The SpongeBob SquarePants Movie (USA) (Rev 1)-marquee.png|146579:639237399880000000
+gamecube/images/Pac-Man World 2 (USA)-marquee.png|158017:639288248220000000
+gamecube/images/Paper Mario - The Thousand-Year Door (USA)-marquee.png|170586:639221552040000000
+gamecube/images/Pikmin (USA) (Rev 1)-marquee.png|241830:639288248900000000
+gamecube/images/Pokemon Colosseum (USA)-marquee.png|143070:639288247600000000
+gamecube/images/Pokemon XD - Gale of Darkness (USA)-marquee.png|157297:639221552080000000
+gamecube/images/Resident Evil 2 (USA)-marquee.png|39939:639288248360000000
+gamecube/images/Shadow the Hedgehog (USA) (En,Ja,Fr,De,Es,It)-marquee.png|84126:639221552180000000
+gamecube/images/Shrek 2 (USA)-marquee.png|83964:639237399820000000
+gamecube/images/Simpsons, The - Hit & Run (USA)-marquee.png|51432:639288248600000000
+gamecube/images/Skies of Arcadia - Legends (USA)-marquee.png|157639:639288248420000000
+gamecube/images/Sonic Adventure 2 - Battle (USA) (En,Ja,Fr,De,Es)-marquee.png|116245:639221552260000000
+gamecube/images/Sonic Adventure DX - Director's Cut (USA) (En,Ja,Fr,De,Es)-marquee.png|126631:639288249080000000
+gamecube/images/Sonic Heroes (USA) (En,Ja,Fr,De,Es,It)-marquee.png|148583:639288249000000000
+gamecube/images/Sonic Mega Collection (USA)-marquee.png|176640:639223292340000000
+gamecube/images/Soulcalibur II (USA)-marquee.png|143756:639288247680000000
+gamecube/images/Spider-Man 2 (USA)-marquee.png|28751:639322622520000000
+gamecube/images/SSX 3 (USA)-marquee.png|275376:639288247980000000
+gamecube/images/SSX Tricky (USA)-marquee.png|67804:639288248020000000
+gamecube/images/Star Fox - Assault (USA)-marquee.png|132512:639221552360000000
+gamecube/images/Star Fox Adventures (USA) (Rev 1)-marquee.png|193862:639288248940000000
+gamecube/images/Super Mario Strikers (USA)-marquee.png|49346:639288247760000000
+gamecube/images/Super Mario Sunshine (USA)-marquee.png|213653:639221552440000000
+gamecube/images/Super Monkey Ball 2 (USA)-marquee.png|110839:639223292380000000
+gamecube/images/Super Smash Bros. Melee (USA) (En,Ja) (Rev 2)-marquee.png|137775:639223292220000000
+gamecube/images/Surf's Up (USA) (En,Fr,Es)-marquee.png|156737:639288247820000000
+gamecube/images/Tak and the Power of Juju (USA)-marquee.png|124108:639322622540000000
+gamecube/images/TimeSplitters - Future Perfect (USA)-marquee.png|148966:639288247860000000
+gamecube/images/TimeSplitters 2 (USA)-marquee.png|77416:639288247880000000
+gamecube/images/Tony Hawk's Pro Skater 3 (USA)-marquee.png|136949:639223292160000000
+gamecube/images/Tony Hawk's Underground (USA)-marquee.png|69575:639288248620000000
+gamecube/images/Viewtiful Joe (USA)-marquee.png|139262:639288248700000000
+gamecube/images/WarioWare, Inc. - Mega Party Game$! (USA)-marquee.png|122665:639288247960000000
+gamecube/images/X-Men Legends II - Rise of Apocalypse (USA)-marquee.png|153986:639288249040000000
+gb/images/Donkey Kong (World) (Rev 1) (SGB Enhanced)-marquee.png|67633:639294451740000000
+gb/images/Jungle Strike (USA)-marquee.png|151074:639259726480000000
+gb/images/Kirby's Dream Land (USA, Europe)-marquee.png|110793:639259726180000000
+gb/images/Kirby's Dream Land 2 (USA, Europe) (SGB Enhanced)-marquee.png|44568:639259726540000000
+gb/images/Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 2)-marquee.png|129416:639317023540000000
+gb/images/Metroid II - Return of Samus (World)-marquee.png|155413:639294451780000000
+gb/images/Pokemon - Blue Version (USA, Europe) (SGB Enhanced)-marquee.png|54907:639259725720000000
+gb/images/Pokemon - Red Version (USA, Europe) (SGB Enhanced)-marquee.png|54862:639259726000000000
+gb/images/Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)-marquee.png|55596:639259725860000000
+gb/images/Super Mario Land (World) (Rev 1)-marquee.png|17506:639259726360000000
+gb/images/Super Mario Land 2 - 6 Golden Coins (USA, Europe) (Rev 2)-marquee.png|100571:639259726280000000
+gb/images/Tetris (World) (Rev 1)-marquee.png|18171:639259726420000000
+gb/images/Wario Land - Super Mario Land 3 (World)-marquee.png|52954:639259726040000000
+gba/images/2 Games in 1_ Finding Nemo - The Continuing Adventures + The Incredibles-marquee.png|19766:639317022680000000
+gba/images/Advance Wars (USA) (Rev 1)-marquee.png|88481:639294452640000000
+gba/images/Advance Wars 2 - Black Hole Rising (USA)-marquee.png|96772:639294452720000000
+gba/images/Castlevania - Aria of Sorrow (USA)-marquee.png|144997:639294452880000000
+gba/images/Classic NES Series_ The Legend of Zelda-marquee.png|154804:639316989040000000
+gba/images/Classic NES Series_ Zelda II - The Adventure of Link-marquee.png|111483:639316986440000000
+gba/images/Fire Emblem - The Sacred Stones (USA, Australia)-marquee.png|202415:639294452620000000
+gba/images/Fire Emblem (USA, Australia)-marquee.png|149780:639294452520000000
+gba/images/Golden Sun - The Lost Age (USA, Europe)-marquee.png|195375:639294452340000000
+gba/images/Golden Sun (USA, Europe)-marquee.png|290294:639222453360000000
+gba/images/Kirby - Nightmare in Dream Land (USA)-marquee.png|157293:639294452780000000
+gba/images/Kirby & the Amazing Mirror-marquee.png|161299:639221552900000000
+gba/images/Legend of Zelda, The - A Link to the Past & Four Swords (USA)-marquee.png|183647:639322598660000000
+gba/images/Legend of Zelda, The - The Minish Cap (U)-marquee.png|125162:639221553060000000
+gba/images/Mario Golf - Advance Tour (USA)-marquee.png|148658:639294452060000000
+gba/images/Mario Kart - Super Circuit (USA)-marquee.png|145687:639294452240000000
+gba/images/Metroid - Zero Mission (USA, Australia)-marquee.png|79542:639294452480000000
+gba/images/Metroid Fusion (USA)-marquee.png|151360:639294452440000000
+gba/images/Pokemon - Emerald Version (USA, Europe)-marquee.png|188942:639221553180000000
+gba/images/Pokemon - LeafGreen Version (USA, Europe) (Rev 1)-marquee.png|105449:639259727140000000
+gba/images/Pokemon - Sapphire Version (USA, Europe) (Rev 2)-marquee.png|124615:639259727200000000
+gba/images/Pokemon Mystery Dungeon - Red Rescue Team (USA, Australia)-marquee.png|155054:639294452260000000
+gba/images/Pokemon_ FireRed Version-marquee.png|166144:639221553240000000
+gba/images/Pokemon_ Ruby Version-marquee.png|114900:639221553360000000
+gba/images/WarioWare, Inc. - Mega Microgame$! (USA)-marquee.png|164196:639294452160000000
+gbc/images/Dragon Warrior III (USA)-marquee.png|55651:639259727040000000
+gbc/images/Dragon Warrior Monsters (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|174729:639294451900000000
+gbc/images/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible)-marquee.png|112761:639317023980000000
+gbc/images/Legend of Zelda, The - Oracle of Ages (USA, Australia)-marquee.png|135183:639222374360000000
+gbc/images/Legend of Zelda, The - Oracle of Seasons (USA, Australia)-marquee.png|129435:639222374420000000
+gbc/images/Mario Tennis (USA)-marquee.png|59935:639259726660000000
+gbc/images/Pokemon - Crystal Version (USA, Europe) (Rev 1)-marquee.png|48676:639222374460000000
+gbc/images/Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|45750:639259726860000000
+gbc/images/Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|48007:639259726980000000
+gbc/images/Pokemon Pinball (USA, Australia) (Rumble Version) (SGB Enhanced) (GB Compatible)-marquee.png|123704:639294451940000000
+gbc/images/Pokemon Puzzle Challenge (USA, Australia)-marquee.png|58336:639294452000000000
+gbc/images/Pokemon Trading Card Game (USA, Australia) (SGB Enhanced) (GB Compatible)-marquee.png|57779:639294452020000000
+gbc/images/Super Mario Bros. Deluxe (Europe) (Rev 2)-marquee.png|291237:639259726700000000
+gbc/images/Tetris DX (World) (SGB Enhanced) (GB Compatible)-marquee.png|14210:639294451800000000
+gbc/images/Wario Land 3 (World) (En,Ja)-marquee.png|301044:639259726620000000
+gbc/images/Wario Land II (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png|179081:639294451840000000
+jackbox/images/The Jackbox Megapicker-marquee.png|253789:639242578960000000
+jackbox/images/The Jackbox Party Pack 10-marquee.png|49408:639322622660000000
+jackbox/images/The Jackbox Party Pack 2-marquee.png|33107:639310925940000000
+jackbox/images/The Jackbox Party Pack 3-marquee.png|61054:639316986080000000
+jackbox/images/The Jackbox Party Pack 4-marquee.png|39678:639310925980000000
+jackbox/images/The Jackbox Party Pack 5-marquee.png|80932:639310926020000000
+jackbox/images/The Jackbox Party Pack 6-marquee.png|107955:639316988040000000
+jackbox/images/The Jackbox Party Pack 7-marquee.png|103785:639310926060000000
+jackbox/images/The Jackbox Party Pack 8-marquee.png|127441:639310926960000000
+jackbox/images/The Jackbox Party Pack 9-marquee.png|155265:639310927100000000
+jackbox/images/The Jackbox Party Pack-marquee.png|109751:639310925900000000
+megadrive/images/Aladdin (USA)-marquee.png|33395:639316990400000000
+megadrive/images/Bonanza Bros. (USA, Europe, Korea) (En) (Rev B)-marquee.png|72026:639282027340000000
+megadrive/images/Ecco the Dolphin (USA, Europe, Korea) (En)-marquee.png|39877:639282198080000000
+megadrive/images/Golden Axe (World) (Rev A)-marquee.png|23386:639282027140000000
+megadrive/images/Gunstar Heroes (USA)-marquee.png|16208:639282027160000000
+megadrive/images/Micro Machines 2 - Turbo Tournament (Europe)-marquee.png|173059:639282198160000000
+megadrive/images/Phantasy Star IV (USA)-marquee.png|37347:639282197740000000
+megadrive/images/Shining Force (USA)-marquee.png|74651:639282197780000000
+megadrive/images/Streets of Rage 2 (USA)-marquee.png|125825:639282027220000000
+megadrive/images/ToeJam & Earl (USA, Europe, Korea) (En)-marquee.png|91752:639282197860000000
+megadrive/images/Vectorman (USA, Europe)-marquee.png|22191:639282197960000000
+n64/images/1080 Snowboarding (Japan, USA) (En,Ja)-marquee.png|93783:639282026180000000
+n64/images/Banjo-Kazooie (USA) (Rev 1)-marquee.png|126062:639221551480000000
+n64/images/Banjo-Tooie (USA)-marquee.png|147031:639282026260000000
+n64/images/Beetle Adventure Racing! (USA) (En,Fr,De)-marquee.png|85166:639223291640000000
+n64/images/Bomberman 64 (USA)-marquee.png|179134:639282026320000000
+n64/images/Conker's Bad Fur Day (USA)-marquee.png|162973:639282026360000000
+n64/images/Diddy Kong Racing (USA) (En,Fr) (Rev 1)-marquee.png|217416:639282026400000000
+n64/images/Donkey Kong 64 (USA)-marquee.png|194889:639221551560000000
+n64/images/F-Zero X (USA)-marquee.png|193077:639282026440000000
+n64/images/Gauntlet Legends (USA)-marquee.png|147678:639282026480000000
+n64/images/Goemon's Great Adventure (USA)-marquee.png|153992:639223291480000000
+n64/images/GoldenEye 007 (USA)-marquee.png|30174:639223291420000000
+n64/images/Harvest Moon 64 (USA)-marquee.png|234297:639282026560000000
+n64/images/Kirby 64_ The Crystal Shards-marquee.png|293840:639221551660000000
+n64/images/Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)-marquee.png|101752:639322622540000000
+n64/images/Legend of Zelda, The_ Majora's Mask-marquee.png|144024:639221551860000000
+n64/images/Mario Golf (USA)-marquee.png|113424:639282026640000000
+n64/images/Mario Kart 64 (USA)-marquee.png|154174:639221551980000000
+n64/images/Mario Party (USA)-marquee.png|115345:639282026700000000
+n64/images/Mario Party 2 (USA)-marquee.png|109992:639282026780000000
+n64/images/Mario Party 3 (USA)-marquee.png|105134:639237399660000000
+n64/images/Mario Tennis (USA)-marquee.png|72140:639282026860000000
+n64/images/Mystical Ninja Starring Goemon (USA)-marquee.png|91806:639221551180000000
+n64/images/NFL Blitz 2000 (USA) (Rev 1)-marquee.png|172694:639282026940000000
+n64/images/Paper Mario-marquee.png|289429:639221551240000000
+n64/images/Penny Racers (USA)-marquee.png|154475:639223291700000000
+n64/images/Perfect Dark (USA) (Rev 1)-marquee.png|110041:639282027020000000
+n64/images/Pokemon Puzzle League (USA)-marquee.png|112430:639282027100000000
+n64/images/Pokemon Snap (USA)-marquee.png|101977:639223291980000000
+n64/images/Pokemon Stadium (USA) (Rev 2)-marquee.png|144725:639223291740000000
+n64/images/Pokemon Stadium 2 (USA)-marquee.png|122729:639223291840000000
+n64/images/Rayman 2 - The Great Escape (USA) (En,Fr,De,Es,It)-marquee.png|172385:639282025840000000
+n64/images/Ready 2 Rumble Boxing (USA)-marquee.png|141125:639282025880000000
+n64/images/Rugrats - Scavenger Hunt (USA)-marquee.png|68831:639223291880000000
+n64/images/Snowboard Kids (USA)-marquee.png|98497:639282025960000000
+n64/images/Star Fox 64 (USA) (Rev 1)-marquee.png|135216:639221551280000000
+n64/images/Star Wars Episode I - Racer (USA)-marquee.png|130465:639282026040000000
+n64/images/Super Mario 64-marquee.png|118054:639221551320000000
+n64/images/Super Smash Bros. (USA)-marquee.png|139519:639221574400000000
+n64/images/Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1)-marquee.png|164110:639223291600000000
+n64/images/WWF No Mercy (USA) (Rev 1)-marquee.png|91910:639282026100000000
+n64/images/Yoshi's Story (USA) (En,Ja)-marquee.png|109531:639223291560000000
+nds/images/Advance Wars - Dual Strike (USA, Australia)-marquee.png|92824:639259727560000000
+nds/images/Apollo Justice - Ace Attorney (USA)-marquee.png|92900:639294453300000000
+nds/images/Brain Age - Train Your Brain in Minutes a Day! (USA) (Rev 1)-marquee.png|14535:639322622560000000
+nds/images/Chrono Trigger (USA) (En,Fr)-marquee.png|75314:639322601500000000
+nds/images/Clubhouse Games (USA) (En,Fr,De,Es,It) (Rev 1)-marquee.png|12427:639294454040000000
+nds/images/Dragon Quest IX - Sentinels of the Starry Skies (USA) (En,Fr,Es)-marquee.png|205706:639294453440000000
+nds/images/Kirby - Canvas Curse (USA)-marquee.png|213687:639294452920000000
+nds/images/Kirby - Squeak Squad (USA)-marquee.png|167671:639294453000000000
+nds/images/Kirby Super Star Ultra (USA)-marquee.png|268296:639237400220000000
+nds/images/Legend of Zelda, The - Phantom Hourglass (USA) (En,Fr,Es)-marquee.png|185041:639221554020000000
+nds/images/Legend of Zelda, The_ Spirit Tracks-marquee.png|129128:639222374500000000
+nds/images/Mario & Luigi - Bowser's Inside Story (USA) (En,Fr,Es)-marquee.png|90557:639222453480000000
+nds/images/Mario Kart DS (USA, Australia) (En,Fr,De,Es,It)-marquee.png|60615:639294453840000000
+nds/images/Mario Party DS (USA) (Rev 2)-marquee.png|142999:639294453920000000
+nds/images/Mario vs. Donkey Kong - Mini-Land Mayhem! (USA) (En,Fr,Es) (Rev 2) (NDSi Enhanced)-marquee.png|164145:639252097640000000
+nds/images/Metroid Prime - Hunters (USA) (Rev 1)-marquee.png|154582:639222453720000000
+nds/images/New Super Mario Bros. (USA, Australia)-marquee.png|34587:639222453680000000
+nds/images/Nintendogs - Best Friends (USA)-marquee.png|23255:639316986780000000
+nds/images/Peggle Dual Shot (USA)-marquee.png|91934:639294454080000000
+nds/images/Phoenix Wright - Ace Attorney - Justice for All (USA)-marquee.png|144915:639294453140000000
+nds/images/Phoenix Wright - Ace Attorney - Trials and Tribulations (USA)-marquee.png|161637:639294453220000000
+nds/images/Phoenix Wright - Ace Attorney (USA)-marquee.png|92560:639259727640000000
+nds/images/Plants vs. Zombies (USA)-marquee.png|164307:639252097680000000
+nds/images/Pokemon - Black Version (USA, Europe) (NDSi Enhanced)-marquee.png|57477:639259727320000000
+nds/images/Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced)-marquee.png|116920:639322622560000000
+nds/images/Pokemon - Pearl Version (USA) (Rev 5)-marquee.png|63619:639259727460000000
+nds/images/Pokemon - Platinum Version (USA) (Rev 1) 2-marquee.png|57968:639221554100000000
+nds/images/Pokemon - SoulSilver Version (USA)-marquee.png|49765:639322622560000000
+nds/images/Pokemon - White Version (USA, Europe) (NDSi Enhanced)-marquee.png|168397:639222453560000000
+nds/images/Pokemon Conquest-marquee.png|205116:639221553640000000
+nds/images/Pokemon Mystery Dungeon - Blue Rescue Team (USA, Australia)-marquee.png|147432:639252097720000000
+nds/images/Pokemon Mystery Dungeon - Explorers of Darkness (USA)-marquee.png|204589:639252097760000000
+nds/images/Pokemon Mystery Dungeon - Explorers of Sky (USA)-marquee.png|92801:639252097860000000
+nds/images/Pokemon Mystery Dungeon - Explorers of Time (USA)-marquee.png|190103:639252097560000000
+nds/images/Pokemon Ranger - Guardian Signs (USA, Australia)-marquee.png|152635:639294453660000000
+nds/images/Pokemon Ranger - Shadows of Almia (USA)-marquee.png|147845:639294453740000000
+nds/images/Pokemon Ranger (USA)-marquee.png|184798:639252097600000000
+nds/images/Pokemon_ Diamond Version-marquee.png|70573:639221553740000000
+nds/images/Pokemon_ HeartGold Version-marquee.png|45144:639322622560000000
+nds/images/Pokemon_ White Version 2-marquee.png|82906:639322622560000000
+nds/images/Polar Bowler (USA)-marquee.png|38138:639322622560000000
+nds/images/Professor Layton and the Curious Village (USA, Australia)-marquee.png|31496:639294453040000000
+nds/images/Professor Layton and the Diabolical Box (USA)-marquee.png|65798:639294453080000000
+nds/images/Professor Layton and the Last Specter (USA)-marquee.png|66590:639259727520000000
+nds/images/Professor Layton and the Unwound Future (USA)-marquee.png|50980:639294453120000000
+nds/images/Sonic Classic Collection-marquee.png|97613:639221553860000000
+nds/images/Super Mario 64 DS (USA, Australia) (Rev 1)-marquee.png|227027:639294454100000000
+nds/images/Tetris DS (USA, Australia)-marquee.png|87252:639294453960000000
+nds/images/WarioWare - Touched! (USA)-marquee.png|106278:639316922220000000
+nds/images/Welcome to Animal Crossing_ Wild World-marquee.png|165094:639221553940000000
+nds/images/World Ends with You, The (USA)-marquee.png|99754:639294453360000000
+nes/images/Battletoads (USA)-marquee.png|213610:639282023620000000
+nes/images/Bomberman II (USA)-marquee.png|48930:639282023680000000
+nes/images/Bubble Bobble (USA)-marquee.png|147211:639282023760000000
+nes/images/Castlevania (USA) (Rev 1)-marquee.png|53296:639282023860000000
+nes/images/Contra (USA)-marquee.png|64553:639282023940000000
+nes/images/Double Dragon II - The Revenge (USA) (Rev 1)-marquee.png|111292:639282024020000000
+nes/images/Dr. Mario (Japan, USA) (En) (Rev 1)-marquee.png|102032:639282024060000000
+nes/images/Excitebike (Japan, USA) (En)-marquee.png|31273:639282024140000000
+nes/images/Galaga - Demons of Death (USA)-marquee.png|94094:639239911320000000
+nes/images/Ice Climber (USA, Europe, Asia) (En)-marquee.png|31514:639282024180000000
+nes/images/Legend of Zelda, The (USA) (Rev 1)-marquee.png|28285:639316987360000000
+nes/images/Mega Man 2 (USA)-marquee.png|205328:639282024340000000
+nes/images/Mega Man 3 (USA)-marquee.png|237512:639282024440000000
+nes/images/Mega Man 5 (USA)-marquee.png|54686:639239911420000000
+nes/images/Metroid (USA)-marquee.png|13349:639239911520000000
+nes/images/Punch-Out!! (USA)-marquee.png|27299:639282024480000000
+nes/images/River City Ransom (USA)-marquee.png|73822:639282024520000000
+nes/images/Super Mario Bros. (World)-marquee.png|18522:639239911640000000
+nes/images/Super Mario Bros. 2 (USA) (Rev 1)-marquee.png|108508:639282024560000000
+nes/images/Super Mario Bros. 3 (USA) (Rev 1)-marquee.png|70100:639239911760000000
+nes/images/Tecmo Bowl (USA) (Rev 1)-marquee.png|58928:639282024620000000
+nes/images/Zelda II - The Adventure of Link (USA)-marquee.png|41790:639316989000000000
+ports/images/2048-marquee.png|41477:639272934440000000
+ports/images/craft-marquee.png|88816:639272934440000000
+ports/images/gong-marquee.png|172762:639272934440000000
+ports/images/mrboom-marquee.png|328843:639272934440000000
+ports/images/xrick-marquee.png|91815:639272934440000000
+ps2/images/Burnout 3 - Takedown (USA, Canada)-marquee.png|160770:639300320960000000
+ps2/images/Burnout Revenge (USA, Canada)-marquee.png|146007:639300321480000000
+ps2/images/Champions of Norrath (USA)-marquee.png|173064:639300320120000000
+ps2/images/Destroy All Humans! (USA)-marquee.png|89418:639300321620000000
+ps2/images/Dragon Ball Z - Budokai 3 (USA)-marquee.png|82373:639300321000000000
+ps2/images/Dragon Quest VIII - Journey of the Cursed King (USA)-marquee.png|172233:639300320200000000
+ps2/images/Fight Night Round 3 (USA)-marquee.png|90927:639300320920000000
+ps2/images/Final Fantasy X (USA, Canada)-marquee.png|167501:639300320240000000
+ps2/images/God of War (USA)-marquee.png|77383:639300320320000000
+ps2/images/Grand Theft Auto - San Andreas (USA) (v3.00) (Rev 1)-marquee.png|45064:639282029060000000
+ps2/images/Guitar Hero II (USA)-marquee.png|60824:639282029180000000
+ps2/images/Guitar Hero III - Legends of Rock (USA)-marquee.png|93053:639282029260000000
+ps2/images/Jak and Daxter - The Precursor Legacy (USA) (En,Fr,De,Es,It) (Rev 1)-marquee.png|181889:639300321540000000
+ps2/images/Jak II (USA) (En,Ja,Fr,De,Es,It,Ko) (v2.01)-marquee.png|145061:639300320360000000
+ps2/images/Katamari Damacy (USA)-marquee.png|11451:639300321160000000
+ps2/images/Kingdom Hearts (USA)-marquee.png|106228:639300320420000000
+ps2/images/Kingdom Hearts II (USA)-marquee.png|115618:639300320460000000
+ps2/images/Marvel - Ultimate Alliance (USA)-marquee.png|164879:639300321380000000
+ps2/images/Midnight Club 3 - DUB Edition Remix (USA)-marquee.png|153094:639300321020000000
+ps2/images/Mortal Kombat - Shaolin Monks (USA)-marquee.png|125995:639300320880000000
+ps2/images/Psychonauts (USA)-marquee.png|82001:639300321260000000
+ps2/images/Ratchet & Clank - Going Commando (USA) (v2.00)-marquee.png|125028:639300320720000000
+ps2/images/Ratchet & Clank - Up Your Arsenal (USA) (En,Fr,Es)-marquee.png|257594:639300320760000000
+ps2/images/Ratchet & Clank (USA) (En,Fr,De,Es,It)-marquee.png|249731:639300320640000000
+ps2/images/Shadow of the Colossus (USA)-marquee.png|119468:639300321420000000
+ps2/images/Sly 2 - Band of Thieves (USA)-marquee.png|225768:639300320400000000
+ps2/images/Sly 3 - Honor Among Thieves (USA)-marquee.png|138266:639300320520000000
+ps2/images/Sly Cooper and the Thievius Raccoonus (USA)-marquee.png|83879:639300320560000000
+ps2/images/Soulcalibur III (USA)-marquee.png|159877:639300320840000000
+ps2/images/Star Wars - Battlefront (USA)-marquee.png|132299:639300321240000000
+ps2/images/Star Wars - Battlefront II (USA) (v2.01)-marquee.png|146072:639282029340000000
+ps2/images/Tekken 5 (USA)-marquee.png|213836:639300320600000000
+ps2/images/We Love Katamari (USA)-marquee.png|34134:639300321100000000
+ps3/images/Demon's Souls (USA)-marquee.png|120961:639314167120000000
+ps3/images/Last of Us, The (USA) (En,Fr,Es,Pt)-marquee.png|37057:639314166900000000
+ps3/images/LittleBigPlanet - Game of the Year Edition (USA, Canada) (En,Ja,Fr,De,Es,It,Nl,Pt,Sv,No,Da,Fi,Zh,Ko,Ru)-marquee.png|166437:639282029420000000
+ps3/images/LittleBigPlanet 2 - Special Edition (USA) (En,Fr,Es,Pt)-marquee.png|126788:639314167180000000
+ps3/images/LittleBigPlanet 3 (USA) (En,Fr)-marquee.png|168388:639314166760000000
+ps3/images/ModNation Racers (USA) (En,Fr,Es)-marquee.png|84284:639314167240000000
+ps3/images/PlayStation All-Stars Battle Royale (USA) (En,Fr,Es,Pt)-marquee.png|194184:639314166820000000
+ps3/images/Ratchet & Clank - All 4 One (USA, Brazil) (En,Fr,Es)-marquee.png|153075:639322622580000000
+ps3/images/Ratchet & Clank Future - A Crack in Time (USA) (En,Fr,Es)-marquee.png|280987:639314167280000000
+ps3/images/Sly Cooper - Thieves in Time (USA) (En,Fr,Es,Pt)-marquee.png|248606:639314166980000000
+ps3/images/Uncharted 2 - Among Thieves (USA, Canada) (En,Fr,Es)-marquee.png|138717:639322622580000000
+ps3/images/Valkyria Chronicles (USA)-marquee.png|199620:639314167040000000
+psx/images/Ape Escape (USA)-marquee.png|121930:639282027620000000
+psx/images/Castlevania - Symphony of the Night (USA)-marquee.png|131220:639282027720000000
+psx/images/Chrono Cross (USA, Canada) (Disc 1)-marquee.png|188131:639282027760000000
+psx/images/Crash Bandicoot - Warped (USA)-marquee.png|214022:639282027840000000
+psx/images/Crash Bandicoot (USA)-marquee.png|190895:639265636660000000
+psx/images/Crash Bandicoot 2 - Cortex Strikes Back (USA)-marquee.png|225599:639282027880000000
+psx/images/Crash Bash (USA)-marquee.png|134827:639282027960000000
+psx/images/CTR - Crash Team Racing (USA)-marquee.png|116379:639322622580000000
+psx/images/Digimon World (USA)-marquee.png|46856:639282028080000000
+psx/images/Final Fantasy IX (USA, Canada) (Disc 1) (Rev 1)-marquee.png|52291:639282028120000000
+psx/images/Final Fantasy Tactics (USA)-marquee.png|139921:639282028200000000
+psx/images/Final Fantasy VII (USA) (Disc 1)-marquee.png|72527:639265636780000000
+psx/images/Gran Turismo (USA) (Rev 1)-marquee.png|24666:639265636840000000
+psx/images/Gran Turismo 2 (USA) (Simulation Mode) (Rev 2)-marquee.png|115088:639265636940000000
+psx/images/Harvest Moon - Back to Nature (USA)-marquee.png|223311:639282028240000000
+psx/images/Hot Shots Golf 2 (USA)-marquee.png|26997:639282028320000000
+psx/images/Legend of Dragoon, The (USA, Canada) (Disc 1)-marquee.png|94420:639282028360000000
+psx/images/Medal of Honor (USA)-marquee.png|392225:639282028420000000
+psx/images/Mega Man Legends (USA)-marquee.png|116621:639282028460000000
+psx/images/Metal Gear Solid (USA) (Disc 1) (Rev 1)-marquee.png|40078:639265637060000000
+psx/images/Nickelodeon Rugrats - Search for Reptar (USA)-marquee.png|49658:639282028540000000
+psx/images/Rayman (USA)-marquee.png|41505:639282028580000000
+psx/images/Spyro - Year of the Dragon (USA) (Rev 1)-marquee.png|228503:639282028700000000
+psx/images/Spyro 2 - Ripto's Rage! (USA)-marquee.png|248786:639282028760000000
+psx/images/Spyro the Dragon (USA)-marquee.png|176812:639265637140000000
+psx/images/Street Fighter Alpha 3 (USA)-marquee.png|52561:639282028840000000
+psx/images/Tekken 3 (USA)-marquee.png|237419:639265637180000000
+psx/images/Tony Hawk's Pro Skater 2 (USA)-marquee.png|152905:639282028920000000
+psx/images/Twisted Metal 2 (USA)-marquee.png|37770:639282028960000000
+scummvm/images/baseball-marquee.png|127638:639299664820000000
+scummvm/images/football-marquee.png|108053:639299664920000000
+scummvm/images/freddi2-marquee.png|128812:639266553260000000
+scummvm/images/freddi3-marquee.png|96488:639266553440000000
+scummvm/images/freddi4-marquee.png|44565:639299664620000000
+scummvm/images/freddicove-marquee.png|145613:639299664660000000
+scummvm/images/freddi-marquee.png|145102:639266553200000000
+scummvm/images/pajama2-marquee.png|210741:639266553100000000
+scummvm/images/pajama3-marquee.png|124585:639266553160000000
+scummvm/images/pajama-marquee.png|121961:639266497780000000
+scummvm/images/puttcircus-marquee.png|53951:639299664560000000
+scummvm/images/puttmoon-marquee.png|66360:639266553480000000
+scummvm/images/puttputt-marquee.png|212986:639299664480000000
+scummvm/images/puttrace-marquee.png|122438:639299664540000000
+scummvm/images/putttime-marquee.png|41922:639266553360000000
+scummvm/images/puttzoo-marquee.png|110509:639266966660000000
+scummvm/images/soccermls-marquee.png|97768:639299664880000000
+scummvm/images/spyfox2-marquee.png|68542:639299664740000000
+scummvm/images/spyfox-marquee.png|94821:639299664700000000
+scummvm/images/spyozon-marquee.png|181460:639299664780000000
+snes/images/Donkey Kong Country (USA) (Rev 2)-marquee.png|107303:639239912540000000
+snes/images/Donkey Kong Country 2 - Diddy's Kong Quest (USA) (En,Fr) (Rev 1)-marquee.png|100466:639239912440000000
+snes/images/Donkey Kong Country 3 - Dixie Kong's Double Trouble! (USA) (En,Fr)-marquee.png|143983:639282024720000000
+snes/images/EarthBound (USA)-marquee.png|82906:639282024840000000
+snes/images/Earthworm Jim (USA)-marquee.png|144854:639282024920000000
+snes/images/Final Fantasy III (USA) (Rev 1)-marquee.png|123000:639239912400000000
+snes/images/F-Zero (USA)-marquee.png|197926:639282024980000000
+snes/images/Kirby's Dream Course (USA)-marquee.png|84771:639282025060000000
+snes/images/Legend of Zelda, The - A Link to the Past (USA)-marquee.png|181843:639322595740000000
+snes/images/Lion King, The (USA)-marquee.png|35594:639322622580000000
+snes/images/Mega Man X (USA) (Rev 1)-marquee.png|68982:639239912180000000
+snes/images/Mega Man X2 (USA)-marquee.png|38056:639282025140000000
+snes/images/Mega Man X3 (USA)-marquee.png|89842:639239912140000000
+snes/images/Mortal Kombat II (USA) (Rev 1)-marquee.png|64433:639282025180000000
+snes/images/NBA Jam - Tournament Edition (USA)-marquee.png|142352:639322622600000000
+snes/images/Secret of Mana (USA)-marquee.png|43971:639282025420000000
+snes/images/Star Fox (USA) (Rev 2)-marquee.png|56078:639282025480000000
+snes/images/Street Fighter II Turbo (USA) (Rev 1)-marquee.png|77360:639239912100000000
+snes/images/Super Bomberman 2 (USA)-marquee.png|82349:639282025520000000
+snes/images/Super Mario Kart (USA)-marquee.png|96959:639282025580000000
+snes/images/Super Mario RPG - Legend of the Seven Stars (USA)-marquee.png|130515:639282025620000000
+snes/images/Super Mario World (USA)-marquee.png|63837:639239912060000000
+snes/images/Super Mario World 2 - Yoshi's Island (USA) (Rev 1)-marquee.png|117143:639239911980000000
+snes/images/Super Metroid (Japan, USA) (En,Ja)-marquee.png|83319:639239912760000000
+snes/images/Super Punch-Out!! (USA)-marquee.png|45561:639282025660000000
+snes/images/Teenage Mutant Ninja Turtles IV - Turtles in Time (USA)-marquee.png|162261:639282025760000000
+snes/images/Zombies Ate My Neighbors (USA)-marquee.png|329744:639322622600000000
+soh/images/Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)-marquee.png|775991:639222359580000000
+steam/images/Age of Empires II (2013)-marquee.png|243424:638388623220000000
+steam/images/Age of Empires II Definitive Edition-marquee.png|255782:638388623060000000
+steam/images/Alien Swarm Reactive Drop-marquee.png|60154:639322622600000000
+steam/images/appid_204360-marquee.png|64069:639266472960000000
+steam/images/ARK Survival Evolved-marquee.png|266539:638388623100000000
+steam/images/ARK Survival Of The Fittest-marquee.png|328886:639311750860000000
+steam/images/BattleBlock Theater-marquee.png|155333:639266472960000000
+steam/images/Big Walk-marquee.png|121626:639313487200000000
+steam/images/Boomerang Fu-marquee.png|99735:639261577180000000
+steam/images/Call of Duty Black Ops III-marquee.png|19125:639073191900000000
+steam/images/Castle Crashers-marquee.png|64069:639266472960000000
+steam/images/Cube World-marquee.png|71453:639322622620000000
+steam/images/Cuphead-marquee.png|117336:639316922280000000
+steam/images/Deep Rock Galactic-marquee.png|149812:638951886560000000
+steam/images/Destiny 2-marquee.png|55607:639322622600000000
+steam/images/DuneCrawl-marquee.png|40040:639322622620000000
+steam/images/Fireboy & Watergirl Elements-marquee.png|109121:639259678220000000
+steam/images/Fling to the Finish-marquee.png|171141:639312523040000000
+steam/images/Gang Beasts-marquee.png|90570:639322622600000000
+steam/images/Gauntlet™-marquee.png|1248943:639312472820000000
+steam/images/GOAT OF DUTY-marquee.png|143710:638388623080000000
+steam/images/Golf With Your Friends-marquee.png|222245:639322622620000000
+steam/images/Halo The Master Chief Collection-marquee.png|40188:639322622600000000
+steam/images/HELLDIVERS™ 2-marquee.png|37546:639242578940000000
+steam/images/HELLDIVERS™-marquee.png|180058:639322622620000000
+steam/images/Hogwarts Legacy-marquee.png|156358:639322622600000000
+steam/images/Hollow Knight-marquee.png|135215:639322622600000000
+steam/images/Human Fall Flat-marquee.png|80425:639259503580000000
+steam/images/INVERSUS Deluxe-marquee.png|33885:639322622600000000
+steam/images/It Takes Two-marquee.png|104526:639308064380000000
+steam/images/Left 4 Dead 2-marquee.png|50502:639322622620000000
+steam/images/LEGO® Worlds-marquee.png|214498:639322622620000000
+steam/images/MECCHA CHAMELEON-marquee.png|215631:639322622600000000
+steam/images/Moon Hunters-marquee.png|32527:639322622600000000
+steam/images/Move or Die-marquee.png|93407:639259503580000000
+steam/images/Natural Selection 2-marquee.png|171075:639322622600000000
+steam/images/Never Split the Party-marquee.png|113341:639069524720000000
+steam/images/No Man's Sky-marquee.png|16050:639322622600000000
+steam/images/Ori and the Blind Forest Definitive Edition-marquee.png|246229:639269858140000000
+steam/images/Ori and the Will of the Wisps-marquee.png|181960:639266472980000000
+steam/images/Overcooked! 2-marquee.png|130076:639259503580000000
+steam/images/Overcooked-marquee.png|147423:639322622620000000
+steam/images/PEAK-marquee.png|20554:639073191920000000
+steam/images/PICO PARK 2-marquee.png|13908:639322622620000000
+steam/images/Portal 2-marquee.png|27432:639266472960000000
+steam/images/R.E.P.O-marquee.png|115581:639322622600000000
+steam/images/Risk of Rain (2013)-marquee.png|31614:639313968380000000
+steam/images/Risk of Rain 2-marquee.png|64807:639322622620000000
+steam/images/Sackboy™ A Big Adventure-marquee.png|350176:639312523040000000
+steam/images/Scary Game 2 The Mad Shepherd-marquee.png|104018:639322622620000000
+steam/images/Screencheat-marquee.png|62268:639322622620000000
+steam/images/Shift Happens-marquee.png|80818:639312523040000000
+steam/images/Splitgate-marquee.png|15179:639322622620000000
+steam/images/Spore-marquee.png|96552:639322622600000000
+steam/images/Stick Fight The Game-marquee.png|127275:639259503580000000
+steam/images/Stick It to the Stickman-marquee.png|177038:639313197800000000
+steam/images/Subnautica-marquee.png|75359:639266472960000000
+steam/images/Super Battle Golf-marquee.png|131423:639242578960000000
+steam/images/Supreme Commander 2-marquee.png|333:638388623320000000
+steam/images/Supreme Commander Forged Alliance-marquee.png|340900:639322588580000000
+steam/images/Supreme Commander-marquee.png|468003:639322602340000000
+steam/images/Terraria-marquee.png|90883:638388623260000000
+steam/images/That One Otter Game-marquee.png|182146:639242578960000000
+steam/images/The Elder Scrolls V Skyrim Special Edition-marquee.png|113769:638397442420000000
+steam/images/The Escapists 2-marquee.png|68487:639259503580000000
+steam/images/The Jackbox Megapicker-marquee.png|253789:639242578960000000
+steam/images/The Survivalists-marquee.png|115487:639322622620000000
+steam/images/Trine 2-marquee.png|343839:639100776900000000
+steam/images/Ultimate Chicken Horse-marquee.png|136232:639266472960000000
+steam/images/Unrailed!-marquee.png|120558:639322622620000000
+steam/images/Untitled Goose Game-marquee.png|43228:639322622620000000
+steam/images/Wee Tanks!-marquee.png|113985:639313968380000000
+steam/images/Wild Woods-marquee.png|213622:639312718960000000
+wii/images/Animal Crossing - City Folk (USA) (En,Fr,Es)-marquee.png|63288:639236167860000000
+wii/images/Bakugan - Battle Brawlers (USA) (En,Fr)-marquee.png|111537:639237400500000000
+wii/images/Bit.Trip Complete (USA)-marquee.png|16351:639236168440000000
+wii/images/Boom Blox (USA) (En,Fr,Es)-marquee.png|56899:639289373740000000
+wii/images/Boom Blox Bash Party (USA) (En,Fr,Es)-marquee.png|67942:639289373780000000
+wii/images/Bully - Scholarship Edition (USA) (En,Fr,Es)-marquee.png|91506:639289374760000000
+wii/images/Call of Duty - Black Ops (USA)-marquee.png|90582:639289375000000000
+wii/images/Carnival Games (USA) (Rev 2)-marquee.png|128551:639289374120000000
+wii/images/Disney Epic Mickey 2 - The Power of Two (USA) (En,Fr,Es,Pt)-marquee.png|72822:639221555820000000
+wii/images/Donkey Kong Country Returns (USA) (En,Fr,Es) (Rev 1)-marquee.png|244456:639236167580000000
+wii/images/Excite Truck (USA)-marquee.png|164568:639289374260000000
+wii/images/Fortune Street (USA)-marquee.png|78042:639289373900000000
+wii/images/Ghost Squad (USA)-marquee.png|61370:639289374340000000
+wii/images/Guitar Hero World Tour (USA) (En,Fr)-marquee.png|133001:639289375040000000
+wii/images/House of the Dead 2 & 3 Return, The (USA) (En,Fr,Es)-marquee.png|176807:639289374800000000
+wii/images/Just Dance 2 (USA) (En,Fr,Es)-marquee.png|18737:639322622640000000
+wii/images/Just Dance 2014 (USA) (En,Fr,Es)-marquee.png|22275:639237400460000000
+wii/images/Just Dance 2015 (USA) (En,Fr,Es)-marquee.png|15709:639237400400000000
+wii/images/Just Dance 3 (USA) (En,Fr,Es) (Rev 1)-marquee.png|15345:639237400680000000
+wii/images/Just Dance 4 (USA) (En,Fr,Es)-marquee.png|60149:639221555460000000
+wii/images/Kirby's Dream Collection - Special Edition (USA)-marquee.png|111121:639237400360000000
+wii/images/Kirby's Epic Yarn (USA) (En,Fr,Es)-marquee.png|261432:639221555520000000
+wii/images/Kirby's Return to Dream Land (USA) (En,Fr,Es)-marquee.png|188065:639236167660000000
+wii/images/Legend of Zelda, The - Skyward Sword (USA) (En,Fr,Es) (Rev 2)-marquee.png|133911:639221555580000000
+wii/images/LEGO Harry Potter - Years 1-4 (USA) (En,Fr,Es) (Rev 1)-marquee.png|111114:639237400620000000
+wii/images/LEGO Harry Potter - Years 5-7 (USA) (En,Fr,Es,Pt) (Rev 1)-marquee.png|109239:639237400580000000
+wii/images/LEGO Indiana Jones 2 - The Adventure Continues (USA) (En,Fr,Es) (Rev 1)-marquee.png|90417:639237400540000000
+wii/images/LEGO Indiana Jones The Original Adventures [RLIE64]-marquee.png|119136:639221555660000000
+wii/images/LEGO LOTR -marquee.png|36620:639221555740000000
+wii/images/LEGO Pirates of the Caribbean - The Video Game (USA) (En,Fr,Es) (Rev 1)-marquee.png|111579:639236167920000000
+wii/images/LEGO Rock Band (USA) (En,Fr,Es)-marquee.png|29992:639236167980000000
+wii/images/LEGO Star Wars The Complete Saga [RLGE64]-marquee.png|152803:639221555780000000
+wii/images/Link's Crossbow Training (USA) (En,Fr,Es) (Rev 1)-marquee.png|70216:639322622640000000
+wii/images/Mario & Sonic at the Olympic Games (USA) (En,Fr,Es)-marquee.png|186719:639289374400000000
+wii/images/Mario & Sonic at the Olympic Winter Games (USA) (En,Ja,Fr,Es)-marquee.png|78107:639289376320000000
+wii/images/Mario Kart Wii [RMCE01]-marquee.png|88633:639221555400000000
+wii/images/Mario Party 8 (USA) (Rev 1)-marquee.png|118082:639221554340000000
+wii/images/Mario Party 9 (USA, Asia) (En,Fr,Es)-marquee.png|95679:639289373500000000
+wii/images/Mario Sports Mix (USA) (En,Fr,Es)-marquee.png|160715:639289374040000000
+wii/images/Mario Strikers Charged (USA) (En,Fr,Es) (Rev 1)-marquee.png|158874:639221554460000000
+wii/images/Mario Super Sluggers (USA) (En,Fr,Es)-marquee.png|57886:639289374420000000
+wii/images/Metroid Prime Trilogy (USA)-marquee.png|108017:639221554540000000
+wii/images/New Super Mario Bros. Wii (USA) (En,Fr,Es) (Rev 2).nkit-marquee.png|30984:639221554620000000
+wii/images/Okami (USA)-marquee.png|124886:639289374680000000
+wii/images/Pikmin 2 (USA) (En,Fr,Es)-marquee.png|209059:639221554680000000
+wii/images/Pokemon Battle Revolution (USA)-marquee.png|118323:639289373580000000
+wii/images/Pokemon Rumble (USA) (WiiWare)-marquee.png|76494:639232212740000000
+wii/images/PokePark 2 - Wonders Beyond (USA)-marquee.png|107862:639289373620000000
+wii/images/PokePark Wii - Pikachu's Adventure (USA)-marquee.png|150711:639289373680000000
+wii/images/Punch-Out!! (USA, Asia) (En,Fr,Es) (Rev 1)-marquee.png|185208:639289374840000000
+wii/images/Rayman - Raving Rabbids - TV Party (USA) (En,Fr,Es) (Rev 1)-marquee.png|64155:639289376400000000
+wii/images/Rayman - Raving Rabbids (USA) (En,Fr,Es) (Rev 2)-marquee.png|135600:639289374500000000
+wii/images/Rayman Origins (USA) (En,Fr,Es).nkit-marquee.png|109807:639221554780000000
+wii/images/Rhythm Heaven Fever (USA)-marquee.png|107731:639236168080000000
+wii/images/Rock Band 2 (USA)-marquee.png|55857:639237400300000000
+wii/images/Rock Band 3 (USA) (En,Fr,De)-marquee.png|42837:639289375140000000
+wii/images/Scene It Bright Lights! Big Screen! (USA)-marquee.png|190629:639236168200000000
+wii/images/Scene It Twilight (USA) (En,Fr,Es)-marquee.png|105247:639236168260000000
+wii/images/Sonic and the Black Knight (USA) (En,Ja,Fr,De,Es,It)-marquee.png|294076:639236168340000000
+wii/images/Sonic and the Secret Rings (USA) (En,Ja,Fr,De,Es,It)-marquee.png|192924:639236168420000000
+wii/images/Sonic the Hedgehog 4 - Episode I (USA) (WiiWare)-marquee.png|73808:639221554840000000
+wii/images/Sonic Unleashed (USA) (En,Ja,Fr,De,Es,It)-marquee.png|101653:639237400260000000
+wii/images/Spore Hero (USA) (En,Fr,Es)-marquee.png|155325:639236168140000000
+wii/images/Super Mario Galaxy (USA) (En,Fr,Es)-marquee.png|246866:639221554900000000
+wii/images/Super Mario Galaxy 2 (USA) (En,Fr,Es)-marquee.png|272795:639221554960000000
+wii/images/Super Paper Mario (USA) (Rev 2)-marquee.png|335997:639289374580000000
+wii/images/Super Smash Bros. Brawl (USA) (Rev 2)-marquee.png|224232:639221555040000000
+wii/images/Tatsunoko vs. Capcom - Ultimate All-Stars (USA)-marquee.png|112696:639289374640000000
+wii/images/Trivial Pursuit (USA) (En,Fr)-marquee.png|17927:639236168320000000
+wii/images/Wario Land - Shake It! (USA) (En,Fr,Es)-marquee.png|243900:639289374920000000
+wii/images/WarioWare - Smooth Moves (USA) (En,Fr,Es)-marquee.png|125924:639236167720000000
+wii/images/Wii Party (USA) (En,Fr,Es)-marquee.png|145709:639236167800000000
+wii/images/Wii Play - Motion (USA) (En,Fr,Es)-marquee.png|48514:639236167820000000
+wii/images/Wii Play (USA) (Rev 1)-marquee.png|13156:639322622620000000
+wii/images/Wii Sports [RSPE01]-marquee.png|50874:639221555180000000
+wii/images/Wii Sports Resort [RZTE01]-marquee.png|93257:639221555300000000
+wii/images/World of Goo (USA) (WiiWare)-marquee.png|61231:639232210640000000
+wiiu/images/Bayonetta 2 (USA) (En,Ja,Fr,De,Es,It)-marquee.png|156083:639300320080000000
+wiiu/images/Call of Duty - Black Ops II (USA) (En,Fr)-marquee.png|13594:639237401020000000
+wiiu/images/cking-marquee.png|213019:639222332660000000
+wiiu/images/Donkey Kong Country - Tropical Freeze (USA) (En,Fr,Es) (Rev 1)-marquee.png|282764:639232210980000000
+wiiu/images/FIFA Soccer 13 (USA) (En,Fr,Es)-marquee.png|126871:639259740400000000
+wiiu/images/Kirby and the Rainbow Curse (USA) (En,Fr,Es)-marquee.png|190511:639299664320000000
+wiiu/images/Legend of Zelda, The - Breath of the Wild (USA) (En,Fr,Es)-marquee.png|37752:639232210880000000
+wiiu/images/LEGO Batman 2 - DC Super Heroes (USA) (En,Fr,Es,Pt)-marquee.png|71965:639232210840000000
+wiiu/images/LEGO City Undercover (USA) (En,Fr,Es) (Rev 1)-marquee.png|94824:639317022880000000
+wiiu/images/LEGO Jurassic World (USA) (En,Fr,Es,Pt)-marquee.png|98095:639239912920000000
+wiiu/images/LEGO Marvel Super Heroes (USA) (En,Fr,Es,Pt)-marquee.png|48140:639234525940000000
+wiiu/images/LEGO Movie, The - Videogame (USA) (En,Fr,Es,Pt) (Rev 1)-marquee.png|386044:639239912820000000
+wiiu/images/LEGO The Hobbit (USA) (En,Fr,Es,Pt)-marquee.png|62069:639239912900000000
+wiiu/images/Mario & Sonic at the Rio 2016 Olympic Games (USA) (En,Fr,Es)-marquee.png|232794:639300319940000000
+wiiu/images/Mario Kart 8 (USA) (En,Fr,Es) (Rev 5)-marquee.png|60678:639234525860000000
+wiiu/images/Mario Party 10 (USA) (En,Fr,Es)-marquee.png|90251:639299664180000000
+wiiu/images/Mario Tennis - Ultra Smash (USA) (En,Fr,Es)-marquee.png|135527:639300320000000000
+wiiu/images/New Super Luigi U (USA) (En,Fr,Es)-marquee.png|164002:639237400840000000
+wiiu/images/New Super Mario Bros. U (USA) (En,Fr,Es) (Rev 2)-marquee.png|131562:639232210720000000
+wiiu/images/Pac-Man and the Ghostly Adventures 2 (USA) (En,Fr,Es,Pt)-marquee.png|152090:639322622640000000
+wiiu/images/Paper Mario - Color Splash (USA) (En,Fr,Es)-marquee.png|107848:639239912860000000
+wiiu/images/Pikmin 3 (USA) (En,Fr,Es) (Rev 1)-marquee.png|182000:639239913000000000
+wiiu/images/Pokken Tournament (USA) (En,Fr,Es)-marquee.png|151909:639237401200000000
+wiiu/images/Rayman Legends (USA) (En,Fr,Es)-marquee.png|204661:639234525980000000
+wiiu/images/Scribblenauts Unlimited (USA) (En,Fr,Es,Pt)-marquee.png|52416:639322622640000000
+wiiu/images/Shovel Knight (USA)-marquee.png|139164:639237401120000000
+wiiu/images/Splatoon (USA) (En,Fr,Es) (Rev 2)-marquee.png|33638:639299664240000000
+wiiu/images/Super Mario 3D World (USA) (En,Fr,Es) (Rev 2)-marquee.png|141550:639232210760000000
+wiiu/images/Super Smash Bros. for Wii U (USA) (En,Fr,Es) (Rev 9)-marquee.png|152595:639316993100000000
+wiiu/images/Tekken Tag Tournament 2 - Wii U Edition (USA) (En,Fr,Es) (Rev 1)-marquee.png|116595:639299664420000000
+wiiu/images/Xenoblade Chronicles X (USA) (En,Fr,Es)-marquee.png|118906:639300320040000000
+wiiu/images/Yoshi's Woolly World (USA) (En,Fr,Es)-marquee.png|282972:639232211020000000
+wiiu/images/Zelda-marquee.png|285708:639222342740000000
+windows/images/Agar.io-marquee.png|29599:639322588600000000
+windows/images/Akinator-marquee.png|183979:639322569420000000
+windows/images/Diep.io-marquee.png|119922:639322569440000000
+windows/images/GeoGuessr-marquee.png|82183:639322569440000000
+windows/images/Insaniquarium Deluxe-marquee.png|265199:639322592280000000
+windows/images/Krunker-marquee.png|85734:639322569460000000
+windows/images/Little Alchemy 2-marquee.png|29600:639322569460000000
+windows/images/Monkey Quest Reborn-marquee.png|100196:639312465480000000
+windows/images/New Club Penguin-marquee.png|76079:639277852620000000
+windows/images/Old School RuneScape-marquee.png|178977:639275900380000000
+windows/images/Overcooked! 2-marquee.png|89287:639254499000000000
+windows/images/Poptropica-marquee.png|168429:639322569480000000
+windows/images/RuneScape-marquee.png|147684:639275900380000000
+windows/images/Slither.io-marquee.png|211153:639322569480000000
+windows/images/The Henry Stickmin Collection-marquee.png|78046:639322622640000000
+windows/images/Trine 2-marquee.png|237324:639254499100000000
+windows/images/Wizard101-marquee.png|216390:639275900380000000
+xbox/images/Crimson Skies - High Road to Revenge (USA) (En,Fr,De,Zh,Ko).xiso-marquee.png|241342:639282197580000000
+xbox/images/Dead or Alive 1 Ultimate (USA, Asia) (En,Ja).xiso-marquee.png|72951:639282197120000000
+xbox/images/Elder Scrolls III, The - Morrowind - Game of the Year Edition (USA).xiso-marquee.png|79711:639265635520000000
+xbox/images/Fable (USA, Europe).xiso-marquee.png|55738:639282197000000000
+xbox/images/Fuzion Frenzy (USA).xiso-marquee.png|85259:639282196940000000
+xbox/images/Grabbed by the Ghoulies (USA) (En,Fr,De,Es,It).xiso-marquee.png|163823:639282197540000000
+xbox/images/Halo - Combat Evolved (USA) (Rev 2).xiso-marquee.png|258646:639265635580000000
+xbox/images/Halo 2 (USA, Europe) (En,Ja,Fr,De,Es,It,Zh,Ko).xiso-marquee.png|47141:639265635640000000
+xbox/images/Jade Empire (USA, Europe) (En,Es,It).xiso-marquee.png|181591:639282207780000000
+xbox/images/JSRF - Jet Set Radio Future (USA).xiso-marquee.png|70761:639282197420000000
+xbox/images/MechAssault (USA) (En,Fr,De) (Rev 1).xiso-marquee.png|72711:639282196880000000
+xbox/images/Nickelodeon Avatar - The Last Airbender (USA).xiso-marquee.png|76589:639316995700000000
+xbox/images/Ninja Gaiden Black (USA) (En,Ja).xiso-marquee.png|112871:639282197340000000
+xbox/images/Panzer Dragoon Orta (USA).xiso-marquee.png|110726:639282197260000000
+xbox/images/Project Gotham Racing 2 (USA, Asia) (En,Ja,Fr,De,Es,It,Zh,Ko).xiso-marquee.png|101137:639282197040000000
+xbox/images/Star Wars - Knights of the Old Republic (USA) (Rev 1).xiso-marquee.png|179677:639266484160000000
+xbox/images/Star Wars - Knights of the Old Republic II - The Sith Lords (USA).xiso-marquee.png|194013:639266552740000000
+xbox/images/Star Wars - Republic Commando (USA).xiso-marquee.png|201792:639282197460000000
+xbox/images/ToeJam & Earl III - Mission to Earth (USA).xiso-marquee.png|183540:639282197480000000
+xbox/images/Tom Clancy's Rainbow Six 3 (USA, Europe) (En,Fr,De,Es,It).xiso-marquee.png|98402:639282197220000000
+xbox/images/Tom Clancy's Splinter Cell - Chaos Theory (USA, Europe) (En,Fr,De,Es,It).xiso-marquee.png|77427:639282197300000000
+xbox360/images/Banjo-Kazooie - Nuts & Bolts (USA) (En,Ja,Fr,De,Es,It,Nl,Sv,No,Zh,Ko,Pl,Ru,Cs)-marquee.png|201995:639277843580000000
+xbox360/images/Bionicle Heroes (USA, Europe) (En,Fr,De,Es,It,Da)-marquee.png|92638:639277843680000000
+xbox360/images/BioShock (World) (En,Fr,De,Es,It)-marquee.png|259391:639285699700000000
+xbox360/images/BioShock 2 (USA, Europe) (En,Fr,Es)-marquee.png|305171:639285699680000000
+xbox360/images/BioShock Infinite (World) (En,Fr,De,Es,It,Pt)-marquee.png|147605:639285699600000000
+xbox360/images/Bomberman Live (World) (XBLA)-marquee.png|128466:639288246980000000
+xbox360/images/Borderlands (World) (En,Fr,De,Es,It)-marquee.png|73133:639285699580000000
+xbox360/images/Borderlands 2 (World) (En,Ja,Fr,De,Es,It)-marquee.png|77084:639322622660000000
+xbox360/images/Call of Duty - Modern Warfare 2 (USA, Europe)-marquee.png|109449:639285699180000000
+xbox360/images/Call of Duty - World at War (USA, Europe)-marquee.png|164673:639322622660000000
+xbox360/images/Castle Crashers (World) (XBLA)-marquee.png|42090:639322622660000000
+xbox360/images/Fable II (USA, Europe) (En,Zh,Ko,Pl,Cs,Hu,Sk) (Rev 2)-marquee.png|37840:639322622660000000
+xbox360/images/Gears of War (World) (En,Fr,De,Es,It,Zh,Ko)-marquee.png|185793:639322622660000000
+xbox360/images/Gears of War 2 (USA, Canada) (En,Fr,De,Es,It,Zh,Ko,Pl,Ru,Cs,Hu)-marquee.png|81214:639285699780000000
+xbox360/images/Gears of War 3 (World) (En,Fr,Pt,Zh,Ko,Pl,Ru,Cs,Hu)-marquee.png|36952:639322622660000000
+xbox360/images/Halo Wars (USA)-marquee.png|23292:639285699440000000
+xbox360/images/Left 4 Dead 2 (World) (En,Ja,Fr,De,Es,It,Pt,Zh,Ko,Pl,Ru)-marquee.png|114335:639322622660000000
+xbox360/images/Minecraft - Xbox 360 Edition (World) (En,Ja,Fr,De,Es,It,Pt,Zh,Ko)-marquee.png|84051:639322622660000000
+xbox360/images/Red Dead Redemption (World) (En,Fr,De,Es,It)-marquee.png|27307:639322622660000000
+xbox360/images/Scene It Box Office Smash! (USA, Europe) (En,Fr,Es,Sv,No)-marquee.png|281421:639318415580000000
+xbox360/images/Scott Pilgrim vs. the World - The Game (World) (XBLA)-marquee.png|181994:639318372820000000
+xbox360/images/Skate 3 (USA, Europe) (En,Fr,De,Es,It,Nl)-marquee.png|41018:639285699360000000
+xbox360/images/Sonic Generations (World)-marquee.png|170641:639285699460000000
+xbox360/images/Supreme Commander (USA)-marquee.png|44705:639277851600000000
+xbox360/images/Supreme Commander 2 (USA, Europe) (En,Fr,De,Es,It)-marquee.png|174165:639322622660000000
+xbox360/images/Triple Pack - Trials HD & Limbo & 'Splosion Man (World)-marquee.png|129878:639277880940000000
+xbox360/images/UNO (World) (XBLA)-marquee.png|121478:639288247040000000
+xbox360/images/Viva Pinata - Party Animals (USA) (Rev 1)-marquee.png|123320:639277843480000000
+xbox360/images/Viva Pinata (USA, Europe) (En,Ja,Fr,De,Es,It,Nl,Pt,Sv,No,Zh,Ko,Pl,Cs,Hu,Sk)-marquee.png|105612:639277843440000000
+xbox360/images/Worms Collection (USA)-marquee.png|252524:639277850480000000

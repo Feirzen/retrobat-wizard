@@ -2,6 +2,23 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.5.0 (2026-12-07) - Steven's whole setup, and Browser Games series
+
+**A new setup looks like Steven's**
+- The first setup downloads the Setup Pack: pictures (box art, logos, screenshots, fanart) and info (names, descriptions, player counts, genres, series) for every game in Steven's setup, the Browser Games collection look, his console intro videos and his RetroBat start-up videos. No game files are in it.
+- Any game of his you add later gets its pictures and info the next time you press PLAY, by itself. Each game gets them once, so anything you change afterwards stays changed.
+- His family filter lists, player counts, game series, logo settings and browser-game shelves come with a new setup once, and are never synced again.
+- The Browser Games collection is made for you, and the Flash and Windows shelves are tucked into it like on his setup.
+- "Get The Setup Pack" in Buttons gets anything new in the pack.
+
+**Browser Games**
+- A series of games (several versions of one game) shows as one entry with a stacked logo; press A and pick which one to play. The other versions no longer show up on their own in All Games.
+- Logo backgrounds and logo sizes: logos have their solid backgrounds cut away and are trimmed to sit centred.
+
+**Smaller things**
+- The wizard window always fits your screen (it was too tall on some screens).
+- PLAY button updates.
+
 ## 3.4.0 (2026-12-04) - saves you can trust, and a proper start
 
 **Your saves**

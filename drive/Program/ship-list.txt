@@ -77,6 +77,23 @@ seed  Settings/maximize-windows.txt
 ; starting point, only where a setup has none of its own yet
 seed  Settings/logo-glow.txt
 seed  Settings/family-suggest.txt
+; (2026-12-07) Steven's setup, copied ONCE into a new setup and never synced after
+; ("copy what I've got going now"). The pictures and game info are the Setup Pack
+; (Program/scripts/SetupPack.ps1, the "setup-pack" release), not part of an update.
+seed  Settings/family-hide.txt
+seed  Settings/player-counts.ini
+seed  Settings/game-series.ini
+seed  Settings/series-logos/*
+seed  Settings/flash-games.ini
+seed  Settings/browser-games.ini
+seed  Settings/logo-background.txt
+seed  Settings/logo-fit.txt
+; the logo tools' records: his edited logos (in the Setup Pack) are never edited again
+seed  Settings/logo-glow-state.txt
+seed  Settings/logo-background-state.txt
+seed  Settings/logo-fit-state.txt
+seed  Settings/collections.ini  <-  Program/defaults/collections.ini
+code  Program/defaults/collections.ini
 
 ; THE BRIDGE (3.2). A drive updating from 3.1 still has every launcher
 ; (PLAY, the wizard button, desktop icons) pointing at

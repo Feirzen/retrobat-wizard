@@ -195,6 +195,40 @@ $script:ready = $false; $script:ended = $false; $script:done = $false
 $script:esHandle = [IntPtr]::Zero; $script:calm = 0; $script:lastCpu = $null; $script:handleAt = $null
 $script:started = Get-Date; $script:prevPad = 0; $script:nudgeUntil = [DateTime]::MinValue
 
+# --- (2026-12-05) asking RetroBat itself whether it has finished loading ------
+#  Steven: "the intro says it's ready, then I click A, and it opens and it's
+#  still loading." The old rule called RetroBat ready once it had used little
+#  CPU for 1.5 s, but loading game lists from the USB drive is mostly WAITING
+#  on the drive, which looks calm. RetroBat's EmulationStation has a small
+#  built-in web server on this computer only (http://127.0.0.1:1234) that
+#  starts after the systems and game lists are loaded, and /isIdle says
+#  "true" once nothing is still busy. So: Ready = that answer. The question
+#  is asked in the background (HttpClient task, checked on later ticks) so
+#  the video never stutters. If the server never answers (switched off in a
+#  future RetroBat), the old CPU rule takes over after 25 s, made stricter
+#  (3 s calm), and 60 s is the cap either way. Original:
+#  Show-Splash.ps1.before-readycheck.
+$script:http = $null; $script:httpTask = $null; $script:httpSeen = $false
+try {
+    Add-Type -AssemblyName System.Net.Http -ErrorAction Stop
+    $script:http = New-Object System.Net.Http.HttpClient
+    $script:http.Timeout = [TimeSpan]::FromSeconds(2)
+} catch { $script:http = $null }
+# $true once RetroBat says it is idle. Never waits.
+function Test-EsIdle {
+    if ($null -eq $script:http) { return $false }
+    $t = $script:httpTask
+    if ($null -eq $t) {
+        try { $script:httpTask = $script:http.GetStringAsync('http://127.0.0.1:1234/isIdle') } catch { $script:httpTask = $null }
+        return $false
+    }
+    if (-not $t.IsCompleted) { return $false }
+    $script:httpTask = $null
+    if ($t.Status -ne 'RanToCompletion') { return $false }
+    $script:httpSeen = $true
+    return ([string]$t.Result -match 'true')
+}
+
 function Enter-RetroBat([string]$Why) {
     if ($script:done) { return }
     $script:done = $true
@@ -264,13 +298,17 @@ $tick.Add_Tick({
         }
         return
     }
-    # its window is up; it is ready once it stops working hard (loading the game lists), or after 30 s
+    # its window is up: ready when RetroBat itself says it is idle (see Test-EsIdle)
+    $since = ((Get-Date) - $script:handleAt).TotalSeconds
+    if (Test-EsIdle) { Write-SpLog 'RetroBat says it is done loading'; Set-Ready; return }
+    # no answer at all from its web server: the old rule, stricter, after 25 s
     $cpu = $null; try { $es.Refresh(); $cpu = $es.TotalProcessorTime.TotalSeconds } catch { }
     if ($null -ne $cpu -and $null -ne $script:lastCpu) {
         if (($cpu - $script:lastCpu) -lt 0.12) { $script:calm++ } else { $script:calm = 0 }
     }
     $script:lastCpu = $cpu
-    if ($script:calm -ge 3 -or ((Get-Date) - $script:handleAt).TotalSeconds -gt 30) { Set-Ready }
+    if (-not $script:httpSeen -and $since -gt 25 -and $script:calm -ge 6) { Write-SpLog 'no answer from RetroBat, went by how busy it was'; Set-Ready; return }
+    if ($since -gt 60) { Write-SpLog 'waited 60 s, calling it ready'; Set-Ready }
 })
 
 $w.Add_ContentRendered({

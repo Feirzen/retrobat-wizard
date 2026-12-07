@@ -31,6 +31,10 @@
 
 # lower case, accents off (e-acute -> e), non-breaking spaces to spaces.
 # So "Pokemon" with or without its accent matches "pokemon".
+# (2026-12-05) game series: one entry per series in collections (GameSeries.ps1)
+$gsLib = Join-Path $PSScriptRoot 'GameSeries.ps1'
+if (Test-Path -LiteralPath $gsLib) { try { . $gsLib } catch { } }
+
 function ConvertTo-GiPlain([string]$Text) {
     if ($null -eq $Text) { return '' }
     $t = $Text.Replace([string][char]0x00A0, ' ').Normalize([System.Text.NormalizationForm]::FormD)
@@ -330,6 +334,14 @@ function Sync-Collections {
     $problems = @()
     $notes = @()
 
+    # (2026-12-05) game series first: the "show" game takes the series name,
+    # and the other versions stay out of every collection (Settings\game-series.ini)
+    $seriesHidden = @{}
+    if (Get-Command Sync-GameSeries -ErrorAction SilentlyContinue) {
+        try { $gsr = Sync-GameSeries $Root; $notes += $gsr.Message } catch { $problems += ('series: ' + $_.Exception.Message) }
+        try { $seriesHidden = Get-GameSeriesHidden $ws } catch { }
+    }
+
     # every game on the drive once: entry as a collection writes it, plus
     # the plain name and plain file name to search in
     $all = New-Object System.Collections.ArrayList
@@ -353,6 +365,27 @@ function Sync-Collections {
             }
         }
         catch { $problems += ("{0}: {1}" -f $gl.Console, $_.Exception.Message) }
+    }
+    # (2026-12-07) games on a "consoles =" shelf that are not in its game list yet (a new
+    # browser game before Get Flash Artwork has run) still go in, by their file name.
+    # Steven: "add the stickman collection ... I don't see it on Retrobat?"
+    $giExt = @{ 'windows' = @('.bat', '.url', '.lnk', '.exe', '.cmd'); 'flash' = @('.swf') }
+    $giHave = @{}; foreach ($g in $all) { $giHave[$g.Entry.ToLowerInvariant()] = $true }
+    $giShelves = @{}
+    foreach ($sec in $ini.Keys) { foreach ($line in $ini[$sec]) { if ($line -match '^\s*consoles?\s*=(.*)$') { foreach ($w in $Matches[1].Split(',')) { $c = $w.Trim().ToLowerInvariant(); if ($c -ne '') { $giShelves[$c] = $true } } } } }
+    foreach ($c in $giShelves.Keys) {
+        if (-not $giExt.ContainsKey($c)) { continue }
+        $dir = Join-Path $Root ('roms\' + $c)
+        if (-not (Test-Path -LiteralPath $dir)) { continue }
+        foreach ($f in @(Get-ChildItem -LiteralPath $dir -File -ErrorAction SilentlyContinue)) {
+            if ($giExt[$c] -notcontains $f.Extension.ToLowerInvariant()) { continue }
+            $entry = './roms/' + $c + '/' + $f.Name
+            if ($giHave.ContainsKey($entry.ToLowerInvariant())) { continue }
+            $giHave[$entry.ToLowerInvariant()] = $true
+            [void]$all.Add((New-Object psobject -Property @{
+                Entry = $entry; Plain = (ConvertTo-GiPlain ($f.BaseName + ' | ' + $f.Name)); Leaf = $f.Name.ToLowerInvariant(); Console = $c
+            }))
+        }
     }
 
     foreach ($sec in $ini.Keys) {
@@ -384,13 +417,13 @@ function Sync-Collections {
                 if ($rel.StartsWith('./')) { $rel = $rel.Substring(2) }
                 $full = Join-Path $Root $rel.Replace('/', '\')
                 $leaf = (Split-Path $rel -Leaf).ToLowerInvariant()
-                if ($never.ContainsKey($leaf) -or -not (Test-Path -LiteralPath $full)) { $r.Dropped++; continue }
+                if ($never.ContainsKey($leaf) -or $seriesHidden.ContainsKey($k) -or -not (Test-Path -LiteralPath $full)) { $r.Dropped++; continue }
                 $seen[$k] = $true
                 [void]$keep.Add($e)
             }
             foreach ($g in $all) {
                 $k = $g.Entry.ToLowerInvariant()
-                if ($seen.ContainsKey($k) -or $never.ContainsKey($g.Leaf)) { continue }
+                if ($seen.ContainsKey($k) -or $never.ContainsKey($g.Leaf) -or $seriesHidden.ContainsKey($k)) { continue }
                 # 2026-11-25: "consoles = windows" takes every game on that shelf.
                 $hit = ($consoles -contains $g.Console)
                 if (-not $hit) { foreach ($t in $terms) { if ($g.Plain.Contains($t)) { $hit = $true; break } } }
@@ -521,6 +554,17 @@ function Invoke-GameInfoSync {
     $msgs = @()
     $todo = @()
     $settingsChanged = $false
+
+    # (2026-12-07) Steven's Setup Pack first: his info and pictures on any of his games this drive
+    # has that did not get them yet, and an empty collection file for Browser Games (SetupPack.ps1)
+    try {
+        if (-not (Get-Command Sync-SetupPack -ErrorAction SilentlyContinue)) {
+            $spLib = Join-Path $PSScriptRoot 'SetupPack.ps1'
+            if (Test-Path -LiteralPath $spLib) { . $spLib }
+        }
+        if (Get-Command Sync-SetupPack -ErrorAction SilentlyContinue) { $msgs += ((Sync-SetupPack $Root $ws).Message) }
+    }
+    catch { $msgs += ('setup pack: failed - ' + $_.Exception.Message) }
 
     if (Get-Command Sync-PlayerCounts -ErrorAction SilentlyContinue) {
         try {

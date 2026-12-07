@@ -141,6 +141,9 @@ function Find-MissingGames([string]$Root, [string]$Ws) {
     $family = @{}
     $recF = Join-LibPath $Ws 'Settings\family-hidden.txt'
     if (Test-Path -LiteralPath $recF) { foreach ($l in [System.IO.File]::ReadAllLines($recF)) { if ($l -ne '' -and -not $l.StartsWith(';')) { $family[$l.ToLower()] = $true } } }
+    # (2026-12-07) the other versions of a series are hidden on purpose too (GameSeries.ps1)
+    $serF = Join-LibPath $Ws 'Settings\series-hidden.txt'
+    if (Test-Path -LiteralPath $serF) { foreach ($l in [System.IO.File]::ReadAllLines($serF)) { if ($l -ne '' -and -not $l.StartsWith(';')) { $family[$l.ToLower()] = $true } } }
     $items = New-Object System.Collections.ArrayList
     $show = { param($p) $p.Substring($romsFull.Length).TrimStart('\', '/') -replace '/', '\' }
     $guess = {
@@ -222,7 +225,7 @@ function Find-MissingGames([string]$Root, [string]$Ws) {
     $res.Ignored = $items.Count - $kept.Count
     $res.Items = $kept
     $extra = @()
-    if ($res.Family -gt 0) { $extra += ('{0} hidden by family-friendly on purpose' -f $res.Family) }
+    if ($res.Family -gt 0) { $extra += ('{0} hidden on purpose (family filter or game series)' -f $res.Family) }
     if ($res.Belong -gt 0) { $extra += ('{0} that belong to a game beside them' -f $res.Belong) }
     if ($res.Ignored -gt 0) { $extra += ('{0} you marked Not orphaned' -f $res.Ignored) }
     $fam = $(if ($extra.Count -gt 0) { ' (Not listed: ' + ($extra -join ', ') + '.)' } else { '' })

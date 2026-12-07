@@ -219,6 +219,12 @@ if (Test-Path -LiteralPath $featuresLib) {
 $EsRoot         = Join-Path $RetroBatRoot 'emulationstation\.emulationstation'
 $ThemeRoot      = Join-Path $EsRoot "themes\$ThemeName"
 $SafeFolder     = Join-Path $RetroBatRoot $SafeFolderName
+# (2026-12-07) a drive set up from Steven's Setup Pack has no Owner folder: its copy of the
+# collection look and the console intro videos is in _Wizard\SetupPack\theme (SetupPack.ps1)
+if (-not (Test-Path -LiteralPath $SafeFolder)) {
+    $packTheme = Join-Path $RetroBatRoot '_Wizard\SetupPack\theme'
+    if (Test-Path -LiteralPath $packTheme) { $SafeFolder = $packTheme }
+}
 $CollectionsDir = Join-Path $EsRoot 'collections'
 $CollectionsInfo = Join-Path $ThemeRoot 'collections.info'
 $SysColorsFile   = Join-Path $ThemeRoot '_inc\elements\syscolors.xml'

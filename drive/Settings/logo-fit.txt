@@ -1,0 +1,3 @@
+; LOGO FIT - logos are trimmed so they sit centred and full size (LogoFit.ps1).
+; To never touch a logo, add a line:  - <part of its file name>
+;   e.g.  - Untitled Goose Game

@@ -27,6 +27,11 @@
           box art.
       logo = <https address> [...]
           The same, for the logo (marquee).
+      cover = <https address> [...]                     (added 2026-12-05)
+          The box art / cover only (thumbnail).
+      shot = <https address> [...]                      (added 2026-12-05)
+          A gameplay picture, used as the main picture. With cover and shot
+          both given, picture is not needed (it then only fills what is left).
 
     THE BROWSER SHELF TOO (2026-10-13). The same job runs for the browser
     and online games on RetroBat's Windows shelf, from
@@ -69,7 +74,7 @@ function Read-FlashGames([string]$Path) {
             $file = $Matches[1].Trim()
             # A file name, never a path: anything else is ignored.
             if ($file -match '[\\/:*?"<>|]' -or $file.StartsWith('.')) { $cur = $null; continue }
-            $cur = [pscustomobject]@{ File = $file; Name = ''; Players = ''; Genre = ''; Developer = ''; Year = ''; Desc = ''; Steam = ''; Archive = ''; Picture = @(); Logo = @() }
+            $cur = [pscustomobject]@{ File = $file; Name = ''; Players = ''; Genre = ''; Developer = ''; Year = ''; Desc = ''; Steam = ''; Archive = ''; Picture = @(); Logo = @(); Cover = @(); Shot = @() }
             [void]$out.Add($cur)
             continue
         }
@@ -89,6 +94,8 @@ function Read-FlashGames([string]$Path) {
             'archive'   { if ($v -match '^[A-Za-z0-9._\-]{1,120}$') { $cur.Archive = $v } }
             'picture'   { $cur.Picture = @($v -split '\s+' | Where-Object { $_ -match '^https://[^\s"]+$' }) }
             'logo'      { $cur.Logo = @($v -split '\s+' | Where-Object { $_ -match '^https://[^\s"]+$' }) }
+            'cover'     { $cur.Cover = @($v -split '\s+' | Where-Object { $_ -match '^https://[^\s"]+$' }) }
+            'shot'      { $cur.Shot = @($v -split '\s+' | Where-Object { $_ -match '^https://[^\s"]+$' }) }
         }
     }
     return $out.ToArray()
@@ -318,6 +325,9 @@ function Update-FaGameList([string]$Root, $Games, [bool]$Force, [string]$System 
         $stem = [System.IO.Path]::GetFileNameWithoutExtension($g.File)
         foreach ($slot in @(@('image', '-image'), @('thumbnail', '-thumb'), @('marquee', '-marquee'), @('fanart', '-fanart'))) {
             $pic = Find-FaPicture $imgDir $stem $slot[1]
+            # (2026-12-07) a series' own logo / box art (images/series/, GameSeries.ps1) is left alone
+            $cur = $node.SelectSingleNode($slot[0])
+            if ($null -ne $cur -and [string]$cur.InnerText -match '/series/') { continue }
             if ($pic -ne '') { Set-FaField $xml $node $slot[0] ('./images/' + [System.IO.Path]::GetFileName($pic)) $true }
         }
         $n++
@@ -349,7 +359,7 @@ function Invoke-FlashArtwork([string]$Root, [bool]$Force = $false, [string]$Stea
         if (-not (Test-Path -LiteralPath (Join-Path $dir $g.File))) { $lines += ('  {0,-36} not in roms\{1}, skipped' -f $g.File, $System); continue }
         $stem = [System.IO.Path]::GetFileNameWithoutExtension($g.File)
         $from = @()
-        $hasSource = ($g.Steam -ne '' -or $g.Archive -ne '' -or @($g.Picture).Count -gt 0 -or @($g.Logo).Count -gt 0)
+        $hasSource = ($g.Steam -ne '' -or $g.Archive -ne '' -or @($g.Picture).Count -gt 0 -or @($g.Logo).Count -gt 0 -or @($g.Cover).Count -gt 0 -or @($g.Shot).Count -gt 0)
         if ($System -eq 'windows' -and $hasSource) {
             $mv = Move-FaPlaceholders $Root $imgDir $stem
             if ($mv -gt 0) { $from += ($mv.ToString() + ' stand-in(s) moved to archive') }
@@ -365,6 +375,15 @@ function Invoke-FlashArtwork([string]$Root, [bool]$Force = $false, [string]$Stea
         if ($g.Archive -ne '') {
             $k = Get-FaArchivePicture $g.Archive $imgDir $stem $Force
             $from += ('archive.org: ' + $k + ' new')
+        }
+        # (2026-12-05) cover and gameplay shot first, so "picture" only fills what is left
+        if (@($g.Cover).Count -gt 0) {
+            $k = Get-FaDirectPicture $g.Cover $imgDir $stem @('-thumb') $Force
+            $from += ('cover: ' + $k + ' new')
+        }
+        if (@($g.Shot).Count -gt 0) {
+            $k = Get-FaDirectPicture $g.Shot $imgDir $stem @('-image') $Force
+            $from += ('gameplay shot: ' + $k + ' new')
         }
         if (@($g.Picture).Count -gt 0) {
             $k = Get-FaDirectPicture $g.Picture $imgDir $stem @('-image', '-thumb') $Force

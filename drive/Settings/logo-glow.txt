@@ -9,10 +9,12 @@
 default | mode=outline;size=1.5;str=0.9;sens=0.5
 = 3ds/images/Detective Pikachu (USA) (En,Ja,Fr,De,Es,It,Zh)-marquee.png | off | mode=outline;size=1;str=0.6;sens=0.5;pts=-0.192,0.731
 = 3ds/images/Fire Emblem Fates - Birthright (USA)-marquee.png | off | mode=glow;size=1.5;str=0.9;sens=0.5
+= 3ds/images/Legend of Zelda, The - Ocarina of Time 3D (USA) (En,Fr,Es) (Rev 1)-marquee.png | on | mode=glow;size=1.5;str=0.7;sens=0.5;fine=1;pts=+p0.476,0.77/+p0.513,0.76/+p0.53,0.758/+p0.499,0.754/+p0.479,0.736/+p0.592,0.751/+p0.646,0.751/+p0.707,0.748/+p0.643,0.769/+p0.557,0.728/+p0.542,0.749/+p0.544,0.749/+p0.489,0.745/+p0.476,0.728/+p0.48,0.772/+p0.623,0.752/+p0.643,0.728/+p0.669,0.745
 = 3ds/images/Mario Kart 7 (USA) (En,Fr,Es) (Rev 1)-marquee.png | off | mode=outline;size=1.5;str=0.9;sens=1
 = 3ds/images/Pokemon Ultra Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko)-marquee.png | off | mode=outline;size=0.5;str=0.9;sens=0.5
 = 3ds/images/Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko)-marquee.png | off | 
 = 3ds/images/Super Smash Bros. for Nintendo 3DS (USA) (En,Fr,Es) (Rev 7)-marquee.png | on | mode=outline;size=1;str=0.9;sens=0.1
+= flash/images/Bloxorz-marquee.png | off | 
 = gamecube/images/Fire Emblem - Path of Radiance (USA)-marquee.png | off | 
 = gamecube/images/Mario Power Tennis (USA) (Rev 1)-marquee.png | off | 
 = gamecube/images/Nickelodeon The SpongeBob SquarePants Movie (USA) (Rev 1)-marquee.png | off | 
@@ -21,6 +23,7 @@ default | mode=outline;size=1.5;str=0.9;sens=0.5
 = gba/images/2 Games in 1_ Finding Nemo - The Continuing Adventures + The Incredibles-marquee.png | on | mode=glow;size=1;str=0.9;sens=0.5;pts=+0.369,0.593/+0.665,0.614/-p0.372,0.803/-p0.283,0.444/-p0.176,0.39/-p0.172,0.444/-p0.168,0.553/-p0.172,0.585/-p0.178,0.585/-p0.178,0.64/-p0.178,0.651/-0.174,0.629/+p0.581,0.607/+p0.544,0.585/+p0.488,0.575/+p0.62,0.4
 = gba/images/Classic NES Series_ The Legend of Zelda-marquee.png | auto | mode=outline;size=1;str=0.9;sens=0.5
 = gba/images/Classic NES Series_ Zelda II - The Adventure of Link-marquee.png | auto | mode=glow;size=0.75;str=0.45;sens=0.5
+= gba/images/Legend of Zelda, The - A Link to the Past & Four Swords (USA)-marquee.png | on | mode=glow;size=1;str=0.8;sens=0.5;pts=+p0.37,0.62/+p0.26,0.626/+p0.316,0.595/+p0.316,0.631/+p0.368,0.592/+p0.42,0.592/+p0.477,0.592/+p0.474,0.632/+p0.507,0.626/+p0.506,0.166/+p0.505,0.192/+p0.458,0.185/+p0.417,0.202/+p0.39,0.166/+p0.328,0.187/+p0.379,0.169/+p0.433,0.172
 = gbc/images/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible)-marquee.png | on | mode=glow;size=2.5;str=0.6;sens=0.5;pts=+p0.312,0.948/+p0.314,0.948/+p0.46,0.877/+p0.448,0.964/+p0.488,0.902/+p0.62,0.902/+p0.661,0.933/+p0.326,0.019/+p0.411,0.065/+p0.523,0.014/+p0.478,0.04/+p0.559,0.019/+p0.701,0.009/+p0.746,0.05/+p0.746,0.014
 = gbc/images/Mario Tennis (USA)-marquee.png | off | 
 = gbc/images/Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible)-marquee.png | off | 
@@ -28,6 +31,7 @@ default | mode=outline;size=1.5;str=0.9;sens=0.5
 = jackbox/images/The Jackbox Party Pack 6-marquee.png | on | mode=outline;size=1.5;str=0.9;sens=0.5;pts=+0.549,0.625
 = megadrive/images/Aladdin (USA)-marquee.png | auto | mode=glow;size=1;str=0.9;sens=0.5
 = megadrive/images/Ecco the Dolphin (USA, Europe, Korea) (En)-marquee.png | off | 
+= n64/images/Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)-marquee.png | on | mode=glow;size=2;str=0.8;sens=0;fine=1;pts=+p0.598,0.732/+p0.615,0.699/+p0.628,0.703/+p0.653,0.696/+p0.691,0.699/+p0.713,0.699/+p0.733,0.696/+p0.556,0.704/+p0.537,0.706/+p0.515,0.697/+p0.51,0.7/+p0.555,0.342/+p0.579,0.348/+p0.604,0.347/+p0.646,0.347/+p0.668,0.344/+p0.688,0.346/+p0.697,0.346/+p0.571,0.336/+p0.594,0.348/+p0.624,0.35/+p0.623,0.334/+p0.65,0.339/+p0.675,0.348/+p0.594,0.336/+p0.528,0.681/+p0.572,0.696/+p0.596,0.682/+p0.629,0.709/+p0.645,0.694/+p0.659,0.682/+p0.673,0.682/+p0.701,0.71
 = n64/images/Mystical Ninja Starring Goemon (USA)-marquee.png | off | 
 = nds/images/Chrono Trigger (USA) (En,Fr)-marquee.png | off | mode=glow;size=1.5;str=0.9;sens=0.3
 = nds/images/Mario Kart DS (USA, Australia) (En,Fr,De,Es,It)-marquee.png | off | 
@@ -39,6 +43,7 @@ default | mode=outline;size=1.5;str=0.9;sens=0.5
 = nes/images/Zelda II - The Adventure of Link (USA)-marquee.png | auto | mode=outline;size=1;str=0.9;sens=0.5
 = psx/images/Castlevania - Symphony of the Night (USA)-marquee.png | off | 
 = psx/images/Gran Turismo 2 (USA) (Simulation Mode) (Rev 2)-marquee.png | off | 
+= snes/images/Legend of Zelda, The - A Link to the Past (USA)-marquee.png | on | mode=glow;size=1.5;str=0.8;sens=0.1;fine=1;pts=+p0.546,0.602/+p0.51,0.619/+p0.511,0.598/+p0.511,0.599/+p0.529,0.581/+p0.53,0.604/+p0.558,0.579/+p0.596,0.58/+p0.575,0.581/+p0.442,0.624/+p0.451,0.579/+p0.488,0.626/+p0.638,0.581/+p0.658,0.581/+p0.709,0.581/+p0.708,0.605/+p0.709,0.629/+p0.74,0.589/+p0.728,0.627/+p0.788,0.582/+p0.78,0.583/+p0.771,0.625/+p0.744,0.622/+p0.809,0.58/+p0.75,0.151/+p0.748,0.173/+p0.74,0.197/+p0.642,0.198/+p0.66,0.155/+p0.632,0.198/+p0.631,0.175/+p0.631,0.151/+p0.609,0.152/+p0.61,0.183/+p0.582,0.176/+p0.581,0.151/+p0.581,0.203/+p0.563,0.198/+p0.534,0.175/+p0.536,0.152/+p0.536,0.199/+p0.484,0.152
 = snes/images/Teenage Mutant Ninja Turtles IV - Turtles in Time (USA)-marquee.png | off | 
 = steam/images/Boomerang Fu-marquee.png | off | 
 = wiiu/images/LEGO City Undercover (USA) (En,Fr,Es) (Rev 1)-marquee.png | on | mode=outline;size=1.5;str=0.9;sens=0.5;pts=+p0.485,0.888/+p0.741,0.86

@@ -53,6 +53,33 @@ For i = 0 To args.Count - 1
     End If
 Next
 
+' --- a game series (2026-12-05): pick the version first -----
+'     _Wizard\Settings\game-series.ini lists series; when the game
+'     started is a series' "show" game, SeriesPicker.ps1 asks which
+'     version, and that one is started instead. B there = nothing
+'     starts. Anything missing or failing = the game starts as it is.
+Dim SERIESINI, PICKER, PICKF, sname, pcode, newRom
+SERIESINI = fso.BuildPath(ROOT, "_Wizard\Settings\game-series.ini")
+PICKER    = fso.BuildPath(ROOT, "_Wizard\Program\scripts\SeriesPicker.ps1")
+PICKF     = fso.BuildPath(ROOT, "_Wizard\Cache\series-pick.txt")
+If rom <> "" And Not hasState And fso.FileExists(SERIESINI) And fso.FileExists(PICKER) And fso.FileExists(PSEXE) Then
+    sname = SeriesFor(rom)
+    If sname <> "" Then
+        On Error Resume Next
+        If fso.FileExists(PICKF) Then fso.DeleteFile PICKF, True
+        pcode = sh.Run("""" & PSEXE & """ -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File """ & _
+                       PICKER & """ -Root """ & ROOT & """ -Series """ & sname & """ -Rom """ & rom & """", 0, True)
+        If Err.Number <> 0 Then pcode = 30
+        Err.Clear
+        If pcode = 40 Then WScript.Quit 0
+        If pcode = 0 And fso.FileExists(PICKF) Then
+            newRom = Trim(ReadUtf8(PICKF))
+            If newRom <> "" And fso.FileExists(newRom) Then rom = newRom
+        End If
+        On Error GoTo 0
+    End If
+End If
+
 ' --- show how it plays, and wait ----------------------------
 '     Not when resuming a save: that is somebody who has played.
 If fso.FileExists(CHOOSER) And fso.FileExists(PSEXE) And rom <> "" And sys <> "" And Not hasState Then
@@ -67,6 +94,74 @@ End If
 ' --- launch, exactly as RetroBat would ----------------------
 cmd = """" & LAUNCHER & """"
 For i = 0 To args.Count - 1
-    cmd = cmd & " """ & args(i) & """"
+    If i > 0 Then
+        If LCase(args(i - 1)) = "-rom" Then
+            cmd = cmd & " """ & rom & """"     ' the picked version (the same rom when nothing was picked)
+        Else
+            cmd = cmd & " """ & args(i) & """"
+        End If
+    Else
+        cmd = cmd & " """ & args(i) & """"
+    End If
 Next
 WScript.Quit sh.Run(cmd, 1, True)
+
+' --- helpers (2026-12-05) ------------------------------------
+Function ReadUtf8(path)
+    Dim st, txt
+    txt = ""
+    On Error Resume Next
+    Set st = CreateObject("ADODB.Stream")
+    st.Type = 2
+    st.Charset = "utf-8"
+    st.Open
+    st.LoadFromFile path
+    txt = st.ReadText
+    st.Close
+    On Error GoTo 0
+    If Len(txt) > 0 Then
+        If AscW(Left(txt, 1)) = &HFEFF Then txt = Mid(txt, 2)
+    End If
+    ReadUtf8 = txt
+End Function
+
+' The series a game is the "show" game of, or "". romPath is a full
+' path; game-series.ini names games as <shelf>/<file>.
+Function SeriesFor(romPath)
+    Dim r, p, rel, text, lines, ln, t, sec, eq, k, v, shows, firsts, key
+    SeriesFor = ""
+    r = Replace(romPath, "/", "\")
+    p = InStrRev(LCase(r), "\roms\")
+    If p = 0 Then Exit Function
+    rel = LCase(Replace(Mid(r, p + 6), "\", "/"))
+    Set shows = CreateObject("Scripting.Dictionary")
+    Set firsts = CreateObject("Scripting.Dictionary")
+    text = ReadUtf8(SERIESINI)
+    lines = Split(Replace(text, vbCr, ""), vbLf)
+    sec = ""
+    For Each ln In lines
+        t = Trim(ln)
+        If Len(t) > 2 And Left(t, 1) = "[" And Right(t, 1) = "]" Then
+            sec = Trim(Mid(t, 2, Len(t) - 2))
+        ElseIf sec <> "" And Len(t) > 0 Then
+            If Left(t, 1) <> ";" And Left(t, 1) <> "#" Then
+                eq = InStr(t, "=")
+                If eq > 1 Then
+                    k = LCase(Trim(Left(t, eq - 1)))
+                    v = LCase(Replace(Trim(Mid(t, eq + 1)), "\", "/"))
+                    If k = "show" Then shows(sec) = v
+                    If k = "game" And Not firsts.Exists(sec) Then firsts(sec) = v
+                End If
+            End If
+        End If
+    Next
+    For Each key In firsts.Keys
+        If Not shows.Exists(key) Then shows(key) = firsts(key)
+    Next
+    For Each key In shows.Keys
+        If shows(key) = rel Then
+            SeriesFor = key
+            Exit Function
+        End If
+    Next
+End Function

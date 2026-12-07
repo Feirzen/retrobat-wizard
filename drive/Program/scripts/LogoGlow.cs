@@ -8,6 +8,9 @@
 //   sens  catch more (1) or fewer (0) dark parts, 0.5 = normal
 //   pts   clicks on the logo (x,y from 0 to 1 on the ORIGINAL logo): + adds the word under it, - removes it;
 //         +p / -p (2026-11-30) add or remove only the one dark piece under it (a letter or two), not the whole word
+//   fine  (2026-12-06) 1 = look at the logo in much more detail (up to 1100 x 620 instead of 360 x 200),
+//         so thin letters (A Link to the Past's black "THE LEGEND OF") can be picked. Thickness is
+//         still measured on the 360 x 200 copy, so the outline looks the same either way.
 // ASCII only. C# 5 (Windows PowerShell 5.1 Add-Type).
 using System;
 using System.Collections.Generic;
@@ -18,7 +21,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 
 public class LogoGlowOpts {
-    public string Mode = "outline"; public double Size = 1.5, Str = 0.9, Sens = 0.5;
+    public string Mode = "outline"; public double Size = 1.5, Str = 0.9, Sens = 0.5; public bool Fine = false;
     public List<double[]> Pts = new List<double[]>();   // {x, y, +1/-1, 0 = word / 1 = piece}
     static readonly CultureInfo IC = CultureInfo.InvariantCulture;
     public static LogoGlowOpts Parse(string s) {
@@ -32,6 +35,7 @@ public class LogoGlowOpts {
             else if (k == "size" && double.TryParse(v, NumberStyles.Float, IC, out d)) o.Size = Math.Max(0.5, Math.Min(6, d));
             else if (k == "str" && double.TryParse(v, NumberStyles.Float, IC, out d)) o.Str = Math.Max(0.05, Math.Min(1, d));
             else if (k == "sens" && double.TryParse(v, NumberStyles.Float, IC, out d)) o.Sens = Math.Max(0, Math.Min(1, d));
+            else if (k == "fine") o.Fine = (v == "1" || v.ToLowerInvariant() == "on");
             else if (k == "pts") {
                 foreach (var p in v.Split('/')) {
                     string t = p.Trim(); if (t.Length < 4) continue;
@@ -47,6 +51,7 @@ public class LogoGlowOpts {
     }
     public override string ToString() {
         var s = string.Format(IC, "mode={0};size={1:0.##};str={2:0.##};sens={3:0.##}", Mode, Size, Str, Sens);
+        if (Fine) s += ";fine=1";
         if (Pts.Count > 0) {
             var a = new List<string>();
             foreach (var p in Pts) a.Add(string.Format(IC, "{0}{1}{2:0.###},{3:0.###}", p[2] < 0 ? "-" : "+", (p.Length > 3 && p[3] > 0) ? "p" : "", p[0], p[1]));
@@ -104,13 +109,15 @@ public static class LogoGlow {
         return of;
     }
 
-    public class Result { public bool[] Small; public int W, H, Solid, Kept; public double Sc; }
+    public class Result { public bool[] Small; public int W, H, Solid, Kept; public double Sc, ScBase; }
 
     // which dark parts get the outline, worked out on a copy no bigger than 360 x 200
     public static Result Analyse(Bitmap full, LogoGlowOpts o) {
-        double sc = Math.Min(1.0, Math.Min((double)SW / full.Width, (double)SH / full.Height));
+        double scBase = Math.Min(1.0, Math.Min((double)SW / full.Width, (double)SH / full.Height));
+        double sc = o.Fine ? Math.Min(1.0, Math.Min(1100.0 / full.Width, 620.0 / full.Height)) : scBase;
+        double k = sc / scBase;     // 1 normally; how much bigger the detailed copy is
         int w = Math.Max(1, (int)Math.Round(full.Width * sc)), h = Math.Max(1, (int)Math.Round(full.Height * sc));
-        var r = new Result { W = w, H = h, Sc = sc };
+        var r = new Result { W = w, H = h, Sc = sc, ScBase = scBase };
         byte[] px; int st;
         using (var b = new Bitmap(w, h, PixelFormat.Format32bppArgb)) {
             using (var g = Graphics.FromImage(b)) { g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; g.DrawImage(full, 0, 0, w, h); }
@@ -126,7 +133,7 @@ public static class LogoGlow {
         var kept = new bool[w * h];
         var darkGroups = Groups(dark, w, h);
         foreach (var c in darkGroups) {
-            if (c.Count < 6) continue;
+            if (c.Count < 6 * k * k) continue;
             double tb = 0, tc = 0;
             foreach (int p in c) {
                 int x = p % w, y = p / w;
@@ -141,10 +148,10 @@ public static class LogoGlow {
             if (tb + tc > 0 && tb / (tb + tc) < cut) foreach (int p in c) kept[p] = true;
         }
         // letters of one word sit close together: drop small lone spots
-        var near = Grow(kept, w, h, 5);
+        var near = Grow(kept, w, h, (int)Math.Round(5 * k));
         var clusters = Groups(near, w, h); var sizes = new int[clusters.Count]; int big = 0;
         for (int i = 0; i < clusters.Count; i++) { foreach (int p in clusters[i]) if (kept[p]) sizes[i]++; big = Math.Max(big, sizes[i]); }
-        double minc = Math.Max(25, big * 0.12 * (1 - o.Sens));
+        double minc = Math.Max(25 * k * k, big * 0.12 * (1 - o.Sens));
         var fin = new bool[w * h];
         for (int i = 0; i < clusters.Count; i++) if (sizes[i] >= minc) foreach (int p in clusters[i]) if (kept[p]) fin[p] = true;
         // clicks: the whole word (dark pieces close together) under the click goes in or out,
@@ -154,10 +161,10 @@ public static class LogoGlow {
             foreach (var pt in o.Pts) {
                 bool piece = pt.Length > 3 && pt[3] > 0;
                 if (piece && pieces == null) { pieces = Groups(Grow(dark, w, h, 1), w, h); pieceOf = Index(pieces, w * h); }
-                if (!piece && words == null) { words = Groups(Grow(dark, w, h, 4), w, h); wordOf = Index(words, w * h); }
+                if (!piece && words == null) { words = Groups(Grow(dark, w, h, (int)Math.Round(4 * k)), w, h); wordOf = Index(words, w * h); }
                 var groups = piece ? pieces : words; var of = piece ? pieceOf : wordOf;
-                int cx = (int)(pt[0] * w), cy = (int)(pt[1] * h), best = -1; double bd = 1e9;
-                for (int y = Math.Max(0, cy - 8); y < Math.Min(h, cy + 9); y++) for (int x = Math.Max(0, cx - 8); x < Math.Min(w, cx + 9); x++) {
+                int cx = (int)(pt[0] * w), cy = (int)(pt[1] * h), best = -1; double bd = 1e9; int rr = (int)Math.Round(8 * k);
+                for (int y = Math.Max(0, cy - rr); y < Math.Min(h, cy + rr + 1); y++) for (int x = Math.Max(0, cx - rr); x < Math.Min(w, cx + rr + 1); x++) {
                     int p = y * w + x; if (of[p] < 0 || !dark[p]) continue;
                     double dd = (x - cx) * (x - cx) + (y - cy) * (y - cy); if (dd < bd) { bd = dd; best = of[p]; }
                 }
@@ -205,12 +212,12 @@ public static class LogoGlow {
             }
         }
         var alpha = new float[PW * PH];
-        double rad = o.Size / r.Sc;     // thickness in full-size pixels
+        double rad = o.Size / r.ScBase;     // thickness in full-size pixels (always measured on the 360 x 200 copy)
         if (any && o.Mode == "outline") {
             var dist = Dist(m, PW, PH);
             for (int i = 0; i < alpha.Length; i++) { double a = rad + 0.5 - dist[i]; alpha[i] = (float)(Math.Max(0, Math.Min(1, a)) * o.Str); }
         } else if (any) {
-            var g = Grow(m, PW, PH, Math.Max(1, (int)Math.Round(0.5 / r.Sc)));
+            var g = Grow(m, PW, PH, Math.Max(1, (int)Math.Round(0.5 / r.ScBase)));
             for (int i = 0; i < alpha.Length; i++) alpha[i] = g[i] ? 1f : 0f;
             int br = Math.Max(1, (int)Math.Round(rad * 1.3));
             for (int k = 0; k < 3; k++) alpha = Blur(alpha, PW, PH, br);
