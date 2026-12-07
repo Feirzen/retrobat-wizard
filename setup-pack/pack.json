@@ -1,0 +1,210 @@
+{
+ "version": "2026-12-07",
+ "games": 719,
+ "splash": {
+  "EnableIntro": "1",
+  "FileName": "\"retrobat-neon.mp4\"",
+  "FilePath": "\"default\"",
+  "RandomVideo": "1",
+  "VideoDelay": "1000",
+  "WaitForVideoEnd": "1",
+  "KillVideoWhenESReady": "0",
+  "GamepadVideoKill": "1"
+ },
+ "assets": [
+  {
+   "name": "art-2ship.zip",
+   "kind": "art",
+   "shelf": "2ship",
+   "size": 833873,
+   "sha256": "8b5ccb8a0520151951aa05f56430815a0eddc079359b92e24757bf279a8f7441"
+  },
+  {
+   "name": "art-3ds.zip",
+   "kind": "art",
+   "shelf": "3ds",
+   "size": 39757078,
+   "sha256": "18a54d924b1fac12927be9c242e2cddc5ef9fafdc9e2be9adf199f3217024690"
+  },
+  {
+   "name": "art-dreamcast.zip",
+   "kind": "art",
+   "shelf": "dreamcast",
+   "size": 10291964,
+   "sha256": "d6e603c4c49d2e5c55afb744de3729d0f1f580ccfb0e915a6f4099838144c225"
+  },
+  {
+   "name": "art-fbneo.zip",
+   "kind": "art",
+   "shelf": "fbneo",
+   "size": 14260281,
+   "sha256": "b284e59bffd7ae42a89be2105e6c8b6cb6f569e900ccc7f32b2a0949d706489a"
+  },
+  {
+   "name": "art-flash.zip",
+   "kind": "art",
+   "shelf": "flash",
+   "size": 35923692,
+   "sha256": "94eebb3537992a789597a6c7d4a93da7330249dad9cc360452637e2f86d5d226"
+  },
+  {
+   "name": "art-gamecube.zip",
+   "kind": "art",
+   "shelf": "gamecube",
+   "size": 64818051,
+   "sha256": "1986a4e421732272854082143bfb38b668b99d7f841a8d571566392ba23e8905"
+  },
+  {
+   "name": "art-gb.zip",
+   "kind": "art",
+   "shelf": "gb",
+   "size": 9929933,
+   "sha256": "587ea55dd067e58dd9d884f0b87eea0a6683399e056c251b0c22946a040d1a52"
+  },
+  {
+   "name": "art-gba.zip",
+   "kind": "art",
+   "shelf": "gba",
+   "size": 17937983,
+   "sha256": "8d44f6cb061fdb73da9e12870e6b828c437841f85938e1dbf1f3faaf05372680"
+  },
+  {
+   "name": "art-gbc.zip",
+   "kind": "art",
+   "shelf": "gbc",
+   "size": 9933234,
+   "sha256": "e8b1f9b37a110a2a24d569525308618db8dc4d8abe1084af6d46868553ce5e80"
+  },
+  {
+   "name": "art-megadrive.zip",
+   "kind": "art",
+   "shelf": "megadrive",
+   "size": 6858065,
+   "sha256": "fd9c6bd4d808e5568177c27764ec1056fbdedc5715eb0a524f332c3ae7f8edb8"
+  },
+  {
+   "name": "art-n64.zip",
+   "kind": "art",
+   "shelf": "n64",
+   "size": 40435155,
+   "sha256": "78c707e4aee8005959319d83930c3de06cb6a89e9ea6a768ed5cbe5723c80f6e"
+  },
+  {
+   "name": "art-nds.zip",
+   "kind": "art",
+   "shelf": "nds",
+   "size": 28142643,
+   "sha256": "3d01104df9c946c4f276429c4d174584dbd1751fe548a0dcd94174d023cd566c"
+  },
+  {
+   "name": "art-nes.zip",
+   "kind": "art",
+   "shelf": "nes",
+   "size": 11853275,
+   "sha256": "1e50bdf139837e4e3be83f73b9c3cbf4dfd18489f58c6110974b07346b580065"
+  },
+  {
+   "name": "art-ports.zip",
+   "kind": "art",
+   "shelf": "ports",
+   "size": 3451135,
+   "sha256": "d23a5d3ff10d57d99013bd3d1c0594a228970600c846b483528e02f1cc66a6b7"
+  },
+  {
+   "name": "art-ps2.zip",
+   "kind": "art",
+   "shelf": "ps2",
+   "size": 32157299,
+   "sha256": "d5968b8c0faaf39d9d15359626b36b913f765b502664328f913fee1eb417b360"
+  },
+  {
+   "name": "art-ps3.zip",
+   "kind": "art",
+   "shelf": "ps3",
+   "size": 12543412,
+   "sha256": "2506be7949f082d20ee82b570354385d340f4cd70ef3856e01494e34f31d110a"
+  },
+  {
+   "name": "art-psx.zip",
+   "kind": "art",
+   "shelf": "psx",
+   "size": 25447604,
+   "sha256": "63305d7850bf2b58ac3a753f69ad74a8808c76bca12aa3424f2a79ce4523e02a"
+  },
+  {
+   "name": "art-scummvm.zip",
+   "kind": "art",
+   "shelf": "scummvm",
+   "size": 19641079,
+   "sha256": "859069e9553fa92b20cdf8ab8d32ee7abed3da1715c68666af3f23188a59baca"
+  },
+  {
+   "name": "art-snes.zip",
+   "kind": "art",
+   "shelf": "snes",
+   "size": 16552017,
+   "sha256": "1497f3740bdcbd8c2a859204f6636951a05868bc8f5fcdf56aacac71858d0d0d"
+  },
+  {
+   "name": "art-soh.zip",
+   "kind": "art",
+   "shelf": "soh",
+   "size": 1381139,
+   "sha256": "f11a6241c023b8cff00f9134529e0afb69c466435f3934aa288bba8bf036c5ee"
+  },
+  {
+   "name": "art-wii.zip",
+   "kind": "art",
+   "shelf": "wii",
+   "size": 69756607,
+   "sha256": "086ef4d6bce6ca72b6abffe2355ea545df3895c124b792e592b66f47fb2db058"
+  },
+  {
+   "name": "art-wiiu.zip",
+   "kind": "art",
+   "shelf": "wiiu",
+   "size": 32203745,
+   "sha256": "2ab6ed721b43f0b87ad9a369f5280c73d1182d1c0c92db96a139259865fbbe0c"
+  },
+  {
+   "name": "art-windows.zip",
+   "kind": "art",
+   "shelf": "windows",
+   "size": 9331512,
+   "sha256": "344088c1f8448fb0c48c1d97589e5ae361571c25ddc8cc4752b1658273b017b9"
+  },
+  {
+   "name": "art-xbox.zip",
+   "kind": "art",
+   "shelf": "xbox",
+   "size": 21684908,
+   "sha256": "747528ff7f138fde6a3a1f0d012bcd52aa97a7e504a0246c4b2c0e27d63049bd"
+  },
+  {
+   "name": "art-xbox360.zip",
+   "kind": "art",
+   "shelf": "xbox360",
+   "size": 21055748,
+   "sha256": "ce78641037e23f93c1d6e34b81a5d6be17c72af2a2fbccfbc24b624e3c049166"
+  },
+  {
+   "name": "info.zip",
+   "kind": "info",
+   "size": 890902,
+   "sha256": "b4f71c6f97cb581a8cf2e1c0f9596b324773eeca4166e1faa592e1da31b665c0"
+  },
+  {
+   "name": "theme.zip",
+   "kind": "theme",
+   "size": 26728665,
+   "sha256": "c2069590259387fc5d18044a8f802391acdb424366aa20faf2b36214f1f179b4"
+  },
+  {
+   "name": "splash.zip",
+   "kind": "splash",
+   "size": 103465604,
+   "sha256": "d5ebd2bde1be35958a3f0b03db33eed6fc0e113a812013b63ff1145c9feb0c86"
+  }
+ ],
+ "note": "Steven's RetroBat setup without any game files. Read by SetupPack.ps1."
+}
