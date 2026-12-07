@@ -2052,6 +2052,8 @@ function Start-SetupFlow {
         $pick = Show-Choice $WizardName "RetroBat is open.`n`nSetting up rewrites settings files that RetroBat rewrites again when it closes, so it has to be shut first." @('Close RetroBat', 'Stop')
         if ($pick -ne 'Close RetroBat') { Log 'setup: stopped, RetroBat left open'; Close-Splash; return }
         Close-RetroBat
+        # (2026-12-07) check it really closed: RetroBat rewrites every game list when it exits
+        if (Test-RetroBatRunning) { [void](Show-Choice $WizardName 'RetroBat is still open. Close it yourself, then run setup again.' @('OK')); Log 'setup: stopped, RetroBat would not close'; Close-Splash; return }
     }
 
     # --- 1a. a fresh install: Quick or Advanced, and the profile ----------

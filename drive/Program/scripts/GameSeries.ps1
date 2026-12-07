@@ -229,20 +229,22 @@ function Sync-GameSeries([string]$Root) {
                     if ($null -eq $nt -or [string]$nt.InnerText -ne $wantT) { if ($wantT -ne '') { Set-GsField $xml $node 'thumbnail' $wantT; $changed = $true } }
                 } catch { $res.Message = ('series pictures: ' + $s.Name + ': ' + $_.Exception.Message) }
             }
-            # (2026-12-07) hide the other versions; show again the ones this hid that left their series
+            # (2026-12-07) hide the other versions; show again the ones this hid that left their series.
+            # The record changes only once the game list is saved.
+            $hidAdd = @(); $hidDel = @()
             foreach ($k in @($wantHide.Keys)) {
                 if ($k.Split('|')[0] -ne $sh) { continue }
                 $g = $wantHide[$k]
                 $node = Get-GsGameNode $xml ($g.Substring($g.IndexOf('/') + 1))
                 if ($null -eq $node) { continue }
                 $hn = $node.SelectSingleNode('hidden')
-                if ($null -eq $hn -or ([string]$hn.InnerText).Trim() -ne 'true') { Set-GsField $xml $node 'hidden' 'true'; $changed = $true; $hid[$k] = $true; $hiddenN++ }
+                if ($null -eq $hn -or ([string]$hn.InnerText).Trim() -ne 'true') { Set-GsField $xml $node 'hidden' 'true'; $changed = $true; $hidAdd += $k; $hiddenN++ }
             }
             foreach ($k in @($hid.Keys)) {
                 if ($k.Split('|')[0] -ne $sh -or $wantHide.ContainsKey($k)) { continue }
                 $node = Get-GsGameNode $xml ($k.Substring($k.IndexOf('|') + 3))
                 if ($null -ne $node) { $hn = $node.SelectSingleNode('hidden'); if ($null -ne $hn) { [void]$node.RemoveChild($hn); $changed = $true; $shownN++ } }
-                $hid.Remove($k)
+                $hidDel += $k
             }
             if ($changed) {
                 $b = Join-Path $ws ('Backups\Archive\' + $sh + '-gamelist_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '_series')
@@ -253,6 +255,8 @@ function Sync-GameSeries([string]$Root) {
                 $w = [System.Xml.XmlWriter]::Create($list, $set)
                 try { $xml.Save($w) } finally { $w.Close() }
             }
+            foreach ($k in $hidAdd) { $hid[$k] = $true }
+            foreach ($k in $hidDel) { $hid.Remove($k) }
         } catch { $res.Message = ('series: ' + $sh + ' skipped: ' + $_.Exception.Message) }
     }
     try {

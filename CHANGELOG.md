@@ -2,7 +2,7 @@
 
 Newest first. Written for players: what you will notice.
 
-## 3.5.0 (2026-12-07) - Steven's whole setup, and Browser Games series
+## 3.5.1 (2026-12-07) - Steven's whole setup, and Browser Games series
 
 **A new setup looks like Steven's**
 - The first setup downloads the Setup Pack: pictures (box art, logos, screenshots, fanart) and info (names, descriptions, player counts, genres, series) for every game in Steven's setup, the Browser Games collection look, his console intro videos and his RetroBat start-up videos. No game files are in it.

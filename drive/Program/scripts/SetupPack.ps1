@@ -79,6 +79,7 @@ function Read-SpInstalled([string]$Ws) {
 function Write-SpInstalled([string]$Ws, $H) {
     $lines = @('; The Setup Pack files this drive has (SetupPack.ps1). Delete this file to get them all again.')
     foreach ($k in ($H.Keys | Sort-Object)) { $lines += ($k + ' = ' + $H[$k]) }
+    [void][System.IO.Directory]::CreateDirectory((Join-Path $Ws 'Settings'))
     [System.IO.File]::WriteAllLines((Join-Path $Ws 'Settings\setup-pack.txt'), [string[]]$lines)
 }
 
@@ -97,7 +98,7 @@ function Expand-SpZip([string]$Zip, [string]$Dest, [switch]$NewTime, [switch]$On
             $out = Join-Path $Dest $rel
             if ($OnlyMissing -and (Test-Path -LiteralPath $out)) { continue }
             $dir = Split-Path $out -Parent
-            if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+            if (-not (Test-Path -LiteralPath $dir)) { [void][System.IO.Directory]::CreateDirectory($dir) }
             [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e, $out, $true)
             if ($NewTime) { try { (Get-Item -LiteralPath $out).LastWriteTime = Get-Date } catch { } }
             $n++
@@ -110,7 +111,7 @@ function Expand-SpZip([string]$Zip, [string]$Dest, [switch]$NewTime, [switch]$On
 # His start-up video settings, written into retrobat.ini [SplashScreen] once.
 function Set-SpSplash([string]$Root, $Splash) {
     $ini = Join-Path $Root 'retrobat.ini'
-    if (-not (Test-Path -LiteralPath $ini) -or $null -eq $Splash) { return }
+    if (-not (Test-Path -LiteralPath $ini) -or $null -eq $Splash) { return $false }
     $lines = New-Object System.Collections.ArrayList
     [void]$lines.AddRange([string[]][System.IO.File]::ReadAllLines($ini))
     $want = @{}; foreach ($p in $Splash.PSObject.Properties) { $want[$p.Name] = [string]$p.Value }
@@ -124,8 +125,10 @@ function Set-SpSplash([string]$Root, $Splash) {
         if ($want.ContainsKey($k)) { $lines[$i] = ($k + '=' + $want[$k]); $done[$k] = $true }
     }
     if ($in -and $end -lt 0) { $end = $lines.Count }
-    if ($end -ge 0) { foreach ($k in $want.Keys) { if (-not $done.ContainsKey($k)) { $lines.Insert($end, ($k + '=' + $want[$k])); $end++ } } }
+    if ($end -lt 0) { return $false }   # no [SplashScreen] section: leave this RetroBat as it is
+    foreach ($k in $want.Keys) { if (-not $done.ContainsKey($k)) { $lines.Insert($end, ($k + '=' + $want[$k])); $end++ } }
     [System.IO.File]::WriteAllLines($ini, [string[]]$lines)
+    return $true
 }
 
 # Downloads and unpacks what is new. $OnStatus gets a line of text to show.
@@ -136,7 +139,7 @@ function Install-SetupPack([string]$Root, [string]$Ws, $OnStatus = $null) {
     try {
         $cache = Join-Path $Ws 'Cache\setup-pack'
         $pack = Join-Path $Ws 'SetupPack'
-        foreach ($d in @($cache, $pack)) { if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null } }
+        foreach ($d in @($cache, $pack)) { if (-not (Test-Path -LiteralPath $d)) { [void][System.IO.Directory]::CreateDirectory($d) } }
         & $say 'checking the setup pack'
         $pj = Join-Path $cache 'pack.json'
         Save-SpFile ($script:SpPackUrl + '?t=' + [DateTime]::UtcNow.Ticks) $pj
@@ -168,18 +171,21 @@ function Install-SetupPack([string]$Root, [string]$Ws, $OnStatus = $null) {
                     [void](Expand-SpZip $part $d)
                 }
                 'info'   {
-                    [void](Expand-SpZip $part (Join-Path $pack 'info-new'))
-                    $old = Join-Path $pack 'info'
-                    if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
-                    Rename-Item -LiteralPath (Join-Path $pack 'info-new') -NewName 'info'
+                    $new = Join-Path $pack 'info-new'; $old = Join-Path $pack 'info'; $gone = Join-Path $pack 'info-old'
+                    foreach ($x in @($new, $gone)) { if (Test-Path -LiteralPath $x) { [System.IO.Directory]::Delete($x, $true) } }
+                    [void](Expand-SpZip $part $new)
+                    # swap: the old one aside, the new one in, then the old one away
+                    if (Test-Path -LiteralPath $old) { [System.IO.Directory]::Move($old, $gone) }
+                    [System.IO.Directory]::Move($new, $old)
+                    if (Test-Path -LiteralPath $gone) { [System.IO.Directory]::Delete($gone, $true) }
                     # the browser-game shortcuts, on the Windows shelf if they are not there yet
                     $ws2 = Join-Path $pack 'info\windows'
                     if (Test-Path -LiteralPath $ws2) {
                         $shelf = Join-Path $Root 'roms\windows'
-                        if (-not (Test-Path -LiteralPath $shelf)) { New-Item -ItemType Directory -Path $shelf -Force | Out-Null }
+                        if (-not (Test-Path -LiteralPath $shelf)) { [void][System.IO.Directory]::CreateDirectory($shelf) }
                         foreach ($f in @(Get-ChildItem -LiteralPath $ws2 -File)) {
                             $to = Join-Path $shelf $f.Name
-                            if (-not (Test-Path -LiteralPath $to)) { Copy-Item -LiteralPath $f.FullName -Destination $to }
+                            if (-not (Test-Path -LiteralPath $to)) { [System.IO.File]::Copy($f.FullName, $to, $false) }
                         }
                     }
                 }
@@ -192,8 +198,7 @@ function Install-SetupPack([string]$Root, [string]$Ws, $OnStatus = $null) {
             $res.Got++
         }
         if (-not $have.ContainsKey('splash-settings') -and $null -ne $P.splash) {
-            Set-SpSplash $Root $P.splash
-            $have['splash-settings'] = [string]$P.version
+            if (Set-SpSplash $Root $P.splash) { $have['splash-settings'] = [string]$P.version }
             Write-SpInstalled $Ws $have
         }
         $res.Ok = $true
@@ -213,91 +218,117 @@ function Set-SpField($Xml, $Node, [string]$Tag, [string]$Value) {
 # that has not had them yet. Returns @{ Message; Games }.
 function Sync-SetupPack([string]$Root, [string]$Ws) {
     $res = @{ Message = ''; Games = 0 }
-    $pack = Join-Path $Ws 'SetupPack'
-    $infoDir = Join-Path $pack 'info'
-    # an empty RetroBat collection file for every collection the wizard fills (Browser Games)
     try {
-        $ci = Join-Path $Ws 'Settings\collections.ini'
-        $colDir = Join-Path $Root 'emulationstation\.emulationstation\collections'
-        if ((Test-Path -LiteralPath $ci) -and (Test-Path -LiteralPath (Split-Path $colDir -Parent))) {
-            foreach ($l in [System.IO.File]::ReadAllLines($ci)) {
-                if ($l.Trim() -match '^\[(.+)\]$') {
-                    if (-not (Test-Path -LiteralPath $colDir)) { New-Item -ItemType Directory -Path $colDir -Force | Out-Null }
-                    $cf = Join-Path $colDir ('custom-' + $Matches[1].Trim() + '.cfg')
-                    if (-not (Test-Path -LiteralPath $cf)) { [System.IO.File]::WriteAllText($cf, '', (Get-SpUtf8)) }
-                }
-            }
-        }
-    } catch { }
-    if (-not (Test-Path -LiteralPath $infoDir)) { $res.Message = 'no setup pack here'; return $res }
-    $recF = Join-Path $Ws 'Settings\setup-pack-applied.txt'
-    $rec = @{}
-    if (Test-Path -LiteralPath $recF) { foreach ($l in [System.IO.File]::ReadAllLines($recF)) { if ($l -ne '' -and -not $l.StartsWith(';')) { $rec[$l] = $true } } }
-    $newRec = 0; $pics = 0
-    foreach ($ix in @(Get-ChildItem -LiteralPath $infoDir -Filter '*.xml' -File)) {
-        $sh = $ix.BaseName
-        $shelf = Join-Path $Root ('roms\' + $sh)
-        if (-not (Test-Path -LiteralPath $shelf)) { continue }
+        $pack = Join-Path $Ws 'SetupPack'
+        $infoDir = Join-Path $pack 'info\info'    # info.zip holds info\<shelf>.xml and windows\*
+        # an empty RetroBat collection file for every collection the wizard fills (Browser Games)
         try {
-            $px = New-Object System.Xml.XmlDocument; $px.Load($ix.FullName)
-            $gl = Join-Path $shelf 'gamelist.xml'
-            $gx = New-Object System.Xml.XmlDocument
-            if (Test-Path -LiteralPath $gl) { $gx.Load($gl) } else { $gx.LoadXml('<?xml version="1.0"?><gameList />') }
-            $byPath = @{}
-            foreach ($g in @($gx.SelectNodes('/gameList/game'))) { $pn = $g.SelectSingleNode('path'); if ($null -ne $pn) { $byPath[([string]$pn.InnerText).Trim().ToLowerInvariant()] = $g } }
-            $changed = $false
-            foreach ($pg in @($px.SelectNodes('/gameList/game'))) {
-                $path = ([string]$pg.SelectSingleNode('path').InnerText).Trim()
-                $key = ($sh + '|' + $path).ToLowerInvariant()
-                if ($rec.ContainsKey($key)) { continue }
-                $rel = $path; if ($rel.StartsWith('./')) { $rel = $rel.Substring(2) }
-                if ($rel -eq '' -or $rel.Contains('..')) { continue }
-                if (-not (Test-Path -LiteralPath (Join-Path $shelf ($rel.Replace('/', '\'))))) { continue }   # not on this drive (yet)
-                $node = $byPath[$path.ToLowerInvariant()]
-                if ($null -eq $node) {
-                    $node = $gx.CreateElement('game'); [void]$gx.DocumentElement.AppendChild($node)
-                    Set-SpField $gx $node 'path' $path
-                }
-                foreach ($c in @($pg.ChildNodes)) {
-                    if ($c.NodeType -ne 'Element' -or $c.Name -eq 'path') { continue }
-                    $v = [string]$c.InnerText
-                    if ($script:SpArtFields -contains $c.Name) {
-                        $ar = $v; if ($ar.StartsWith('./')) { $ar = $ar.Substring(2) }
-                        if ($ar -eq '' -or $ar.Contains('..')) { continue }
-                        $src = Join-Path $pack ('art\' + $sh + '\' + $ar.Replace('/', '\'))
-                        $dst = Join-Path $shelf ($ar.Replace('/', '\'))
-                        if (Test-Path -LiteralPath $src) {
-                            $dd = Split-Path $dst -Parent
-                            if (-not (Test-Path -LiteralPath $dd)) { New-Item -ItemType Directory -Path $dd -Force | Out-Null }
-                            if (-not (Test-Path -LiteralPath $dst) -or (Get-Item -LiteralPath $dst).Length -ne (Get-Item -LiteralPath $src).Length) { Copy-Item -LiteralPath $src -Destination $dst -Force; $pics++ }
-                        }
-                        if (-not (Test-Path -LiteralPath $dst)) { continue }   # never point at a picture that is not here
+            $ci = Join-Path $Ws 'Settings\collections.ini'
+            $colDir = Join-Path $Root 'emulationstation\.emulationstation\collections'
+            if ((Test-Path -LiteralPath $ci) -and (Test-Path -LiteralPath (Join-Path $Root 'emulationstation'))) {
+                foreach ($l in [System.IO.File]::ReadAllLines($ci)) {
+                    if ($l.Trim() -match '^\[(.+)\]$') {
+                        [void][System.IO.Directory]::CreateDirectory($colDir)
+                        $cf = Join-Path $colDir ('custom-' + $Matches[1].Trim() + '.cfg')
+                        if (-not (Test-Path -LiteralPath $cf)) { [System.IO.File]::WriteAllText($cf, '', (Get-SpUtf8)) }
                     }
-                    Set-SpField $gx $node $c.Name $v
                 }
-                $rec[$key] = $true; $newRec++; $changed = $true
             }
-            if ($changed) {
-                if (Test-Path -LiteralPath $gl) {
-                    $b = Join-Path $Ws ('Backups\Archive\' + $sh + '-gamelist_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '_setuppack')
-                    New-Item -ItemType Directory -Path $b -Force | Out-Null
-                    Copy-Item -LiteralPath $gl -Destination (Join-Path $b 'gamelist.xml') -Force
-                }
-                $set = New-Object System.Xml.XmlWriterSettings
-                $set.Indent = $true; $set.IndentChars = "`t"; $set.Encoding = (Get-SpUtf8)
-                $w = [System.Xml.XmlWriter]::Create($gl, $set)
-                try { $gx.Save($w) } finally { $w.Close() }
-            }
-        }
-        catch { $res.Message = ('setup pack: ' + $sh + ' skipped: ' + $_.Exception.Message) }
-    }
-    if ($newRec -gt 0) {
-        try {
-            $lines = @('; Games that got Steven''s info and pictures from the Setup Pack (SetupPack.ps1). Each is done once.') + @($rec.Keys | Sort-Object)
-            [System.IO.File]::WriteAllLines($recF, [string[]]$lines)
         } catch { }
+        if (-not (Test-Path -LiteralPath $infoDir)) { $res.Message = ''; return $res }   # no pack on this drive (Steven's own)
+        $recF = Join-Path $Ws 'Settings\setup-pack-applied.txt'
+        $rec = @{}
+        try { if (Test-Path -LiteralPath $recF) { foreach ($l in [System.IO.File]::ReadAllLines($recF)) { if ($l -ne '' -and -not $l.StartsWith(';')) { $rec[$l] = $true } } } } catch { }
+        $norm = { param($p) (([string]$p).Trim() -replace '\\', '/' -replace '^\./', '').ToLowerInvariant() }
+        $newRec = 0; $pics = 0; $fails = @()
+        foreach ($ix in @(Get-ChildItem -LiteralPath $infoDir -File | Where-Object { $_.Extension -eq '.xml' })) {
+            $sh = $ix.BaseName
+            $shelf = Join-Path $Root ('roms\' + $sh)
+            if (-not (Test-Path -LiteralPath $shelf)) { continue }
+            try {
+                $px = New-Object System.Xml.XmlDocument
+                $fs = [System.IO.File]::OpenRead($ix.FullName); try { $px.Load($fs) } finally { $fs.Close() }
+                # only the games that are on this drive and not done yet
+                $todo = New-Object System.Collections.ArrayList
+                foreach ($pg in @($px.SelectNodes('/gameList/game'))) {
+                    $pn = $pg.SelectSingleNode('path'); if ($null -eq $pn) { continue }
+                    $path = ([string]$pn.InnerText).Trim()
+                    $key = ($sh + '|' + $path).ToLowerInvariant()
+                    if ($rec.ContainsKey($key)) { continue }
+                    $rel = (& $norm $path)
+                    if ($rel -eq '' -or ($rel -split '/') -contains '..') { continue }
+                    if (-not (Test-Path -LiteralPath (Join-Path $shelf ($path.Trim() -replace '^\./', '' -replace '/', '\')))) { continue }
+                    [void]$todo.Add(@{ Node = $pg; Path = $path; Key = $key; Rel = $rel })
+                }
+                if ($todo.Count -eq 0) { continue }
+                $gl = Join-Path $shelf 'gamelist.xml'
+                $gx = New-Object System.Xml.XmlDocument
+                if (Test-Path -LiteralPath $gl) { $fs = [System.IO.File]::OpenRead($gl); try { $gx.Load($fs) } finally { $fs.Close() } }
+                else { $gx.LoadXml('<?xml version="1.0"?><gameList />') }
+                if ($null -eq $gx.DocumentElement -or $gx.DocumentElement.Name -ne 'gameList') { throw 'its gamelist.xml is not a RetroBat game list' }
+                $byPath = @{}
+                foreach ($g in @($gx.SelectNodes('/gameList/game'))) { $pn = $g.SelectSingleNode('path'); if ($null -ne $pn) { $byPath[(& $norm $pn.InnerText)] = $g } }
+                $done = New-Object System.Collections.ArrayList
+                foreach ($t in $todo) {
+                    try {
+                        $node = $byPath[$t.Rel]
+                        if ($null -eq $node) {
+                            $node = $gx.CreateElement('game'); [void]$gx.DocumentElement.AppendChild($node)
+                            Set-SpField $gx $node 'path' $t.Path
+                            $byPath[$t.Rel] = $node
+                        }
+                        foreach ($c in @($t.Node.ChildNodes)) {
+                            if ($c.NodeType -ne 'Element' -or $c.Name -eq 'path') { continue }
+                            $v = [string]$c.InnerText
+                            if ($v.Trim() -eq '') { continue }
+                            if ($script:SpArtFields -contains $c.Name) {
+                                $ar = ($v.Trim() -replace '^\./', '' -replace '/', '\')
+                                if ($ar -eq '' -or ($ar -split '\\') -contains '..') { continue }
+                                $src = Join-Path $pack ('art\' + $sh + '\' + $ar)
+                                $dst = Join-Path $shelf $ar
+                                if (Test-Path -LiteralPath $src) {
+                                    [void][System.IO.Directory]::CreateDirectory((Split-Path $dst -Parent))
+                                    if (-not (Test-Path -LiteralPath $dst) -or (Get-Item -LiteralPath $dst).Length -ne (Get-Item -LiteralPath $src).Length) { [System.IO.File]::Copy($src, $dst, $true); $pics++ }
+                                }
+                                if (-not (Test-Path -LiteralPath $dst)) { continue }   # never point at a picture that is not here
+                            }
+                            Set-SpField $gx $node $c.Name $v
+                        }
+                        [void]$done.Add($t.Key)
+                    }
+                    catch { $fails += ($sh + ': one game skipped: ' + $_.Exception.Message) }
+                }
+                if ($done.Count -gt 0) {
+                    if (Test-Path -LiteralPath $gl) {
+                        $b = Join-Path $Ws ('Backups\Archive\' + $sh + '-gamelist_' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '_setuppack')
+                        [void][System.IO.Directory]::CreateDirectory($b)
+                        [System.IO.File]::Copy($gl, (Join-Path $b 'gamelist.xml'), $true)
+                    }
+                    # written to a new file first, then swapped in, so a failure never leaves half a game list
+                    $tmp = $gl + '.setuppack-tmp'
+                    $set = New-Object System.Xml.XmlWriterSettings
+                    $set.Indent = $true; $set.IndentChars = "`t"; $set.Encoding = (Get-SpUtf8)
+                    $w = [System.Xml.XmlWriter]::Create($tmp, $set)
+                    try { $gx.Save($w) } finally { $w.Close() }
+                    [System.IO.File]::Copy($tmp, $gl, $true)
+                    [System.IO.File]::Delete($tmp)
+                    # only now are these games done
+                    foreach ($k in $done) { $rec[$k] = $true }
+                    $newRec += $done.Count
+                }
+            }
+            catch { $fails += ($sh + ' skipped: ' + $_.Exception.Message) }
+        }
+        if ($newRec -gt 0) {
+            try {
+                $lines = @('; Games that got Steven''s info and pictures from the Setup Pack (SetupPack.ps1). Each is done once.') + @($rec.Keys | Sort-Object)
+                [System.IO.File]::WriteAllLines($recF, [string[]]$lines)
+            } catch { $fails += ('record: ' + $_.Exception.Message) }
+        }
+        $res.Games = $newRec
+        $res.Message = ('setup pack: {0} game(s) got info and pictures, {1} picture(s) copied' -f $newRec, $pics)
+        if ($fails.Count -gt 0) { $res.Message += ('; ' + ($fails -join '; ')) }
     }
-    $res.Games = $newRec
-    if ($res.Message -eq '') { $res.Message = ('setup pack: {0} game(s) got info and pictures, {1} picture(s) copied' -f $newRec, $pics) }
+    catch { $res.Message = ('setup pack: ' + $_.Exception.Message) }
     return $res
 }
