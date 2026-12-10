@@ -80,6 +80,61 @@ $script:UpdDefaultRepo   = 'Feirzen/retrobat-wizard'
 $script:UpdDefaultBranch = 'main'
 $script:UpdFetchOverride   = $null
 $script:UpdRunningOverride = $null
+$script:UpdKey = ''
+
+# ---------------------------------------------------------------------------
+#  REPO KEY (3.6, 2026-12-10)
+#  Gets the wizard ready for its GitHub repo to go private. When this setup
+#  has a friends key, downloads from Feirzen/retrobat-wizard (and only from
+#  it) carry the key. With no key, or when GitHub turns the key down, the
+#  download is tried the old way, so nothing changes while the repo is public.
+#  The key is never logged and never sent to any other address.
+# ---------------------------------------------------------------------------
+$script:UpdKeyPrefixes = @('https://raw.githubusercontent.com/Feirzen/retrobat-wizard/', 'https://github.com/Feirzen/retrobat-wizard/releases/download/')
+$script:UpdKeyOverride = $null   # tests only: the key to use instead of reading the drive
+
+function Get-UpdRepoKey([string]$Ws) {
+    if ($null -ne $script:UpdKeyOverride) { return [string]$script:UpdKeyOverride }
+    if ([string]::IsNullOrEmpty($Ws)) { return '' }
+    foreach ($rel in @(@('People', 'social', 'social-token.txt'), @('social', 'social-token.txt'))) {
+        $p = $Ws
+        foreach ($seg in $rel) { $p = [System.IO.Path]::Combine($p, $seg) }
+        if (-not (Test-Path -LiteralPath $p)) { continue }
+        $t = ''
+        try { $t = ([System.IO.File]::ReadAllText($p)).Trim() } catch { continue }
+        if ($t.StartsWith('rb1:')) {
+            try {
+                $rev = [System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($t.Substring(4)))
+                $arr = $rev.ToCharArray(); [array]::Reverse($arr); $t = -join $arr
+            } catch { continue }
+        }
+        if ($t -match '^(github_pat_|ghp_)[A-Za-z0-9_]+$') { return $t }
+    }
+    return ''
+}
+
+# True only for addresses in the wizard's own repo.
+function Test-UpdKeyUrl([string]$Url) {
+    if ([string]::IsNullOrEmpty($Url)) { return $false }
+    foreach ($pre in $script:UpdKeyPrefixes) {
+        if ($Url.StartsWith($pre, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    }
+    return $false
+}
+
+# The HTTP status of a failed web call (0 when there was no answer at all).
+function Get-UpdHttpCode($Err) {
+    try {
+        $ex = $Err
+        if ($ex -is [System.Management.Automation.ErrorRecord]) { $ex = $ex.Exception }
+        while ($null -ne $ex) {
+            if ($ex -is [System.Net.WebException] -and $null -ne $ex.Response) { return [int]$ex.Response.StatusCode }
+            if ($null -ne $ex.PSObject.Properties['Response'] -and $null -ne $ex.Response -and $null -ne $ex.Response.StatusCode) { return [int]$ex.Response.StatusCode }
+            $ex = $ex.InnerException
+        }
+    } catch { }
+    return 0
+}
 
 # ---------------------------------------------------------------------------
 #  Small helpers
@@ -207,6 +262,9 @@ function Get-UpdConfig([string]$Ws) {
     $repo   = if ($ini['repo'])   { $ini['repo'] }   else { $script:UpdDefaultRepo }
     $branch = if ($ini['branch']) { $ini['branch'] } else { $script:UpdDefaultBranch }
     $chan   = if ([string]$ini['channel'] -eq 'dev') { 'dev' } else { 'stable' }
+    # 3.6: every download this engine makes goes through Invoke-UpdFetch,
+    # which reads the key from here. Read once per config, never logged.
+    $script:UpdKey = Get-UpdRepoKey $Ws
     return @{ Repo = $repo; Branch = $branch; Channel = $chan
               Latest = $(if ($chan -eq 'dev') { 'latest-dev.ini' } else { 'latest.ini' }) }
 }
@@ -405,16 +463,29 @@ function Invoke-UpdFetch([string]$Url, [string]$OutFile) {
     } catch { }
     $oldPref = $ProgressPreference
     $ProgressPreference = 'SilentlyContinue'
+    $headers = @{ 'Cache-Control' = 'no-cache' }
+    # 3.6: the friends key goes along, but only to the wizard's own repo.
+    $useKey = ([string]$script:UpdKey -ne '') -and (Test-UpdKeyUrl $Url)
+    if ($useKey) { $headers['Authorization'] = 'token ' + [string]$script:UpdKey }
     try {
         # 2026-12-02: three tries with a short pause, so one hiccup on slow
         # Wi-Fi does not stop a download of many files.
         for ($try = 1; $try -le 3; $try++) {
             try {
                 Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing -TimeoutSec 120 `
-                    -Headers @{ 'Cache-Control' = 'no-cache' } -ErrorAction Stop
+                    -Headers $headers -ErrorAction Stop
                 break
             }
             catch {
+                # 3.6: GitHub turned the key down (an old or changed key):
+                # try again the old way, without it, before giving up.
+                $code = Get-UpdHttpCode $_
+                if ($useKey -and ($code -eq 401 -or $code -eq 403 -or $code -eq 404)) {
+                    $useKey = $false
+                    [void]$headers.Remove('Authorization')
+                    $try--
+                    continue
+                }
                 if ($try -ge 3) { throw }
                 Start-Sleep -Seconds (2 * $try)
             }

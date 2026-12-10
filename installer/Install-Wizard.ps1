@@ -73,14 +73,61 @@ function Note([string]$m) {
     finally { [System.Threading.Monitor]::Exit($RBI.LogLock) }
 }
 
+# 3.6 (2026-12-10): the friends key this installer carries, ready to send
+# to the wizard's own repo (and nowhere else), so installs keep working once
+# the repo is private. '' when there is none. Never logged.
+function Get-RbwKey {
+    $t = [string]$RBI.Token
+    if ($t -eq '' -or $t.StartsWith('@@')) { return '' }
+    if ($t.StartsWith('rb1:')) {
+        try {
+            $rev = [System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($t.Substring(4)))
+            $arr = $rev.ToCharArray(); [array]::Reverse($arr); $t = -join $arr
+        } catch { return '' }
+    }
+    if ($t -notmatch '^(github_pat_|ghp_)[A-Za-z0-9_]+$') { return '' }
+    return $t
+}
+function Test-RbwKeyUrl([string]$Url) {
+    return $Url.StartsWith('https://raw.githubusercontent.com/Feirzen/retrobat-wizard/', [StringComparison]::OrdinalIgnoreCase)
+}
+# The HTTP status of a failed download (0 when there was no answer at all).
+function Get-RbwHttpCode($Err) {
+    try {
+        $ex = $Err
+        if ($ex -is [System.Management.Automation.ErrorRecord]) { $ex = $ex.Exception }
+        while ($null -ne $ex) {
+            if ($ex -is [System.Net.WebException] -and $null -ne $ex.Response) { return [int]$ex.Response.StatusCode }
+            $ex = $ex.InnerException
+        }
+    } catch { }
+    return 0
+}
+
 # One download, with its progress on bar $Bar between $From and $To.
+# 3.6: from the wizard's own repo it goes with the friends key; if GitHub turns
+# the key down, it is tried once more the old way.
 function Get-Download([string]$Url, [string]$Out, [int]$Bar, [long]$Guess, [double]$From, [double]$To, [string]$What) {
+    $key = $(if (Test-RbwKeyUrl $Url) { Get-RbwKey } else { '' })
+    if ($key -ne '') {
+        try { return (Get-DownloadOnce $Url $Out $Bar $Guess $From $To $What $key) }
+        catch {
+            if ($RBI.Cancel) { throw }
+            $code = Get-RbwHttpCode $_
+            if ($code -ne 401 -and $code -ne 403 -and $code -ne 404) { throw }
+        }
+    }
+    return (Get-DownloadOnce $Url $Out $Bar $Guess $From $To $What '')
+}
+
+function Get-DownloadOnce([string]$Url, [string]$Out, [int]$Bar, [long]$Guess, [double]$From, [double]$To, [string]$What, [string]$Key) {
     $part = $Out + '.part'
     $req = [System.Net.HttpWebRequest]::Create($Url)
     $req.UserAgent = 'RetroBat-Wizard-Installer'
     $req.Timeout = 60000
     $req.ReadWriteTimeout = 120000
     $req.Headers.Add('Cache-Control', 'no-cache')
+    if ($Key -ne '') { $req.Headers.Add('Authorization', ('token ' + $Key)) }
     $resp = $req.GetResponse()
     $in = $null; $fs = $null; $done = [long]0
     $exact = ($resp.ContentLength -gt 0)
@@ -162,7 +209,19 @@ try {
     $wc = New-Object System.Net.WebClient
     $wc.Headers.Add('User-Agent', 'RetroBat-Wizard-Installer')
     $wc.Headers.Add('Cache-Control', 'no-cache')
-    $latest = $wc.DownloadString(('{0}/{1}/main/latest.ini?t={2}' -f $RBI.RawBase, $RBI.Repo, [DateTime]::UtcNow.Ticks))
+    $latestUrl = ('{0}/{1}/main/latest.ini?t={2}' -f $RBI.RawBase, $RBI.Repo, [DateTime]::UtcNow.Ticks)
+    $latest = $null
+    $rbwKey = $(if (Test-RbwKeyUrl $latestUrl) { Get-RbwKey } else { '' })
+    if ($rbwKey -ne '') {
+        # 3.6: with the friends key first; turned down, then the old way.
+        $wk = New-Object System.Net.WebClient
+        $wk.Headers.Add('User-Agent', 'RetroBat-Wizard-Installer')
+        $wk.Headers.Add('Cache-Control', 'no-cache')
+        $wk.Headers.Add('Authorization', ('token ' + $rbwKey))
+        try { $latest = $wk.DownloadString($latestUrl) }
+        catch { $c = Get-RbwHttpCode $_; if ($c -ne 401 -and $c -ne 403 -and $c -ne 404) { throw } }
+    }
+    if ($null -eq $latest) { $latest = $wc.DownloadString($latestUrl) }
     $ver = ''; $tag = ''
     foreach ($l in ($latest -split "`r?`n")) {
         if ($l -match '^\s*version\s*=\s*(\S+)') { $ver = $Matches[1] }
@@ -195,6 +254,10 @@ try {
     Move-Item -LiteralPath $tmpEngine -Destination $engine -Force
     Note ('install: into {0} ({1} layout)' -f $ws, $(if ($newLayout) { '3.2 rooms' } else { 'old' }))
     . $engine
+    # 3.6: the engine's own downloads use this installer's friends key too
+    # (the key file is only written to the drive further down).
+    $rbwKey = Get-RbwKey
+    if ($rbwKey -ne '' -and $null -ne (Get-Variable -Name UpdKeyOverride -Scope Script -ErrorAction SilentlyContinue)) { $script:UpdKeyOverride = $rbwKey }
     if ($RBI.RawBase -ne 'https://raw.githubusercontent.com') {
         # tests only: the engine's own downloads go to the test server too
         $script:UpdFetchOverride = { param($Url, $OutFile) (New-Object System.Net.WebClient).DownloadFile($Url.Replace('https://raw.githubusercontent.com', $RBI.RawBase), $OutFile) }
