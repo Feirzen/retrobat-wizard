@@ -42,6 +42,59 @@
 
 $script:LibRepo  = 'Feirzen/retrobat-wizard'
 $script:LibFetchOverride = $null
+
+# ---------------------------------------------------------------------------
+#  REPO KEY (3.6, 2026-12-10)
+#  Gets the wizard ready for its GitHub repo to go private. When this setup
+#  has a friends key, downloads from Feirzen/retrobat-wizard (and only from
+#  it) carry the key. With no key, or when GitHub turns the key down, the
+#  download is tried the old way, so nothing changes while the repo is public.
+#  The key is never logged and never sent to any other address.
+# ---------------------------------------------------------------------------
+$script:LibKeyPrefixes = @('https://raw.githubusercontent.com/Feirzen/retrobat-wizard/', 'https://github.com/Feirzen/retrobat-wizard/releases/download/')
+$script:LibKeyOverride = $null   # tests only: the key to use instead of reading the drive
+
+function Get-LibRepoKey([string]$Ws) {
+    if ($null -ne $script:LibKeyOverride) { return [string]$script:LibKeyOverride }
+    if ([string]::IsNullOrEmpty($Ws)) { return '' }
+    foreach ($rel in @('People\social\social-token.txt', 'social\social-token.txt')) {
+        $p = Join-Path $Ws $rel
+        if (-not (Test-Path -LiteralPath $p)) { continue }
+        $t = ''
+        try { $t = ([System.IO.File]::ReadAllText($p)).Trim() } catch { continue }
+        if ($t.StartsWith('rb1:')) {
+            try {
+                $rev = [System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($t.Substring(4)))
+                $arr = $rev.ToCharArray(); [array]::Reverse($arr); $t = -join $arr
+            } catch { continue }
+        }
+        if ($t -match '^(github_pat_|ghp_)[A-Za-z0-9_]+$') { return $t }
+    }
+    return ''
+}
+
+# True only for addresses in the wizard's own repo.
+function Test-LibKeyUrl([string]$Url) {
+    if ([string]::IsNullOrEmpty($Url)) { return $false }
+    foreach ($pre in $script:LibKeyPrefixes) {
+        if ($Url.StartsWith($pre, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    }
+    return $false
+}
+
+# The HTTP status of a failed web call (0 when there was no answer at all).
+function Get-LibHttpCode($Err) {
+    try {
+        $ex = $Err
+        if ($ex -is [System.Management.Automation.ErrorRecord]) { $ex = $ex.Exception }
+        while ($null -ne $ex) {
+            if ($ex -is [System.Net.WebException] -and $null -ne $ex.Response) { return [int]$ex.Response.StatusCode }
+            if ($null -ne $ex.PSObject.Properties['Response'] -and $null -ne $ex.Response -and $null -ne $ex.Response.StatusCode) { return [int]$ex.Response.StatusCode }
+            $ex = $ex.InnerException
+        }
+    } catch { }
+    return 0
+}
 # Where SocialEngine.ps1 is, for the friends key that private files need.
 # Taken when this file is dot-sourced; inside a function it can be wrong.
 $script:LibScriptsDir = $PSScriptRoot
@@ -207,8 +260,40 @@ function Invoke-LibFetch([string]$Url, [string]$OutFile, [string]$Ws = '', $Prog
         return
     }
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
-    if ($Url -like 'private:*') { Get-LibPrivateFile $Ws $Url.Substring(8) $OutFile $Progress }
-    else { Save-LibStream $Url $OutFile $null $Progress }
+    if ($Url -like 'private:*') { Get-LibPrivateFile $Ws $Url.Substring(8) $OutFile $Progress; return }
+    # 3.6: files from the wizard's own repo go with the friends key, so they
+    # keep working once the repo is private. Anything goes wrong with the key:
+    # the old way, as before.
+    $key = $(if (Test-LibKeyUrl $Url) { Get-LibRepoKey $Ws } else { '' })
+    if ($key -ne '') {
+        $startBytes = $(if ($null -ne $Progress) { [long]$Progress.Bytes } else { [long]0 })
+        try {
+            if ($Url -match '^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/?#]+)') {
+                Get-LibReleaseFile $key $Matches[1] ([Uri]::UnescapeDataString($Matches[2])) ([Uri]::UnescapeDataString($Matches[3])) $OutFile $Progress
+            }
+            else { Save-LibStream $Url $OutFile @{ Authorization = ('token ' + $key) } $Progress }
+            return
+        }
+        catch {
+            if ($null -ne $Progress) { $Progress.Bytes = $startBytes }
+            try { if (Test-Path -LiteralPath $OutFile) { Remove-Item -LiteralPath $OutFile -Force } } catch { }
+        }
+    }
+    Save-LibStream $Url $OutFile $null $Progress
+}
+
+# 3.6: one file from a release of the wizard's own repo, through GitHub's API
+# with the friends key (a private repo's download links don't take a key).
+# Throws when it cannot; Invoke-LibFetch then tries the plain link.
+function Get-LibReleaseFile([string]$Key, [string]$Repo, [string]$Tag, [string]$Name, [string]$OutFile, $Progress = $null) {
+    $h = @{ Authorization = "Bearer $Key"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+    $rel = Invoke-WebRequest -Uri ('https://api.github.com/repos/{0}/releases/tags/{1}' -f $Repo, [Uri]::EscapeDataString($Tag)) -Headers $h -UseBasicParsing -TimeoutSec 60 -ErrorAction Stop
+    $c = $rel.Content
+    if ($c -is [byte[]]) { $c = [System.Text.Encoding]::UTF8.GetString($c) }
+    $asset = @((([string]$c) | ConvertFrom-Json).assets | Where-Object { $null -ne $_ -and [string]$_.name -eq $Name })
+    if ($asset.Count -eq 0) { throw 'that file is not on the release' }
+    $h.Accept = 'application/octet-stream'
+    Save-LibStream ([string]$asset[0].url) $OutFile $h $Progress
 }
 
 # Downloads $Url into $OutFile a quarter megabyte at a time, adding each
@@ -290,7 +375,7 @@ function Get-LibCatalog([string]$Ws, [bool]$FetchArt = $true) {
     $tmp = $cache + '.new'
     $url = 'https://raw.githubusercontent.com/{0}/main/library/library.json?t={1}' -f $script:LibRepo, [DateTime]::UtcNow.Ticks
     try {
-        Invoke-LibFetch $url $tmp
+        Invoke-LibFetch $url $tmp $Ws
         $null = [System.IO.File]::ReadAllText($tmp) | ConvertFrom-Json
         Copy-Item -LiteralPath $tmp -Destination $cache -Force
         Remove-Item -LiteralPath $tmp -Force
@@ -381,7 +466,7 @@ function Get-LibCatalog([string]$Ws, [bool]$FetchArt = $true) {
             elseif (-not $fresh -and -not $res.FromCache) {
                 $part = $local + '.part'
                 try {
-                    Invoke-LibFetch ('https://raw.githubusercontent.com/{0}/main/{1}?t={2}' -f $script:LibRepo, $gm.ArtRel, [DateTime]::UtcNow.Ticks) $part
+                    Invoke-LibFetch ('https://raw.githubusercontent.com/{0}/main/{1}?t={2}' -f $script:LibRepo, $gm.ArtRel, [DateTime]::UtcNow.Ticks) $part $Ws
                     if ((Get-Item -LiteralPath $part).Length -gt 0 -and (Get-Item -LiteralPath $part).Length -le 3MB) { Move-Item -LiteralPath $part -Destination $local -Force }
                 } catch { }
                 if (Test-Path -LiteralPath $part) { Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue }
@@ -417,12 +502,34 @@ function Update-LibArt([string]$Ws, $Items) {
     $client = New-Object System.Net.Http.HttpClient
     $client.Timeout = [TimeSpan]::FromSeconds(45)
     [void]$client.DefaultRequestHeaders.UserAgent.TryParseAdd('RetroBat-Wizard')
+    # 3.6: a second client that carries the friends key, for the wizard's own
+    # repo. A picture it can't get is asked for again by the plain client.
+    $keyed = $null
+    $key = $(if (Test-LibKeyUrl ('https://raw.githubusercontent.com/{0}/' -f $script:LibRepo)) { Get-LibRepoKey $Ws } else { '' })
+    if ($key -ne '') {
+        $keyed = New-Object System.Net.Http.HttpClient
+        $keyed.Timeout = [TimeSpan]::FromSeconds(45)
+        [void]$keyed.DefaultRequestHeaders.UserAgent.TryParseAdd('RetroBat-Wizard')
+        $keyed.DefaultRequestHeaders.Authorization = New-Object System.Net.Http.Headers.AuthenticationHeaderValue('token', $key)
+    }
     $got = 0
     try {
         for ($i = 0; $i -lt $list.Count; $i += 8) {
             $batch = @($list[$i..([Math]::Min($i + 7, $list.Count - 1))])
-            $tasks = @($batch | ForEach-Object { $client.GetByteArrayAsync(('https://raw.githubusercontent.com/{0}/main/{1}?t={2}' -f $script:LibRepo, $_.Rel, [DateTime]::UtcNow.Ticks)) })
+            $urls = @($batch | ForEach-Object { 'https://raw.githubusercontent.com/{0}/main/{1}?t={2}' -f $script:LibRepo, $_.Rel, [DateTime]::UtcNow.Ticks })
+            $first = $(if ($null -ne $keyed) { $keyed } else { $client })
+            $tasks = @($urls | ForEach-Object { $first.GetByteArrayAsync($_) })
             try { [void][System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]$tasks, 60000) } catch { }
+            if ($null -ne $keyed) {
+                $again = @()
+                for ($k = 0; $k -lt $batch.Count; $k++) { if ($tasks[$k].Status -ne 'RanToCompletion') { $again += $k } }
+                if ($again.Count -gt 0) {
+                    $retry = @{}
+                    foreach ($k in $again) { $retry[$k] = $client.GetByteArrayAsync($urls[$k]) }
+                    try { [void][System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]@($retry.Values), 60000) } catch { }
+                    foreach ($k in $again) { $tasks[$k] = $retry[$k] }
+                }
+            }
             for ($k = 0; $k -lt $batch.Count; $k++) {
                 $t = $tasks[$k]
                 if ($t.Status -ne 'RanToCompletion') { continue }
@@ -437,7 +544,7 @@ function Update-LibArt([string]$Ws, $Items) {
             }
         }
     }
-    finally { $client.Dispose() }
+    finally { $client.Dispose(); if ($null -ne $keyed) { $keyed.Dispose() } }
     return $got
 }
 

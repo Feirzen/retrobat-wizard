@@ -41,13 +41,98 @@ $script:SpPackUrl = 'https://raw.githubusercontent.com/Feirzen/retrobat-wizard/m
 $script:SpFileUrl = 'https://github.com/Feirzen/retrobat-wizard/releases/download/setup-pack/'
 $script:SpArtFields = @('image', 'thumbnail', 'marquee', 'fanart')
 
+# ---------------------------------------------------------------------------
+#  REPO KEY (3.6, 2026-12-10)
+#  Gets the wizard ready for its GitHub repo to go private. When this setup
+#  has a friends key, downloads from Feirzen/retrobat-wizard (and only from
+#  it) carry the key. With no key, or when GitHub turns the key down, the
+#  download is tried the old way, so nothing changes while the repo is public.
+#  The key is never logged and never sent to any other address.
+# ---------------------------------------------------------------------------
+$script:SpKeyPrefixes = @('https://raw.githubusercontent.com/Feirzen/retrobat-wizard/', 'https://github.com/Feirzen/retrobat-wizard/releases/download/')
+$script:SpKeyOverride = $null   # tests only: the key to use instead of reading the drive
+
+function Get-SpRepoKey([string]$Ws) {
+    if ($null -ne $script:SpKeyOverride) { return [string]$script:SpKeyOverride }
+    if ([string]::IsNullOrEmpty($Ws)) { return '' }
+    foreach ($rel in @('People\social\social-token.txt', 'social\social-token.txt')) {
+        $p = Join-Path $Ws $rel
+        if (-not (Test-Path -LiteralPath $p)) { continue }
+        $t = ''
+        try { $t = ([System.IO.File]::ReadAllText($p)).Trim() } catch { continue }
+        if ($t.StartsWith('rb1:')) {
+            try {
+                $rev = [System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($t.Substring(4)))
+                $arr = $rev.ToCharArray(); [array]::Reverse($arr); $t = -join $arr
+            } catch { continue }
+        }
+        if ($t -match '^(github_pat_|ghp_)[A-Za-z0-9_]+$') { return $t }
+    }
+    return ''
+}
+
+# True only for addresses in the wizard's own repo.
+function Test-SpKeyUrl([string]$Url) {
+    if ([string]::IsNullOrEmpty($Url)) { return $false }
+    foreach ($pre in $script:SpKeyPrefixes) {
+        if ($Url.StartsWith($pre, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    }
+    return $false
+}
+
+# The HTTP status of a failed web call (0 when there was no answer at all).
+function Get-SpHttpCode($Err) {
+    try {
+        $ex = $Err
+        if ($ex -is [System.Management.Automation.ErrorRecord]) { $ex = $ex.Exception }
+        while ($null -ne $ex) {
+            if ($ex -is [System.Net.WebException] -and $null -ne $ex.Response) { return [int]$ex.Response.StatusCode }
+            if ($null -ne $ex.PSObject.Properties['Response'] -and $null -ne $ex.Response -and $null -ne $ex.Response.StatusCode) { return [int]$ex.Response.StatusCode }
+            $ex = $ex.InnerException
+        }
+    } catch { }
+    return 0
+}
+
 function Get-SpUtf8 { return (New-Object System.Text.UTF8Encoding($false)) }
 
-function Save-SpFile([string]$Url, [string]$OutFile, $OnBytes = $null) {
+# 3.6: $Ws lets it find the friends key. Files from the wizard's own repo go
+# with the key (release files through GitHub's API, since a private repo's
+# download links don't take a key); if that fails, the plain link as before.
+function Save-SpFile([string]$Url, [string]$OutFile, $OnBytes = $null, [string]$Ws = '') {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
+    $key = $(if (Test-SpKeyUrl $Url) { Get-SpRepoKey $Ws } else { '' })
+    if ($key -ne '') {
+        try {
+            if ($Url -match '^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/?#]+)') {
+                $name = [Uri]::UnescapeDataString($Matches[3])
+                $h = @{ Authorization = "Bearer $key"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+                $rel = Invoke-WebRequest -Uri ('https://api.github.com/repos/{0}/releases/tags/{1}' -f $Matches[1], $Matches[2]) -Headers $h -UseBasicParsing -TimeoutSec 60 -ErrorAction Stop
+                $c = $rel.Content
+                if ($c -is [byte[]]) { $c = [System.Text.Encoding]::UTF8.GetString($c) }
+                $asset = @((([string]$c) | ConvertFrom-Json).assets | Where-Object { $null -ne $_ -and [string]$_.name -eq $name })
+                if ($asset.Count -eq 0) { throw 'not on the release' }
+                $h.Accept = 'application/octet-stream'
+                Save-SpStream ([string]$asset[0].url) $OutFile $OnBytes $h
+            }
+            else { Save-SpStream $Url $OutFile $OnBytes @{ Authorization = ('token ' + $key) } }
+            return
+        }
+        catch { try { if (Test-Path -LiteralPath $OutFile) { Remove-Item -LiteralPath $OutFile -Force } } catch { } }
+    }
+    Save-SpStream $Url $OutFile $OnBytes $null
+}
+
+function Save-SpStream([string]$Url, [string]$OutFile, $OnBytes = $null, $Headers = $null) {
     $req = [System.Net.HttpWebRequest]::Create($Url)
     $req.UserAgent = 'RetroBat-Wizard'; $req.AllowAutoRedirect = $true
     $req.Timeout = 60000; $req.ReadWriteTimeout = 120000
+    if ($null -ne $Headers) {
+        foreach ($k in @($Headers.Keys)) {
+            if ([string]$k -eq 'Accept') { $req.Accept = [string]$Headers[$k] }
+            else { $req.Headers[[string]$k] = [string]$Headers[$k] }
+        }
+    }
     $resp = $req.GetResponse()
     try {
         $in = $resp.GetResponseStream(); $out = [System.IO.File]::Create($OutFile)
@@ -142,7 +227,7 @@ function Install-SetupPack([string]$Root, [string]$Ws, $OnStatus = $null) {
         foreach ($d in @($cache, $pack)) { if (-not (Test-Path -LiteralPath $d)) { [void][System.IO.Directory]::CreateDirectory($d) } }
         & $say 'checking the setup pack'
         $pj = Join-Path $cache 'pack.json'
-        Save-SpFile ($script:SpPackUrl + '?t=' + [DateTime]::UtcNow.Ticks) $pj
+        Save-SpFile ($script:SpPackUrl + '?t=' + [DateTime]::UtcNow.Ticks) $pj $null $Ws
         $P = [System.IO.File]::ReadAllText($pj) | ConvertFrom-Json
         $have = Read-SpInstalled $Ws
         $todo = @($P.assets | Where-Object { [string]$have[[string]$_.name] -ne [string]$_.sha256 })
@@ -158,7 +243,7 @@ function Install-SetupPack([string]$Root, [string]$Ws, $OnStatus = $null) {
             $ok = $false
             for ($try = 1; $try -le 3 -and -not $ok; $try++) {
                 try {
-                    Save-SpFile ($script:SpFileUrl + [Uri]::EscapeDataString($name)) $part $mb
+                    Save-SpFile ($script:SpFileUrl + [Uri]::EscapeDataString($name)) $part $mb $Ws
                     if ((Get-Item -LiteralPath $part).Length -eq [long]$a.size -and (Get-SpSha $part) -eq [string]$a.sha256) { $ok = $true }
                 } catch { }
             }

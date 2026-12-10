@@ -2,6 +2,14 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.6.0 (not released yet) - ready for a private repo
+
+Nothing you will notice. Setups with a friends key now send it along when they
+download from the wizard's own GitHub repo (updates, the online library list and
+pictures, library games, the Setup Pack, and new installs), and only there. If
+GitHub turns the key down, the download is tried the old way. This lets the repo
+go private later without breaking anyone's updates.
+
 ## 3.5.1 (2026-12-07) - Steven's whole setup, and Browser Games series
 
 **A new setup looks like Steven's**

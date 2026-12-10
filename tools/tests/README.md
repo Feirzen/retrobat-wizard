@@ -27,3 +27,4 @@ es_systems.cfg, Dolphin.ini).
 | test-family.ps1 | Family-friendly filter (loose name matching, hide and show again, hand-hidden games left alone) | 30 |
 | test-keylayouts.ps1 | Keyboard game layouts (game default plus each person's own) | 12 |
 | test-libdupes.ps1 | No game listed twice: renamed republish replaces, same file name but different game kept, tidy after a queue | 13 |
+| test-repokey.ps1 | Repo key (3.6): own-repo downloads carry the friends key, other addresses never do, a turned-down key falls back to the old way | 65 |
