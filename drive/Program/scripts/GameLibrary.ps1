@@ -57,8 +57,9 @@ $script:LibKeyOverride = $null   # tests only: the key to use instead of reading
 function Get-LibRepoKey([string]$Ws) {
     if ($null -ne $script:LibKeyOverride) { return [string]$script:LibKeyOverride }
     if ([string]::IsNullOrEmpty($Ws)) { return '' }
-    foreach ($rel in @('People\social\social-token.txt', 'social\social-token.txt')) {
-        $p = Join-Path $Ws $rel
+    foreach ($rel in @(@('People', 'social', 'social-token.txt'), @('social', 'social-token.txt'))) {
+        $p = $Ws
+        foreach ($seg in $rel) { $p = [System.IO.Path]::Combine($p, $seg) }
         if (-not (Test-Path -LiteralPath $p)) { continue }
         $t = ''
         try { $t = ([System.IO.File]::ReadAllText($p)).Trim() } catch { continue }
