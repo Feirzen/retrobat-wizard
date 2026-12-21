@@ -162,13 +162,13 @@ try {
             if ($l2.Keys -ne '' -or $l2.Stick -eq 'arrows') {
                 $script:infoLines += ($what + ', but your controller is set up for it:')
                 $script:infoLines += (Format-KlLayout $l2) + $(if ($l2.From -eq 'mine') { '   (your own layout)' } else { '' })
-                $script:infoLines += 'Need the mouse too? Push in the left stick; push it in again to go back to the keys.'
+                $script:infoLines += 'Need the mouse too? Push in both sticks together; do it again to go back to the keys.'
             }
             elseif ($System -eq 'scummvm') {
                 $script:infoLines += ($what + ', but your controller works as one: the left stick moves the pointer, A clicks, B is the right click.')
             }
             else {
-                $script:infoLines += ($what + ', but your controller works as the mouse: push in the left stick to switch it on (the stick moves the pointer, A clicks), and again to switch it off.')
+                $script:infoLines += ($what + ', but your controller works as the mouse: push in both sticks together to switch it on (the left stick moves the pointer, A clicks), and again to switch it off.')
             }
             $script:infoLines += 'X: change which key each button presses.     Y: do not show this again for this game.'
         }
@@ -182,7 +182,7 @@ try {
         }
         else {
             $script:infoLines += "This game also needs the GamePad's touch screen. It opens in its own window; a second monitor makes that easiest."
-            $script:infoLines += 'To tap it: push in the left stick, then the right stick moves the pointer and pushing the right stick in taps. Push in the left stick again to go back to playing.'
+            $script:infoLines += 'To tap it: push in both sticks together, then the right stick moves the pointer and pushing the right stick in taps. Push in both sticks again to go back to playing.'
             if ($kind -eq 'touch-extras-wiimote') { $script:infoLines += 'Players 2 to 4 use controllers too; the game sees them as sideways Wii Remotes.' }
         }
         if ($note -ne '') { $script:infoLines += $note }

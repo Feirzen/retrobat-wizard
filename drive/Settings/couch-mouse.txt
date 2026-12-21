@@ -3,8 +3,9 @@
 ; ===========================================================================
 ;  While one of these is running, the controller drives the mouse: left
 ;  stick moves it, A clicks, B right-clicks, right stick scrolls, D-pad is
-;  the arrow keys, X is Space, Y is Enter. pushing in the left stick switches
-;  it off and on during a game. SELECT + START still quits.
+;  the arrow keys, X is Space, Y is Enter. Pushing in BOTH sticks
+;  together (L3 + R3) switches it off and on during a game, never one
+;  alone. SELECT + START still quits.
 ;
 ;  One console per line, named like its folder in roms\. A line with a dot
 ;  in it is ONE GAME by its file name instead (handy for a shortcut on the
@@ -21,13 +22,14 @@
 ;  wiiu-touch (added 2026-10-13) is special: Wii U games that need the
 ;  GamePad's touch screen (Paper Mario Color Splash, LEGO City...) get the
 ;  couch mouse switched OFF to start, so the controller plays the game.
-;  Push in the left stick to turn it on and tap the GamePad window, again to go back.
+;  Push in both sticks to turn it on, then the right stick moves the pointer
+;  and pushing it in taps the GamePad window. Both sticks again to go back.
 ; ===========================================================================
 flash
 wiiu-touch
 ;
 ;  STEAM AND JACKBOX (added 2026-11-22) are real controller games, so the
-;  couch mouse there is switched with BOTH sticks pushed in (L3 + R3).
+;  couch mouse there is switched with both sticks too.
 ;  jackbox starts with the mouse ON (the Megapicker needs it), steam starts
 ;  OFF. When Ruby's Doghouse is running it handles these itself.
 ;

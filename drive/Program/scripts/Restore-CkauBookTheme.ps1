@@ -52,6 +52,7 @@ $Collections = [ordered]@{
     'Zelda'   = '3a694a'
     'Pokemon' = 'd9c88c'
     'Browser Games' = '0f5e5a'
+    '5+ Players' = 'b5472a'
 }
 
 # --- Paths -----------------------------------------------------------------

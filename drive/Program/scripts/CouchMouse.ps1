@@ -19,14 +19,14 @@
         D-pad            arrow keys
         X                Space
         Y                Enter
-        L3 (stick in)    switch the couch mouse off and on, for a game that
-                         understands the controller by itself
+        both sticks in   (L3 + R3 together) switch the couch mouse off and
+                         on. Never L3 alone (2026-12-21): real games use L3.
 
     WII U GAMEPAD-SCREEN GAMES (2026-10-14). Windows cannot hide the
     controller from Cemu, so a mouse on the left stick and A also walked the
     character and pressed the game's B. In these games the mouse lives on
     buttons the game does not use: the RIGHT stick moves the pointer and
-    pushing the right stick in (R3) taps. L3 still turns it on and off.
+    pushing the right stick in (R3) taps. Both sticks turn it on and off.
 
     KEYBOARD GAMES (2026-10-14). A game's section in flash-games.ini or
     browser-games.ini can give the controller keyboard keys:
@@ -34,7 +34,8 @@
         stick = arrows                the left stick sends the arrow keys
     Buttons: A B X Y LB RB LT RT Up Down Left Right. Keys: a letter, a
     number, Space Enter Shift Ctrl Tab Esc Backspace Up Down Left Right, F1-F12.
-    Such a game starts in its keyboard layout; L3 swaps to the mouse and back.
+    Such a game starts in its keyboard layout; both sticks pushed in swap to
+    the mouse and back.
         SELECT + START   still RetroBat's own "quit the game"
 
     THE KEYBOARD (2026-11-22). Press START on its own for an on-screen
@@ -46,7 +47,7 @@
 
     STEAM AND JACKBOX (2026-11-22). 'steam' and 'jackbox' in couch-mouse.txt
     give those shelves a couch mouse too, switched with BOTH sticks pushed in
-    (L3 + R3), because real games use L3. Jackbox starts ON (the Megapicker
+    (L3 + R3) like everywhere else. Jackbox starts ON (the Megapicker
     needs a mouse), Steam starts OFF until both sticks are pushed. When Ruby's
     Doghouse is running it already has a couch mouse for these, so this one
     steps aside and the two never fight. (2026-11-30: that now goes for
@@ -109,7 +110,7 @@ $script:CmGamePath = ''
 # 2026-10-13: Wii U games that need the GamePad's touch screen open it in a
 # second window that you click. 'wiiu-touch' in couch-mouse.txt gives those
 # games the couch mouse in STANDBY: it starts OFF, so the controller plays the
-# game as normal, and L3 switches it on to tap the GamePad window, then off
+# game as normal, and both sticks switch it on to tap the GamePad window, then off
 # again. Which games: controllers.ini kinds pro-touch and touch-extras-wiimote.
 function Test-CmWiiuTouch([string]$Path) {
     try {
@@ -193,7 +194,6 @@ function Get-CmRunningSystem {
 # a half, then it fades. If anything about it fails, the couch mouse carries
 # on without it.
 $script:Toast = $null; $script:ToastShownAt = [DateTime]::MinValue
-$script:CmBothSticks = $false
 function Initialize-CmToast {
     try {
         Add-Type -AssemblyName System.Windows.Forms
@@ -308,10 +308,10 @@ function Show-CmToast([string]$Layout) {
     if ($null -eq $script:Toast) { return }
     try {
         switch ($Layout) {
-            'mouse' { $script:Toast.Set($script:ToastMouse, 'Mouse ON', $(if ($script:CmBothSticks) { 'Push in both sticks to switch off' } else { 'Push in the left stick to switch off' })) }
+            'mouse' { $script:Toast.Set($script:ToastMouse, 'Mouse ON', 'Push in both sticks to switch off') }
             'touch' { $script:Toast.Set($script:ToastMouse, 'Mouse ON', 'Right stick moves, push it in to tap') }
-            'keys'  { $script:Toast.Set($script:ToastPad, 'Controller', 'Push in the left stick for the mouse') }
-            default { $script:Toast.Set($script:ToastPad, 'Controller', $(if ($script:CmBothSticks) { 'Push in both sticks for the mouse' } else { 'Push in the left stick for the mouse' })) }
+            'keys'  { $script:Toast.Set($script:ToastPad, 'Controller', 'Push in both sticks for the mouse') }
+            default { $script:Toast.Set($script:ToastPad, 'Controller', 'Push in both sticks for the mouse') }
         }
         $script:Toast.Opacity = 0.95
         if (-not $script:Toast.Visible) { $script:Toast.Show() }
@@ -345,9 +345,6 @@ try {
     if ($sys -eq '') { exit 0 }
     $standby = ($sys -eq 'wiiu' -and $want -contains 'wiiu-touch' -and (Test-CmWiiuTouch $script:CmGamePath))
     if ($want -notcontains $sys -and -not $standby -and -not (Test-CmGameWants $script:CmGamePath)) { exit 0 }
-    # Steam-type shelves: real controller games, so both sticks switch it, and
-    # Ruby's Doghouse (HomeBox.exe) does this job itself when it is running.
-    $steamish = (@('steam', 'jackbox') -contains $sys)
     # 2026-11-30: ONE couch mouse at a time. When Ruby's Doghouse (HomeBox.exe)
     # is running, its couch mouse does the job for every game, and this one
     # only stays for what the Doghouse can't do: a game's own keyboard layout
@@ -368,7 +365,6 @@ try {
         Write-CmLog 'game over, Doghouse couch mouse handed back'
         exit 0
     }
-    $script:CmBothSticks = $steamish
 
     . (Join-Path $PSScriptRoot 'PadInput.ps1')
     $dll = Join-Path $Root 'emulationstation\SDL2.dll'
@@ -418,7 +414,7 @@ public static class RBCouch
     $B = $script:PadBit
     # THE LAYOUTS. 'mouse' is the usual one below; 'touch' is the Wii U
     # GamePad-screen one (right stick + R3); 'keys' is a game's own keyboard
-    # layout; 'off' sends nothing. L3 swaps between a game's two.
+    # layout; 'off' sends nothing. Both sticks swap between a game's two.
     $km = Get-CmKeymap $script:CmGamePath
     $keyHolds = @()
     $stickArrows = $false
@@ -445,7 +441,7 @@ public static class RBCouch
     elseif ($null -ne $km) { $layout = 'keys'; $other = 'mouse' }
     elseif ($sys -eq 'steam') { $layout = 'off'; $other = 'mouse' }
     else { $layout = 'mouse'; $other = 'off' }
-    if ($standby) { Write-CmLog ('standby for ' + $sys + ' (GamePad screen game): L3 switches it on, right stick + R3') }
+    if ($standby) { Write-CmLog ('standby for ' + $sys + ' (GamePad screen game): both sticks switch it on, right stick + R3') }
     elseif ($layout -eq 'off') { Write-CmLog ('standby for ' + $sys + ': both sticks switch it on') }
     else { Write-CmLog ("on for " + $sys + ", " + $layout); Show-CmToast $layout }
     # button bit -> what it holds down. Each is pressed when the button goes
@@ -497,10 +493,9 @@ public static class RBCouch
         # SELECT + START is RetroBat's quit: never send anything for it.
         $quit = (($s -band $B.Back) -ne 0) -and (($s -band $B.Start) -ne 0)
         $kbOpen = Test-CmKbOpen
-        if ($script:CmBothSticks) {
-            $sticks = $B.L3 -bor $B.R3
-            $toggle = ((($s -band $sticks) -eq $sticks) -and (($new -band $sticks) -ne 0))
-        } else { $toggle = (($new -band $B.L3) -ne 0) }
+        # BOTH sticks pushed in, for every game (2026-12-21), never L3 alone.
+        $sticks = $B.L3 -bor $B.R3
+        $toggle = ((($s -band $sticks) -eq $sticks) -and (($new -band $sticks) -ne 0))
 
         # START on its own opens or closes the keyboard. SELECT + START is
         # RetroBat's quit, so START only counts if it comes up with SELECT
@@ -545,8 +540,9 @@ public static class RBCouch
         if ($toggle) {
             Clear-CmHolds $layout $prev
             $t = $layout; $layout = $other; $other = $t
-            Write-CmLog ('L3: ' + $layout)
+            Write-CmLog ('both sticks: ' + $layout)
             Show-CmToast $layout
+            $new = $new -band (-bnot $sticks)   # this press was the switch, not a GamePad tap (R3)
         }
         if ($layout -ne 'off' -and -not $quit) {
             if ($layout -eq 'mouse') { [RBCouch]::Move([RBPad]::LX, [RBPad]::LY, $scale) }

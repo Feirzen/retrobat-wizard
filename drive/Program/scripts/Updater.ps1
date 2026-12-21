@@ -65,7 +65,7 @@ function Show-UpdWindow([string]$Title) {
     try {
         Add-Type -AssemblyName PresentationFramework
         $w = New-Object System.Windows.Window
-        $w.WindowStyle = 'None'; $w.ResizeMode = 'NoResize'
+        $w.WindowStyle = 'None'; $w.ResizeMode = 'CanMinimize'; $w.Title = 'RetroBat Wizard update'
         $w.Width = 440; $w.Height = 150
         $w.WindowStartupLocation = 'CenterScreen'; $w.Topmost = $true
         $w.Background = (New-Object System.Windows.Media.BrushConverter).ConvertFromString((Convert-ThemeHex '#FF1B1B22'))
@@ -85,6 +85,9 @@ function Show-UpdWindow([string]$Title) {
         $w.Show()
         $script:uw = $w; $script:uwText = $t2
         Update-UpdWindow 'Starting'
+        # (2026-12-21) in front as it opens, then it lets go: other windows can
+        # go over it, and its taskbar button minimises it.
+        try { [void]$w.Activate(); $w.Topmost = $false } catch { }
     } catch { $script:uw = $null }
 }
 

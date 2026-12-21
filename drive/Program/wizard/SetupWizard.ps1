@@ -128,13 +128,27 @@ try {
 # on staying on top ... I'd love for it to go back with the wizard") A box that
 # belongs to the open wizard window goes behind other programs with it. With no
 # wizard window up (starting, or PLAY with the wizard in the taskbar) it still
-# stays in front, so it can never get lost behind everything.
+# opens in front of everything.
+# (2026-12-21, Steven: "come up in front at first, but then let me minimize it or
+# pull other windows in front of it") A box on its own now lets go once it is
+# drawn, and can be minimised; its taskbar button brings it back.
 function Set-DialogOwner($w) {
     try {
         $m = $script:win
         if ($null -ne $m -and $m -ne $w -and $m.IsVisible -and [string]$m.WindowState -ne 'Minimized') {
             $w.Owner = $m; $w.Topmost = $false
             try { Set-WizardIcon $w } catch { }
+        }
+        else {
+            try { Set-WizardIcon $w } catch { }
+            $w.Add_ContentRendered({
+                param($s2, $e2)
+                try {
+                    [void]$s2.Activate()
+                    $s2.Topmost = $false
+                    if ([string]$s2.ResizeMode -eq 'NoResize' -and [string]$s2.WindowStyle -ne 'None') { $s2.ResizeMode = 'CanMinimize' }
+                } catch { }
+            })
         }
     } catch { }
 }
@@ -169,8 +183,9 @@ function Set-WizardIcon($w) {
 #  Close-Splash is safe to call as many times as you like from anywhere. A
 #  drive that cannot draw its own logo still plays games.
 #
-#  It is Topmost because it is worth nothing behind another window, and
-#  ShowInTaskbar is off because it is not a thing you switch to.
+#  It is Topmost only while it comes up. Once painted it lets go, so other
+#  windows can go in front, and its taskbar button can minimise it
+#  (2026-12-21, Steven: it was "always getting in the way").
 # ---------------------------------------------------------------------------
 # The theme is read FIRST (v3, 2026-10-14) so even the loading splash is
 # light or dark to match (Steven: "the launch loading image should match the
@@ -189,10 +204,12 @@ function Show-Splash {
     try {
         $w = New-Object System.Windows.Window
         $w.WindowStyle = 'None'
-        $w.ResizeMode  = 'NoResize'
+        $w.ResizeMode  = 'CanMinimize'
         $w.AllowsTransparency = $true
         $w.Background  = [System.Windows.Media.Brushes]::Transparent
-        $w.ShowInTaskbar = $false
+        $w.ShowInTaskbar = $true
+        $w.Title = 'RetroBat Wizard'
+        Set-WizardIcon $w
         $w.Topmost = $true
         $w.WindowStartupLocation = 'CenterScreen'
         $w.SizeToContent = 'WidthAndHeight'
@@ -253,6 +270,7 @@ function Show-Splash {
         # the thread next goes idle, which is after all the slow work - the
         # one thing this must not do.
         $w.Dispatcher.Invoke([action]{}, [Windows.Threading.DispatcherPriority]::Render)
+        $w.Topmost = $false
         $script:splash = $w
     }
     catch { $script:splash = $null }
@@ -3201,6 +3219,34 @@ function Invoke-PadScroll($w, [bool]$down) {
     if ($down) { $sv.LineDown(); $sv.LineDown() } else { $sv.LineUp(); $sv.LineUp() }
 }
 
+# BOTH sticks pushed in together (L3 + R3) switch mouse mode, never L3 alone
+# (2026-12-21), the same as the couch mouse and Ruby's Doghouse.
+function Test-PadBothSticks([int]$New, [int]$State) {
+    $both = $script:PadBit.L3 -bor $script:PadBit.R3
+    return ((($State -band $both) -eq $both) -and (($New -band $both) -ne 0))
+}
+
+# Ruby's Doghouse (HomeBox.exe) has its own couch mouse for every window, so
+# while it runs the wizard's mouse mode stays off and its hint is hidden
+# (2026-12-21). Looked up every 3 seconds, not every tick.
+$script:dogUp = $false
+$script:dogUpNext = [DateTime]::MinValue
+function Test-DoghouseUp {
+    $now = [DateTime]::UtcNow
+    if ($now -lt $script:dogUpNext) { return $script:dogUp }
+    $script:dogUpNext = $now.AddSeconds(3)
+    try {
+        $script:dogUp = ($null -ne (Get-Process -Name 'HomeBox' -ErrorAction SilentlyContinue))
+        if ($null -ne $script:win) {
+            foreach ($n in @('HintMouse1', 'HintMouse2')) {
+                $e = $script:win.FindName($n)
+                if ($null -ne $e) { $e.Visibility = $(if ($script:dogUp) { 'Collapsed' } else { 'Visible' }) }
+            }
+        }
+    } catch { }
+    return $script:dogUp
+}
+
 function Invoke-PadTick {
     $s = [RBPad]::Poll()
     $prev = $script:padPrev
@@ -3210,10 +3256,13 @@ function Invoke-PadTick {
 
     if ($script:padHintsShown -and -not $script:padFading -and ($now - $script:padLastInput).TotalSeconds -gt 6) { Hide-PadHints }
 
-    # MOUSE MODE (L3) runs every tick, even with no button down: the stick
+    $dog = Test-DoghouseUp
+
+    # MOUSE MODE (both sticks) runs every tick, even with no button down: the stick
     # moves the pointer long before it is pushed far enough to count as a
     # direction. Only while one of our windows is in front.
     if ($script:padMouse) {
+        if ($dog) { Set-PadMouse $false; return }
         $act = $script:win
         if ($script:padUiOk) { $act = [RBPadUi]::ActiveWindow() }
         if ($null -eq $act -and -not [RBMouse]::ForegroundIsOurs()) { Set-PadMouse $false; return }
@@ -3224,10 +3273,10 @@ function Invoke-PadTick {
 
     # A WINDOWS-DRAWN BOX OF OURS in front (the file picker for Add a game,
     # Publish a game, a profile picture). The highlight cannot work inside
-    # it, so: L3 = mouse mode to click about in it, B = Escape (cancel).
+    # it, so: both sticks = mouse mode to click about in it, B = Escape (cancel).
     if ($script:motionOk -and $script:padUiOk -and $null -eq [RBPadUi]::ActiveWindow() -and [RBMouse]::ForegroundIsOurs()) {
         $B0 = $script:PadBit
-        if (($new -band $B0.L3) -ne 0) { Set-PadMouse $true; return }
+        if (-not $dog -and (Test-PadBothSticks $new $s)) { Set-PadMouse $true; return }
         if (($new -band $B0.B) -ne 0) { [RBMouse]::Tap(0x1B); return }
         return
     }
@@ -3257,7 +3306,7 @@ function Invoke-PadTick {
         if (($new -band $B.LB) -ne 0) { Step-PadTab -1; return }
         if (($new -band $B.RB) -ne 0) { Step-PadTab 1;  return }
     }
-    if (($new -band $B.L3) -ne 0) { Set-PadMouse $true; return }
+    if (-not $dog -and (Test-PadBothSticks $new $s)) { Set-PadMouse $true; return }
 
     # The controller keyboard's shortcuts.
     if ($null -ne $script:padKbWin -and $active -eq $script:padKbWin) {
@@ -3309,9 +3358,9 @@ function Invoke-PadTick {
 #  everything works exactly as before. It also does nothing at all when
 #  Windows' own "Show animations in Windows" is switched off.
 #
-#  THE MOUSE MODE lives here too (RBMouse): press the LEFT STICK in (L3) and
-#  the stick moves the mouse pointer, A clicks, the right stick scrolls.
-#  B or L3 again goes back to moving the highlight. For the odd spot the
+#  THE MOUSE MODE lives here too (RBMouse): press BOTH STICKS in (L3 + R3)
+#  and the left stick moves the mouse pointer, A clicks, the right stick scrolls.
+#  B or both sticks again goes back to moving the highlight. For the odd spot the
 #  highlight cannot reach.
 # ---------------------------------------------------------------------------
 $script:motionOk = $false
@@ -3579,7 +3628,7 @@ function Set-PadMouse([bool]$On) {
 # tick stops after it.
 function Invoke-PadMouseTick([int]$New, [int]$State) {
     $B = $script:PadBit
-    if (($New -band ($B.B -bor $B.L3)) -ne 0) { Set-PadMouse $false; return }
+    if ((($New -band $B.B) -ne 0) -or (Test-PadBothSticks $New $State)) { Set-PadMouse $false; return }
     try {
         $scale = [math]::Max(1.0, (Get-DpiScale))
         [RBMouse]::Move([RBPad]::LX, [RBPad]::LY, $scale)
@@ -3914,6 +3963,48 @@ function Start-RetroBatWatch {
     $script:rbTimer.Interval = [TimeSpan]::FromSeconds(3)
     $script:rbTimer.Add_Tick({ Update-PlayState; $script:rbTicks++; if ($script:rbTicks % 5 -eq 1) { Update-MessageBell } })
     if (-not $script:asleep) { $script:rbTimer.Start() }
+}
+
+# (2026-12-21, Steven: "close retrobat and boom, wizard's there") A wizard that
+# is still open comes back to the front, the size it was, once RetroBat has
+# closed. Runs while asleep too, so it is its own timer. RetroBat must be gone
+# for two looks in a row, so RetroBat restarting itself does not count.
+$script:backTimer = $null; $script:backSeen = $false; $script:backGone = 0
+function Start-WizardBackWatch {
+    if ($null -ne $script:backTimer) { return }
+    $script:backTimer = New-Object System.Windows.Threading.DispatcherTimer
+    $script:backTimer.Interval = [TimeSpan]::FromMilliseconds(1500)
+    $script:backTimer.Add_Tick({ Invoke-WizardBackTick })
+    $script:backTimer.Start()
+}
+function Invoke-WizardBackTick {
+    try {
+        if ($null -eq $script:win -or -not $script:win.IsLoaded) { return }
+        if ($null -ne (Get-Process -Name 'emulationstation' -ErrorAction SilentlyContinue)) { $script:backSeen = $true; $script:backGone = 0; return }
+        if (-not $script:backSeen) { return }
+        if (Test-RetroBatRunning) { $script:backGone = 0; return }
+        $script:backGone++
+        if ($script:backGone -lt 2) { return }
+        $script:backSeen = $false; $script:backGone = 0
+        # told to close itself when its downloads finish: leave it to do that
+        if ($script:afterWork -eq 'close') { return }
+        Show-WizardFront
+        Log 'RetroBat closed: the wizard is back in front'
+    } catch { Log ('back in front: ' + $_.Exception.Message) }
+}
+function Show-WizardFront {
+    if ([string]$script:win.WindowState -eq 'Minimized') {
+        # Windows' own "restore" brings a full-screen wizard back full screen
+        try { [void][RBWiz.Win]::Front((New-Object System.Windows.Interop.WindowInteropHelper($script:win)).Handle) }
+        catch { $script:win.WindowState = 'Normal' }
+    }
+    $script:win.Topmost = $true
+    if (-not $script:win.IsActive) {
+        # a tap of Alt is what lets Windows hand over the keyboard (as in Focus-GameWindow.ps1)
+        if ($script:motionOk) { [RBMouse]::Tap(0x12) }
+        [void]$script:win.Activate()
+    }
+    $script:win.Topmost = $false
 }
 
 # Twice a second: the banner, and whatever was waiting for the work to end.
@@ -5129,7 +5220,7 @@ function Show-MainWindow($status, [string]$startTab = 'play') {
         <Image x:Name="HintA"/><TextBlock Text="Select"/>
         <Image x:Name="HintB"/><TextBlock Text="Back"/>
         <Image x:Name="HintR"/><TextBlock Text="Scroll"/>
-        <TextBlock Text="Push in left stick:" FontWeight="Bold" Margin="0,0,0,0"/><TextBlock Text="Mouse"/>
+        <TextBlock x:Name="HintMouse1" Text="Push in both sticks:" FontWeight="Bold" Margin="0,0,0,0"/><TextBlock x:Name="HintMouse2" Text="Mouse"/>
         <Image x:Name="HintView"/><TextBlock Text="+" Margin="4,0,4,0"/><Image x:Name="HintMenu"/><TextBlock Text="Close" Margin="7,0,0,0"/>
       </StackPanel>
     </Border>
@@ -5712,11 +5803,11 @@ function Show-MainWindow($status, [string]$startTab = 'play') {
            Visibility="Collapsed" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
     <Image x:Name="BumperR" Grid.ColumnSpan="2" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top"
            Visibility="Collapsed" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-    <!-- Shown only while the controller is driving the mouse (L3). -->
+    <!-- Shown only while the controller is driving the mouse (L3 + R3). -->
     <Border x:Name="PadMouseNote" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"
             Background="#E622223A" BorderBrush="#FF6FC3FF" BorderThickness="1" CornerRadius="4" Padding="14,6"
             Visibility="Collapsed" IsHitTestVisible="False">
-      <TextBlock Foreground="#FFCFE6FF" FontSize="14" Text="Mouse mode: the stick moves the pointer, A clicks, right stick scrolls. B, or push in the left stick, to stop."/>
+      <TextBlock Foreground="#FFCFE6FF" FontSize="14" Text="Mouse mode: the left stick moves the pointer, A clicks, right stick scrolls. B, or push in both sticks, to stop."/>
     </Border>
     </Grid>
   </DockPanel>
@@ -5939,6 +6030,7 @@ function Show-MainWindow($status, [string]$startTab = 'play') {
         Start-UpdatePeek
         Start-SocialSession
         Start-RetroBatWatch
+        Start-WizardBackWatch
         Update-PlayState
         Update-MessageBell
         Start-Ps3FirmwareFetch
@@ -12496,7 +12588,7 @@ function Render-Features {
 
     # --- controller keys for keyboard games (2026-10-17) --------------------
     [void]$panel.Children.Add((New-SectionHeader 'Controller keys for keyboard games'))
-    $kt = New-Text 'Some Flash and browser games only use the keyboard. Pick one and choose which key each controller button presses; the game then starts with those keys, and pushing in the left stick swaps to the mouse and back.' $ColDim 13
+    $kt = New-Text 'Some Flash and browser games only use the keyboard. Pick one and choose which key each controller button presses; the game then starts with those keys, and pushing in both sticks together swaps to the mouse and back.' $ColDim 13
     [void]$panel.Children.Add($kt)
     $kb2 = New-Object System.Windows.Controls.Button
     $kb2.Content = 'Set up a game''s keys...'; $kb2.Padding = '12,4'; $kb2.FontSize = 13; $kb2.Margin = '0,8,0,0'; $kb2.HorizontalAlignment = 'Left'

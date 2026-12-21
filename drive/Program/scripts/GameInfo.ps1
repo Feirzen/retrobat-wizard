@@ -100,6 +100,7 @@ function Write-GiText([string]$Path, [string]$Text) {
 $script:GiGameRx = New-Object System.Text.RegularExpressions.Regex('<game\b[^>]*>.*?</game>', 'Singleline')
 $script:GiPathRx = New-Object System.Text.RegularExpressions.Regex('<path>(.*?)</path>', 'Singleline')
 $script:GiNameRx = New-Object System.Text.RegularExpressions.Regex('<name>(.*?)</name>', 'Singleline')
+$script:GiPlayersRx = New-Object System.Text.RegularExpressions.Regex('<players>(.*?)</players>', 'Singleline')
 $script:GiDescRx = New-Object System.Text.RegularExpressions.Regex('<desc>(.*?)</desc>', 'Singleline')
 $script:GiIndentRx = New-Object System.Text.RegularExpressions.Regex('\n([ \t]*)<path>')
 
@@ -356,7 +357,13 @@ function Sync-Collections {
                 $nm = $script:GiNameRx.Match($m.Value)
                 $name = ''
                 if ($nm.Success) { $name = [System.Net.WebUtility]::HtmlDecode($nm.Groups[1].Value) }
+                # (2026-12-21) the most people who can play, for "players = 5" collections
+                $most = 0
+                $plm = $script:GiPlayersRx.Match($m.Value)
+                if ($plm.Success) { foreach ($d in [System.Text.RegularExpressions.Regex]::Matches($plm.Groups[1].Value, '\d+')) { $n = [int]$d.Value; if ($n -gt $most) { $most = $n } } }
+                if ($m.Value -match '<hidden>\s*true\s*</hidden>') { $most = 0 }
                 [void]$all.Add((New-Object psobject -Property @{
+                    Players = $most
                     Entry = ('./roms/{0}/{1}' -f $gl.Console, $path.Replace('\', '/'))
                     Plain = (ConvertTo-GiPlain ($name + ' | ' + $path))
                     Leaf  = (Split-Path $path -Leaf).ToLowerInvariant()
@@ -383,7 +390,7 @@ function Sync-Collections {
             if ($giHave.ContainsKey($entry.ToLowerInvariant())) { continue }
             $giHave[$entry.ToLowerInvariant()] = $true
             [void]$all.Add((New-Object psobject -Property @{
-                Entry = $entry; Plain = (ConvertTo-GiPlain ($f.BaseName + ' | ' + $f.Name)); Leaf = $f.Name.ToLowerInvariant(); Console = $c
+                Entry = $entry; Plain = (ConvertTo-GiPlain ($f.BaseName + ' | ' + $f.Name)); Leaf = $f.Name.ToLowerInvariant(); Console = $c; Players = 0
             }))
         }
     }
@@ -392,7 +399,7 @@ function Sync-Collections {
         $cfg = Join-Path $colDir ('custom-' + $sec + '.cfg')
         if (-not (Test-Path -LiteralPath $cfg)) { $notes += ("no collection called {0} in RetroBat" -f $sec); continue }
         try {
-            $terms = @(); $never = @{}; $consoles = @()
+            $terms = @(); $never = @{}; $consoles = @(); $minPlayers = 0
             foreach ($line in $ini[$sec]) {
                 $eq = $line.IndexOf('=')
                 if ($eq -lt 1) { continue }
@@ -400,6 +407,7 @@ function Sync-Collections {
                 $v = $line.Substring($eq + 1).Trim()
                 if ($k -eq 'match') { foreach ($w in $v.Split(',')) { $p = ConvertTo-GiPlain $w.Trim(); if ($p -ne '') { $terms += $p } } }
                 elseif ($k -eq 'consoles' -or $k -eq 'console') { foreach ($w in $v.Split(',')) { $c = $w.Trim().ToLowerInvariant(); if ($c -ne '') { $consoles += $c } } }
+                elseif ($k -eq 'players' -and $v -match '^\d+$') { $minPlayers = [int]$v }
                 elseif ($k -eq 'never' -and $v -ne '') { $never[(Split-Path $v.Replace('/', '\') -Leaf).ToLowerInvariant()] = $true }
             }
 
@@ -426,6 +434,7 @@ function Sync-Collections {
                 if ($seen.ContainsKey($k) -or $never.ContainsKey($g.Leaf) -or $seriesHidden.ContainsKey($k)) { continue }
                 # 2026-11-25: "consoles = windows" takes every game on that shelf.
                 $hit = ($consoles -contains $g.Console)
+                if (-not $hit -and $minPlayers -gt 0 -and $g.Players -ge $minPlayers) { $hit = $true }
                 if (-not $hit) { foreach ($t in $terms) { if ($g.Plain.Contains($t)) { $hit = $true; break } } }
                 if (-not $hit) { continue }
                 $full = Join-Path $Root $g.Entry.Substring(2).Replace('/', '\')

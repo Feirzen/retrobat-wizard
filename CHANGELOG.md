@@ -2,6 +2,14 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.6.1 (Dev only, 2026-12-21) - both sticks for the mouse, and windows that behave
+
+- The couch mouse switches with BOTH sticks pushed in together, in every game and in the wizard. One stick alone never does it.
+- With Ruby's Doghouse open, the wizard leaves the mouse to it and hides its own mouse hint.
+- The loading picture, the updater and boxes that open on their own come up in front, then let other windows go over them. Each has a taskbar button to minimise it.
+- A wizard that is still open comes back to the front when you close RetroBat.
+- Collections can say "players = 5": every game that many people can play, kept up to date by itself.
+
 ## 3.6.0 (not released yet) - ready for a private repo
 
 Nothing you will notice. Setups with a friends key now send it along when they
