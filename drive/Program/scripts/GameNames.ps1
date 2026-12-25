@@ -592,8 +592,35 @@ function Write-GameNameCache {
     catch { return $false }
 }
 
-# Rebuilds the cache if it is missing, older than $MaxAgeDays, or older than
-# any gamelist.xml (which changes when games are added or re-scraped).
+# True when the cache needs rebuilding: it is missing, older than $MaxAgeDays,
+# or older than any roms\<system>\gamelist.xml (which changes when games are
+# added or re-scraped). Quick: it looks at one gamelist.xml per system folder.
+# (2026-12-14, night shift) This used to walk every file under roms\ looking
+# for gamelist.xml, which took seconds on a big drive every time the wizard
+# opened. Every gamelist RetroBat writes sits at roms\<system>\gamelist.xml.
+function Test-GameNameCacheStale {
+    param(
+        [string] $Root,
+        [string] $BackupRoot,
+        [int]    $MaxAgeDays = 30
+    )
+    $cachePath = Get-GameNameCachePath $BackupRoot
+    if (-not (Test-Path -LiteralPath $cachePath)) { return $true }
+    try {
+        $cacheTime = (Get-Item -LiteralPath $cachePath).LastWriteTimeUtc
+        if ((Get-Date).ToUniversalTime().AddDays(-$MaxAgeDays) -gt $cacheTime) { return $true }
+        $romsDir = Join-Path $Root 'roms'
+        foreach ($d in @(Get-ChildItem -LiteralPath $romsDir -Directory -ErrorAction SilentlyContinue)) {
+            $gl = Join-Path $d.FullName 'gamelist.xml'
+            if (-not (Test-Path -LiteralPath $gl)) { continue }
+            if ((Get-Item -LiteralPath $gl).LastWriteTimeUtc -gt $cacheTime) { return $true }
+        }
+        return $false
+    }
+    catch { return $true }
+}
+
+# Rebuilds the cache if Test-GameNameCacheStale says so (or with -Force).
 # Returns $true if it rebuilt.
 function Update-GameNameCache {
     param(
@@ -604,21 +631,7 @@ function Update-GameNameCache {
     )
 
     $cachePath = Get-GameNameCachePath $BackupRoot
-    $needed = $Force -or (-not (Test-Path -LiteralPath $cachePath))
-
-    if (-not $needed) {
-        try {
-            $cacheTime = (Get-Item -LiteralPath $cachePath).LastWriteTimeUtc
-            if ((Get-Date).ToUniversalTime().AddDays(-$MaxAgeDays) -gt $cacheTime) { $needed = $true }
-            if (-not $needed) {
-                $romsDir = Join-Path $Root 'roms'
-                foreach ($gl in @(Get-ChildItem -LiteralPath $romsDir -Filter 'gamelist.xml' -Recurse -File -ErrorAction SilentlyContinue)) {
-                    if ($gl.LastWriteTimeUtc -gt $cacheTime) { $needed = $true; break }
-                }
-            }
-        }
-        catch { $needed = $true }
-    }
+    $needed = $Force -or (Test-GameNameCacheStale -Root $Root -BackupRoot $BackupRoot -MaxAgeDays $MaxAgeDays)
 
     if (-not $needed) { return $false }
 

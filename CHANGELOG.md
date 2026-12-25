@@ -2,6 +2,12 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.6.2 (Dev only, 2026-12-25) - opens faster after playing, and a player count check
+
+- The wizard opens faster after a play session, by up to half a minute. It uses the game names it already has and freshens them in the background.
+- New button: Check Player Counts. It lists every game with no checked player count, any counts about to change, and the whole 5+ Players shelf. It only looks.
+- Left minimised, the controller highlight stops moving, and the wizard keeps a small note of how many window objects it holds, to track down the "used all of its handles" error.
+
 ## 3.6.1 (Dev only, 2026-12-21) - both sticks for the mouse, and windows that behave
 
 - The couch mouse switches with BOTH sticks pushed in together, in every game and in the wizard. One stick alone never does it.

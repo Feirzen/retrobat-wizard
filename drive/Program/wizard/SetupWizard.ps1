@@ -2620,6 +2620,10 @@ public static class RBPadUi
 {
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
 
+    [DllImport("user32.dll")] static extern int GetGuiResources(IntPtr process, int kind);
+    // how many window objects this program holds (Windows stops at 10,000)
+    public static int WindowObjects() { return GetGuiResources(System.Diagnostics.Process.GetCurrentProcess().Handle, 1); }
+
     static RBPadRing ring;
     static UIElement ringOn;
 
@@ -3916,6 +3920,8 @@ function Set-WizardAsleep([bool]$Sleep) {
     foreach ($n in @('padTimer', 'spriteTimer', 'rbTimer')) {
         try { $t = Get-Variable -Scope Script -Name $n -ValueOnly -ErrorAction SilentlyContinue; if ($null -ne $t) { if ($Sleep) { $t.Stop() } else { $t.Start() } } } catch { }
     }
+    # the controller highlight ripples forever; nobody sees it while minimised (2026-12-25)
+    if ($Sleep -and $script:padUiOk) { try { [RBPadUi]::HideRing() } catch { } }
     Log $(if ($Sleep) { 'asleep (minimised)' } else { 'awake' })
     if (-not $Sleep) { Update-PlayState }
 }
@@ -3970,11 +3976,28 @@ function Start-RetroBatWatch {
 # closed. Runs while asleep too, so it is its own timer. RetroBat must be gone
 # for two looks in a row, so RetroBat restarting itself does not count.
 $script:backTimer = $null; $script:backSeen = $false; $script:backGone = 0
+
+# (2026-12-25) Left minimised for hours, the wizard sometimes runs out of window
+# objects ("used all of its system allowance of handles"). Once a minute, note
+# the count in wizard.log whenever it has grown by another 500, so the log shows
+# when it climbs and what was going on. Costs nothing.
+$script:woTicks = 0; $script:woLast = 0
+function Watch-WindowObjects {
+    try {
+        $script:woTicks++
+        if (-not $script:padUiOk -or $script:woTicks % 40 -ne 1) { return }
+        $n = [RBPadUi]::WindowObjects()
+        if ($script:woLast -eq 0 -or $n -ge $script:woLast + 500) {
+            Log ('window objects: {0}{1}' -f $n, $(if ($script:asleep) { ' (minimised)' } else { '' }))
+            $script:woLast = $n
+        }
+    } catch { }
+}
 function Start-WizardBackWatch {
     if ($null -ne $script:backTimer) { return }
     $script:backTimer = New-Object System.Windows.Threading.DispatcherTimer
     $script:backTimer.Interval = [TimeSpan]::FromMilliseconds(1500)
-    $script:backTimer.Add_Tick({ Invoke-WizardBackTick })
+    $script:backTimer.Add_Tick({ Watch-WindowObjects; Invoke-WizardBackTick })
     $script:backTimer.Start()
 }
 function Invoke-WizardBackTick {
@@ -13661,6 +13684,24 @@ function Invoke-SaveImport {
     [void](Show-Choice $WizardName ([string]$r.Message) @('OK'))
 }
 
+# (2026-12-14, night shift) Rebuilds game-names-found.txt in a hidden
+# PowerShell of its own (GameNames.ps1 is functions only, so it can be
+# dot-sourced there). At most once every 5 minutes, however often the Saves
+# tab is refreshed. The next time the Saves tab is built, it reads the new list.
+$script:namesRefreshAt = [DateTime]::MinValue
+function Start-GameNameRefresh {
+    if (([DateTime]::UtcNow - $script:namesRefreshAt).TotalMinutes -lt 5) { return }
+    $script:namesRefreshAt = [DateTime]::UtcNow
+    try {
+        $gn = (Join-Path $ScriptsDir 'GameNames.ps1') -replace "'", "''"
+        $r  = ([string]$Root) -replace "'", "''"
+        $b  = ([string]$script:saveBackupRoot) -replace "'", "''"
+        $cmd = "& { . '$gn'; [void](Update-GameNameCache -Root '$r' -BackupRoot '$b') }"
+        Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-Command', ('"' + $cmd + '"')) -WindowStyle Hidden
+        Log 'saves tab: the game names list is out of date; using it as it is and updating it in the background'
+    } catch { Log ('saves tab: background names update - ' + $_.Exception.Message) }
+}
+
 function Initialize-Saves {
     $script:saveBackupRoot  = Join-Path $Ws 'Backups\Saves'
     $script:saveVersionRoot = Join-Path $script:saveBackupRoot 'Versions'
@@ -13673,8 +13714,17 @@ function Initialize-Saves {
         # It is cached in game-names-found.txt and only rebuilt when it is
         # missing, a month old, or a gamelist.xml has changed (which happens
         # when games are added or re-scraped). Well under a second either way.
+        # (2026-12-14, night shift) If a names list is already here but out of
+        # date, it is used as it is and brought up to date in the background, so
+        # the window no longer waits for it. The rebuild took 3-35 s, and it was
+        # needed on most opens after a play session, because PLAY's game prep
+        # touches the gamelists. Only a drive with no list at all builds it here.
         try {
-            if (Update-GameNameCache -Root $Root -BackupRoot $script:saveBackupRoot) {
+            if ((Test-Path -LiteralPath (Get-GameNameCachePath $script:saveBackupRoot)) -and
+                (Test-GameNameCacheStale -Root $Root -BackupRoot $script:saveBackupRoot)) {
+                Start-GameNameRefresh
+            }
+            elseif (Update-GameNameCache -Root $Root -BackupRoot $script:saveBackupRoot) {
                 Log 'saves tab: rebuilt the found-names list'
             }
         }
