@@ -2,6 +2,11 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.6.4 (Dev only, 2026-12-26) - PLAY gets you in faster
+
+- PLAY no longer spends 15 to 20 seconds "getting your games ready" when nothing about your games changed. A Steam update used to set it off every time.
+- Pressing PLAY right after opening the wizard skips the second health check.
+
 ## 3.6.3 (Dev only, 2026-12-25) - Steam games keep their real names
 
 - A Steam game whose name Steam forgot to fill in (it showed as "appid_204360") now gets its real name back, with its own art and stats: that one is Castle Crashers.

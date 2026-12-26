@@ -6,6 +6,9 @@
       -AfterPlay   started by PLAY: waits for RetroBat to close, then does
                    the fix-ups at low priority (only if something changed).
                    One of these at a time; it gives up after 24 hours.
+      -IfNeeded    for a quiet moment (Steven's nightly job uses it): does them
+                   at low priority if something changed and RetroBat is closed,
+                   and ends straight away if not.
       (no switch)  PLAY needs them now: does them and ends. PLAY waits and
                    shows each step.
 
@@ -13,7 +16,7 @@
     lines to _Wizard\Cache\prep-result.txt (PLAY copies them into wizard.log).
     ASCII only, Windows PowerShell 5.1.
 #>
-param([string]$Root = '', [switch]$AfterPlay)
+param([string]$Root = '', [switch]$AfterPlay, [switch]$IfNeeded)
 $ErrorActionPreference = 'Continue'
 if ($Root -eq '') { $Root = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent }
 . (Join-Path $PSScriptRoot 'GamePrep.ps1')
@@ -26,6 +29,17 @@ foreach ($l in @('ProfileEngine.ps1', 'SteamEngine.ps1')) {
 function Save-GpResult($Lines) {
     try { [System.IO.File]::WriteAllLines((Get-GpFile $Root 'prep-result.txt'), [string[]]@($Lines)) } catch { }
     foreach ($l in @($Lines)) { Write-GpLog $Root ('  ' + $l) }
+}
+
+if ($IfNeeded) {
+    try { (Get-Process -Id $PID).PriorityClass = 'BelowNormal' } catch { }
+    if (Test-GpRetroBatRunning) { Write-GpLog $Root 'quiet time: RetroBat is open, left alone'; exit 0 }
+    if (Test-GpBusy $Root 'prep') { exit 0 }
+    if (Test-GpClean $Root) { Write-GpLog $Root 'quiet time: nothing changed, nothing to do'; exit 0 }
+    Write-GpLog $Root 'quiet time: something changed, doing the fix-ups'
+    $r = Invoke-GamePrep $Root -StopWhenRetroBatStarts
+    Save-GpResult $r.Lines
+    exit 0
 }
 
 if (-not $AfterPlay) {

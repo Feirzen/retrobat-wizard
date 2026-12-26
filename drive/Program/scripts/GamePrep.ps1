@@ -22,6 +22,7 @@
         -AfterPlay). It waits for RetroBat to close, then does the fix-ups
         quietly, at low priority. If RetroBat starts again meanwhile, it
         stops between two fix-ups and waits again.
+      * OVERNIGHT, if something asks for it (Run-GamePrep.ps1 -IfNeeded).
       * AT PLAY, only if something changed since the last time they all
         finished: the "fingerprint" below (file sizes and dates only, nothing
         is opened) differs, or the last run never finished (a crash, the PC
@@ -54,10 +55,31 @@ function Test-GpRetroBatRunning {
     try { return ($null -ne (Get-Process -Name 'emulationstation', 'RetroBat', 'BatGui' -ErrorAction SilentlyContinue)) } catch { return $false }
 }
 
+# --- which Steam games are there, and nothing else about them ------------------
+# (2026-12-26) This used to be the date on the steamapps folder. Steam touches
+# that folder every time any game updates, so nearly every PLAY did all the
+# fix-ups (about 18 seconds) with nothing for them to do. What the Steam shelf
+# is made from is each game's number, name, folder and "is it installed", so
+# that is what counts. 92 games take a few hundredths of a second to read.
+function Get-GpSteamGames([string]$SteamApps) {
+    $o = New-Object System.Text.StringBuilder
+    foreach ($fi in @((New-Object System.IO.DirectoryInfo($SteamApps)).GetFiles('appmanifest_*.acf') | Sort-Object Name)) {
+        $l = $fi.Name
+        try {
+            $t = [System.IO.File]::ReadAllText($fi.FullName)
+            foreach ($k in @('name', 'installdir')) { $l += '|' + [regex]::Match($t, ('"' + $k + '"\s+"((?:[^"\\]|\\.)*)"')).Groups[1].Value }
+            $flags = 0; [void][int]::TryParse([regex]::Match($t, '"StateFlags"\s+"(\d+)"').Groups[1].Value, [ref]$flags)
+            $l += '|' + [string](($flags -band 4) -ne 0)
+        } catch { $l += '|unreadable' }   # Steam is writing it this moment
+        [void]$o.Append($l + "`n")
+    }
+    return $o.ToString()
+}
+
 # --- the fingerprint: everything the fix-ups read, by size and date only ------
 function Get-GpFingerprint([string]$Root) {
     $sb = New-Object System.Text.StringBuilder
-    [void]$sb.Append('v1|' + $env:COMPUTERNAME + "`n")
+    [void]$sb.Append('v2|' + $env:COMPUTERNAME + "`n")
     $add = { param($fi) [void]$sb.Append($fi.FullName.Substring($Root.Length) + '|' + $fi.Length + '|' + $fi.LastWriteTimeUtc.Ticks + "`n") }
     $roms = Join-Path $Root 'roms'
     if (Test-Path -LiteralPath $roms) {
@@ -88,7 +110,7 @@ function Get-GpFingerprint([string]$Root) {
         try {
             foreach ($lib in @(Get-SteamComputerLibraries -Root $Root)) {
                 $sa = Join-Path $lib 'steamapps'
-                if (Test-Path -LiteralPath $sa) { [void]$sb.Append('steam|' + $sa + '|' + (Get-Item -LiteralPath $sa).LastWriteTimeUtc.Ticks + "`n") }
+                if (Test-Path -LiteralPath $sa) { [void]$sb.Append('steam|' + $sa + "`n" + (Get-GpSteamGames $sa)) }
             }
             if (Get-Command Get-SteamProfileFile -ErrorAction SilentlyContinue) {
                 $pf = Get-SteamProfileFile -Root $Root

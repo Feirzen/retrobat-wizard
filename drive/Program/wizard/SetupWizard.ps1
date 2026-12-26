@@ -1223,7 +1223,9 @@ function Invoke-Health {
     [void](Invoke-Step 'Check-DriveHealth.ps1' 'health check' @{ Quiet = $true })
     $sp = Join-Path $Ws 'Cache\status.json'
     if (Test-Path -LiteralPath $sp) {
-        return (Get-Content -LiteralPath $sp -Raw | ConvertFrom-Json)
+        $hs = (Get-Content -LiteralPath $sp -Raw | ConvertFrom-Json)
+        $script:healthLast = $hs; $script:healthAt = [DateTime]::UtcNow   # PLAY uses this one if it is fresh
+        return $hs
     }
     return $null
 }
@@ -1756,8 +1758,11 @@ function Start-PlayFlow {
     # profile questions (new computer / wrong machine)
     [void](Resolve-ProfileQuestions)
 
-    # health check
-    $status = Invoke-Health
+    # health check. (2026-12-26) Opening the wizard just ran one: PLAY within 10 minutes uses it
+    # and does not make you sit through the same 4 seconds twice. A bad one is always looked at again.
+    $status = $null
+    if ($null -ne $script:healthLast -and $script:healthLast.overall -ne 'bad' -and ([DateTime]::UtcNow - $script:healthAt).TotalMinutes -lt 10) { $status = $script:healthLast; Log 'health check: fine a moment ago, not run again' }
+    if ($null -eq $status) { $status = Invoke-Health }
     if ($status -and $status.overall -eq 'bad') {
         $firstBad = ''
         foreach ($p in $status.checks.PSObject.Properties) {
