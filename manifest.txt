@@ -1,5 +1,5 @@
 # retrobat-wizard manifest. Built by publish.py from ship-list.txt.
-version	3.6.2
+version	3.6.3
 code	743ba6cf70e95989e43957d60164c6f6851219c18c74fb26837c64c068adfdfc	1431	Buttons/Add A Game Shortcut.bat
 code	f1e528f7da93f441629dd15b6ad51118eb1752062c816896d3d3213a6155b975	5365	Buttons/Add-ScummVM-Disc.bat
 code	44b151b5f6e955d0c0ffa96721e4e1179a9fe77826477f57a3ae2a97ee9da9ae	1565	Buttons/Apply Cemu Graphic Packs.bat
@@ -233,7 +233,7 @@ code	ee66136e8c7caf11f207586030c36e368445eb49958d4c52438b46c1483e0027	19924	Prog
 code	7abdde4f4b30a8238ee2c29b13a722ff8e3ad0e4a6eaf3f19d3433421a7593ee	27615	Program/scripts/Social-Helper.ps1
 code	73b118e0aa308cd08d14e416e53f8608fda86ab4483cf869c5f62cf397494118	113523	Program/scripts/SocialEngine.ps1
 code	cabb45676aa2a17a5b911e41e26f90e89d9df04a36c626075ee050ae31b2d8ee	43995	Program/scripts/SteamArtwork.ps1
-code	fc0ab5a8df61f2fc7724205d6e180b54a89612efa6fd5a8a8602528c71fbf2b2	74958	Program/scripts/SteamEngine.ps1
+code	c4b383278f6b9ccd436e8e99ff2b8e9e29399812103f73549b98c8e0b881c91e	75815	Program/scripts/SteamEngine.ps1
 code	0e909a7c04004ae056ced0cf3afb99ec3d670e4a31b81ccedf585f5d8c327d6c	45462	Program/scripts/SteamUI.ps1
 code	7b81064c62f092851a97cbe38baf9a6e631f32975d83527b64dd36c3a3c4f546	6572	Program/scripts/Test-WiiUGames.ps1
 code	bc3ae6fe633b83194d189da801c860acbc5fc6afda3d5a1825de08d84171f3b4	6795	Program/scripts/Theme.ps1
@@ -373,5 +373,5 @@ seed	7395457d18d7d1d67762acef54b93b659f829e0af9553b91c5b79e376aed1147	27125	Sett
 seed	87fa47eb560665ec03f228909c6be0ea6cf96b7c19f453aadafed2c651b6e53e	148300	Settings/series-logos/The Fancy Pants Adventures.png
 seed	3d23cf68dc4b491cb1dec31c8561e70a9d52c4c043b3ae9212e6584d75673de6	1081	Settings/wizard.ini
 code	52571bcea20dcc243a8fd3b46fe1d8bee0451f5d691353df6606dcb953df6482	2276	START HERE.txt
-code	fd978ad539de785561bf67ee948896f8588b79a59d86e0656c6b00b4281a57de	7	version.txt
+code	957255ec39f7eba94c2e7bd19179e4be12ebfb9d92d1a15fca412dd91209315e	7	version.txt
 code	fac89fbae53535f1fb68622073c9076ea47558879e0e20e0cc45d4fa01d577fe	3469	wizard/Launch-Wizard.vbs

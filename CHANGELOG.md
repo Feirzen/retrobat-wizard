@@ -2,6 +2,10 @@
 
 Newest first. Written for players: what you will notice.
 
+## 3.6.3 (Dev only, 2026-12-25) - Steam games keep their real names
+
+- A Steam game whose name Steam forgot to fill in (it showed as "appid_204360") now gets its real name back, with its own art and stats: that one is Castle Crashers.
+
 ## 3.6.2 (Dev only, 2026-12-25) - opens faster after playing, and a player count check
 
 - The wizard opens faster after a play session, by up to half a minute. It uses the game names it already has and freshens them in the background.

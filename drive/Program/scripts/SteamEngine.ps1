@@ -126,6 +126,17 @@ function Get-SteamGamesOnDrive {
     catch { return @() }
 }
 
+# A readable name from an install folder: "CastleCrashers" -> "Castle Crashers", "human_fall-flat" -> "human fall flat".
+function ConvertFrom-SteamInstallDir {
+    param([string]$InstallDir)
+    $t = $InstallDir.Trim() -replace '[_]+', ' '
+    if ($t -notmatch '\s') {
+        $t = $t -replace '-+', ' '
+        $t = [regex]::Replace($t, '(?<=[a-z])(?=[A-Z0-9])|(?<=[A-Z0-9])(?=[A-Z][a-z])', ' ')
+    }
+    return ($t -replace '\s+', ' ').Trim()
+}
+
 # The same, for ANY Steam library folder (the drive's, or one on the
 # computer). Returns psobjects: AppId, Name, InstallDir, StateFlags,
 # Installed, FileName, Library.
@@ -149,6 +160,12 @@ function Get-SteamGamesInLibrary {
                 $flagsText  = Get-VdfValue -Text $text -Key 'StateFlags'
 
                 if ($appId -eq '' -or $name -eq '') { continue }
+
+                # (2026-12-25) Steam sometimes never fills the name in and leaves "appid_204360". Then the folder it
+                # installed into says it: CastleCrashers -> Castle Crashers. Only ever for names of that exact shape.
+                if ($name -match '^appid_\d+$' -and $installDir -ne '') {
+                    $name = ConvertFrom-SteamInstallDir -InstallDir $installDir
+                }
 
                 $flags = 0
                 [void][int]::TryParse($flagsText, [ref]$flags)
